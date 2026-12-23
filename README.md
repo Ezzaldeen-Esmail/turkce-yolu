@@ -1,0 +1,70 @@
+# Türkçe Yolu
+
+A Turkish learning website for A1 to C1, explained in English and Arabic. By [Python Reference](https://www.youtube.com/@Python-ezz).
+
+It is plain HTML, CSS and JavaScript. There is no server, no account, no API key and nothing to install or build.
+
+## What is ready
+
+| Level | Lessons | Status |
+|---|---|---|
+| A1 | 18 | Complete |
+| A2 | 18 | Lesson plan shown, content in preparation |
+| B1 | 18 | Lesson plan shown, content in preparation |
+| B2 | 18 | Lesson plan shown, content in preparation |
+| C1 | 36 | Lesson plan shown, content in preparation |
+
+A1 contains 856 words with example sentences, 26 grammar points, 18 readings, 18 dialogues, 18 role-plays, 18 writing tasks, nine kinds of practice and six exams.
+
+## Try it on your computer
+
+Unzip the folder and double-click `index.html`.
+
+## Publish it with GitHub Pages
+
+1. Sign in to GitHub and create a **public** repository, for example `turkce-yolu`.
+2. Choose **Add file**, then **Upload files**. Drag in everything **inside** this folder, so that `index.html` is at the top of the repository. Commit.
+3. Open **Settings**, then **Pages**. Under **Build and deployment**, choose **Deploy from a branch**, then `main` and `/ (root)`. Save.
+4. After a minute or two the site is at `https://YOUR-NAME.github.io/turkce-yolu/`.
+
+All paths are relative, so any repository name works. If the page stays empty, check that the `data`, `js`, `css` and `assets` folders were uploaded too.
+
+## Folders
+
+```
+index.html            page shell and script list
+css/base.css          colours, type, buttons, light and dark themes
+css/app.css           layout of each section
+js/core/              data registry, progress, speech, exercises, shared pieces
+js/views/             one file per group of pages
+js/app.js             navigation, name, links, start-up
+data/curriculum.js    all 108 lessons, A1 to C1
+data/a1/              A1 lessons, words and exam material
+assets/               logo and the Rubik font
+```
+
+## Common changes
+
+- **Links:** `TY.site` at the top of `js/app.js`.
+- **Logo:** replace `assets/logo-192.png` and `assets/favicon.png`.
+- **Colours:** the variables at the top of `css/base.css`.
+- **A translation or sentence:** edit the text in `data/a1/`. Words are in `vocab.js`, lessons in `unit1.js` to `unit6.js`.
+- **A new level:** put its files in `data/a2/`, list them under `files` in `data/curriculum.js` and set `ready: true`.
+
+## Progress
+
+Progress is saved in the visitor's own browser. Clearing browser data deletes it. **Options** has a button to save a copy and load it on another device.
+
+## Listening
+
+Dialogues are read by the Turkish voice of the visitor's browser. If the device has no Turkish voice, the site says so and shows the transcript. No book recordings are included.
+
+## Content and copyright
+
+The lesson order, topics, grammar points and vocabulary follow the course books the site was planned from (Yeni İstanbul A1 and A2, and the B1, B2 and C1 course books). Lessons give the book pages to open.
+
+All readings, dialogues, example sentences, explanations, exercises and exams were written for this site with AI help. They are supplementary and are not copied from the books. The site is not connected with the publishers, and its exams are not official.
+
+The content has not yet been checked by a Turkish teacher. Please report mistakes.
+
+Font: Rubik, SIL Open Font License (`assets/fonts/OFL-LICENSE.txt`).

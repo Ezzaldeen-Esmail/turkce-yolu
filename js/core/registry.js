@@ -1,0 +1,46 @@
+/* Türkçe Yolu · registry: one namespace, and the functions that data files call. */
+window.TY = (function () {
+  const TY = { curriculum: [], words: [], wordByKey: {}, grammar: [], grammarById: {}, lessons: {}, exams: {}, build: [], views: {} };
+
+  TY.add = function (level, pack) {
+    pack.grammar.forEach(g => { g.level = level; TY.grammar.push(g); TY.grammarById[g.id] = g; });
+    pack.lessons.forEach(l => { l.level = level; TY.lessons[l.id] = l; });
+    (pack.build || []).forEach(b => TY.build.push({ level, tag: b[0], item: b[1] }));
+  };
+  TY.vocab = function (level, rows) {
+    rows.forEach(r => {
+      const w = { key: level + ':' + r[0], level, tr: r[0], en: r[1], ar: r[2], pos: r[3], cat: r[4], lesson: r[5], ex: [r[6], r[7], r[8]] };
+      TY.words.push(w); TY.wordByKey[w.key] = w;
+    });
+  };
+  TY.exam = function (level, pack) { TY.exams[level] = pack; };
+
+  /* Lookups */
+  TY.level = id => TY.curriculum.find(l => l.id === id);
+  TY.ready = () => TY.curriculum.filter(l => l.ready);
+  TY.outline = id => { for (const l of TY.curriculum) { const x = l.lessons.find(y => y.id === id); if (x) return x; } };
+  TY.levelOf = id => TY.level(id.split('-')[0]);
+  TY.unitOf = id => parseInt(id.split('-')[1], 10);
+  TY.allLessons = () => TY.curriculum.flatMap(l => l.lessons);
+  TY.readyLessons = () => TY.ready().flatMap(l => l.lessons);
+  TY.lessonWords = id => TY.words.filter(w => w.lesson === id);
+  TY.lessonGrammar = id => TY.grammar.filter(g => g.lesson === id);
+
+  /* Loads curriculum.js, then every file of every ready level, in order. Plain script tags, so it also works from file:// */
+  TY.load = function (done, fail) {
+    const one = src => new Promise((ok, no) => {
+      const s = document.createElement('script');
+      s.src = src; s.async = false; s.onload = ok; s.onerror = () => no(new Error(src));
+      document.head.appendChild(s);
+    });
+    one('data/curriculum.js')
+      .then(() => Promise.all(TY.ready().flatMap(l => l.files.map(f => one('data/' + l.id + '/' + f + '.js')))))
+      .then(() => {
+        /* Load order must not matter for display order. */
+        const pos = {}; TY.allLessons().forEach((l, i) => { pos[l.id] = i; });
+        TY.grammar.sort((a, b) => pos[a.lesson] - pos[b.lesson]);
+        done();
+      }).catch(fail);
+  };
+  return TY;
+})();

@@ -1,0 +1,131 @@
+/* Progress. Everything lives in this browser (localStorage); nothing is sent anywhere. */
+(function () {
+  const TY = window.TY, KEY = 'turkceyolu.v1';
+  const fresh = () => ({ v: 1, lessons: {}, words: {}, gram: {}, texts: {}, exams: [], days: {}, log: [], marks: {}, writing: {}, set: { theme: 'auto', meaning: 'both', goal: 20, rate: 0.85, level: 'a1' } });
+  const S = TY.store = { data: fresh(), saved: true };
+
+  S.load = function () {
+    try { const raw = localStorage.getItem(KEY); if (raw) S.data = merge(JSON.parse(raw)); } catch (e) { S.saved = false; }
+  };
+  function merge(d) {
+    const f = fresh();
+    if (!d || typeof d !== 'object' || d.v !== 1) throw new Error('format');
+    Object.keys(f).forEach(k => {
+      if (d[k] === undefined || typeof d[k] !== typeof f[k] || Array.isArray(d[k]) !== Array.isArray(f[k])) return;
+      f[k] = k === 'set' ? Object.assign(f.set, d.set) : d[k];
+    });
+    const s = f.set, one = (v, list, def) => (list.includes(v) ? v : def);
+    s.theme = one(s.theme, ['auto', 'light', 'dark'], 'auto');
+    s.meaning = one(s.meaning, ['both', 'en', 'ar'], 'both');
+    s.goal = one(s.goal, [10, 20, 40, 60], 20);
+    s.rate = one(s.rate, [0.6, 0.85, 1], 0.85);
+    return f;
+  }
+  S.save = function () {
+    try { localStorage.setItem(KEY, JSON.stringify(S.data)); S.saved = true; } catch (e) { S.saved = false; }
+  };
+  S.export = () => JSON.stringify(S.data);
+  S.import = text => { S.data = merge(JSON.parse(text)); S.save(); };
+  S.reset = () => { const set = S.data.set; S.data = fresh(); S.data.set = set; S.save(); };
+
+  /* Daily activity */
+  const today = () => (S.data.days[TY.day()] = S.data.days[TY.day()] || { a: 0, c: 0, s: 0, w: 0, l: 0 });
+  S.today = () => S.data.days[TY.day()] || { a: 0, c: 0, s: 0, w: 0, l: 0 };
+  S.tick = sec => { today().s += sec; S.save(); };
+  S.log = (type, ref, extra) => { S.data.log.unshift({ type, ref, extra, ts: Date.now() }); S.data.log.length = Math.min(S.data.log.length, 60); S.save(); };
+  S.streak = () => {
+    const active = d => S.data.days[d] && S.data.days[d].a > 0;
+    let n = 0, i = active(TY.day()) ? 0 : 1;
+    while (active(TY.addDays(-i))) { n++; i++; }
+    return n;
+  };
+
+  /* Words: spaced repetition with fixed steps. A step only counts when the word is new or due. */
+  const STEPS = [0, 1, 3, 7, 14, 30, 60];
+  S.word = k => S.data.words[k];
+  S.gradeWord = function (key, ok) {
+    const isNew = !(S.data.words[key] && S.data.words[key].box);
+    const w = S.data.words[key] = Object.assign({ box: 0, ok: 0, bad: 0 }, S.data.words[key]);
+    if (isNew) today().w++;
+    if (ok) {
+      w.ok++;
+      if (isNew || w.due <= TY.day()) { w.box = Math.min(6, w.box + 1); w.due = TY.addDays(STEPS[w.box]); }
+      if (w.box >= 3) w.hard = false;
+    } else {
+      w.bad++; w.box = 1; w.known = false; w.due = TY.addDays(1);
+      if (w.bad >= 2) w.hard = true;
+    }
+    S.save();
+  };
+  S.setWord = function (key, status) {
+    const w = S.data.words[key] = Object.assign({ box: 0, ok: 0, bad: 0 }, S.data.words[key]);
+    w.hard = status === 'hard'; w.known = status === 'learned';
+    if (status === 'learned') { w.box = Math.max(4, w.box); w.due = TY.addDays(STEPS[w.box]); }
+    else if (status === 'new') { delete S.data.words[key]; if (w.fav) S.data.words[key] = { box: 0, ok: 0, bad: 0, fav: true }; }
+    else { w.box = 1; w.due = TY.day(); }
+    S.save();
+  };
+  S.status = function (key) {
+    const w = S.data.words[key];
+    if (!w || !w.box) return 'new';
+    if (w.hard) return 'hard';
+    return w.known || w.box >= 4 ? 'learned' : 'learning';
+  };
+  S.toggleFav = key => { const w = S.data.words[key] = Object.assign({ box: 0, ok: 0, bad: 0 }, S.data.words[key]); w.fav = !w.fav; S.save(); return w.fav; };
+  S.isFav = key => !!(S.data.words[key] && S.data.words[key].fav);
+  S.due = () => TY.words.filter(w => { const r = S.data.words[w.key]; return r && r.box && r.due <= TY.day(); });
+  S.count = () => { const c = { new: 0, learning: 0, learned: 0, hard: 0, fav: 0 }; TY.words.forEach(w => { c[S.status(w.key)]++; if (S.isFav(w.key)) c.fav++; }); return c; };
+
+  /* Grammar: the last 20 answers for each point */
+  S.gradeGrammar = (tag, ok) => { const g = S.data.gram[tag] = S.data.gram[tag] || { last: '', n: 0 }; g.n++; g.last = (g.last + (ok ? '1' : '0')).slice(-20); S.save(); };
+  S.grammarScore = tag => { const g = S.data.gram[tag]; return g && g.last.length ? { n: g.last.length, pct: TY.pct(g.last.split('1').length - 1, g.last.length) } : null; };
+  S.weak = () => TY.grammar.map(g => ({ g, s: S.grammarScore(g.id) })).filter(x => x.s && x.s.n >= 5 && x.s.pct < 70).sort((a, b) => a.s.pct - b.s.pct);
+
+  S.answer = function (ref, ok) {
+    const d = today(); d.a++; if (ok) d.c++;
+    if (ref && ref.word) S.gradeWord(ref.word, ok);
+    if (ref && ref.grammar) S.gradeGrammar(ref.grammar, ok);
+    S.save();
+  };
+
+  /* Lessons */
+  S.lesson = id => S.data.lessons[id] || {};
+  S.touchLesson = id => { const l = S.data.lessons[id] = S.data.lessons[id] || { parts: {} }; l.ts = Date.now(); S.save(); };
+  S.part = (id, part) => { S.touchLesson(id); const p = S.data.lessons[id].parts; if (!p[part]) { p[part] = Date.now(); S.save(); } };
+  S.isDone = id => !!S.lesson(id).done;
+  S.setDone = (id, on) => {
+    S.touchLesson(id); const l = S.data.lessons[id];
+    if (on && !l.done) { l.done = Date.now(); today().l++; S.log('lesson', id); }
+    if (!on) delete l.done;
+    S.save();
+  };
+  S.levelDone = lv => lv.lessons.filter(l => S.isDone(l.id)).length;
+  S.nextLesson = () => TY.readyLessons().find(l => !S.isDone(l.id));
+
+  /* Reading and listening scores, exams, bookmarks */
+  S.text = (kind, id) => S.data.texts[kind + ':' + id];
+  S.setText = (kind, id, score, total) => {
+    const k = kind + ':' + id, o = S.data.texts[k];
+    S.data.texts[k] = { score, total, best: Math.max(o ? o.best : 0, TY.pct(score, total)), ts: Date.now() }; S.log(kind, id, score + '/' + total);
+  };
+  S.addExam = r => { S.data.exams.unshift(Object.assign({ ts: Date.now() }, r)); S.data.exams.length = Math.min(100, S.data.exams.length); S.log('exam', r.level + '-' + r.type, r.pct + '%'); };
+  S.mark = ref => { if (S.data.marks[ref]) delete S.data.marks[ref]; else S.data.marks[ref] = Date.now(); S.save(); return !!S.data.marks[ref]; };
+  S.isMarked = ref => !!S.data.marks[ref];
+
+  /* What to do next: due words, then weak grammar, then the open or next lesson */
+  S.advice = function () {
+    const out = [], due = S.due(), weak = S.weak(), next = S.nextLesson(), t = TY.u;
+    if (due.length) out.push({ icon: 'cards', title: t(`Review ${due.length} word${due.length > 1 ? 's' : ''}`, `راجع ${due.length} كلمة`), why: t('They are due today. Reviewing now keeps them in memory.', 'حان وقتها اليوم، والمراجعة الآن تثبّتها.'), href: '#vocab-review' });
+    if (weak.length) out.push({ icon: 'grammar', title: t('Practise ', 'تدرّب على ') + weak[0].g.title, why: t(`${weak[0].s.pct}% correct in your last ${weak[0].s.n} answers.`, `${weak[0].s.pct}% صحيح في آخر ${weak[0].s.n} إجابات.`), href: '#grammar-' + weak[0].g.id });
+    if (next) {
+      const started = S.lesson(next.id).ts;
+      out.push({ icon: 'path', title: (started ? t('Continue ', 'تابع ') : t('Start ', 'ابدأ ')) + TY.levelOf(next.id).name + ' ' + next.code + ', ' + next.tr, why: t(next.en, next.ar), href: '#lesson-' + next.id });
+    }
+    TY.ready().forEach(lv => {
+      const passed = S.data.exams.some(e => e.level === lv.id && e.type === 'mixed' && e.pct >= 60);
+      if (S.levelDone(lv) === lv.lessons.length && !passed) out.push({ icon: 'exam', title: t(`Take the ${lv.name} mixed exam`, `قدّم امتحان ${lv.name} الشامل`), why: t('You have finished every lesson of this level.', 'أنهيت كل دروس هذا المستوى.'), href: '#exams-' + lv.id + '-mixed' });
+    });
+    if (out.length < 3 && S.data.log.length) out.push({ icon: 'practice', title: t('Do a mixed revision', 'مراجعة شاملة'), why: t('Questions from everything you have studied so far.', 'أسئلة من كل ما درسته حتى الآن.'), href: '#practice-revision' });
+    return out.slice(0, 3);
+  };
+})();
