@@ -69,9 +69,9 @@ grammar: [
 {
   id: 'a2-diye', lesson: 'a2-4c', title: 'Doğrudan anlatım: diye', en: 'Quoting with diye', ar: 'النقل المباشر بـ diye',
   text: [
-    ['After a quotation use dedi, or diye + another verb: “Gel!” dedi. “Gel!” diye bağırdı.', 'بعد الكلام المقتبس نستخدم dedi أو diye + فعل آخر: ‏“Gel!” dedi. ‏“Gel!” diye bağırdı.'],
+    ['After a quotation use dedi, or diye + another verb: “Gel!” dedi. “Gel!” diye bağırdı.', 'بعد الكلام المقتبس نستخدم dedi أو diye + فعل آخر: ‏‎“Gel!” dedi. ‏‎“Gel!” diye bağırdı.'],
     ['Common verbs after diye: sormak, cevap vermek, bağırmak, düşünmek, yazmak.', 'الأفعال الشائعة بعد diye: ‏sormak, cevap vermek, bağırmak, düşünmek, yazmak.'],
-    ['Never put diye before demek: “… diye dedi” is wrong.', 'لا نضع diye قبل demek أبدًا: ‏“… diye dedi” خطأ.']
+    ['Never put diye before demek: “… diye dedi” is wrong.', 'لا نضع diye قبل demek أبدًا: ‏‎“… diye dedi” خطأ.']
   ],
   tables: [{ head: ['Quotation', 'Link', 'Verb'], rows: [['“Neredesin?”', 'diye', 'sordu'], ['“Evdeyim.”', 'diye', 'cevap verdi'], ['“Yardım edin!”', 'diye', 'bağırdı'], ['“Acaba gelecek mi?”', 'diye', 'düşündü'], ['“Geliyorum.”', '–', 'dedi']] }],
   ex: [['“Saat kaç?” diye sordum.', '“What time is it?” I asked.', '«كم الساعة؟» سألتُ.'], ['Kapıda “Kapalı” diye yazıyor.', 'It says “Closed” on the door.', 'مكتوب على الباب «مغلق».'], ['“Ne yapayım?” diye düşündü.', '“What shall I do?” he thought.', 'فكّر: «ماذا أفعل؟»']],

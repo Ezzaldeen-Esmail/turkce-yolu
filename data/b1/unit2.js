@@ -50,7 +50,7 @@ grammar: [
   id: 'b1-dolayli-emir', lesson: 'b1-2c', title: 'Dolaylı emir ve istek: -mAsInI söylemek / istemek', en: 'Reporting orders and requests', ar: 'نقل الأوامر والطلبات',
   text: [
     ['To report an order, turn the command into -mA + possessive + -(y)I and add söylemek, istemek or rica etmek.', 'لنقل أمر نحوّل فعل الأمر إلى ‎-mA‎ + ملكية + ‎-(y)I‎ ثم söylemek أو istemek أو rica etmek.'],
-    ['“Gel!” dedi → Gelmemi söyledi. (He told me to come.) “Gelme!” dedi → Gelmememi söyledi.', '‏“Gel!” dedi → Gelmemi söyledi‎ (طلب مني أن آتي). ‏“Gelme!” dedi → Gelmememi söyledi.']
+    ['“Gel!” dedi → Gelmemi söyledi. (He told me to come.) “Gelme!” dedi → Gelmememi söyledi.', '‏‎“Gel!” dedi → Gelmemi söyledi‎ (طلب مني أن آتي). ‏‎“Gelme!” dedi → Gelmememi söyledi.']
   ],
   tables: [{ head: ['Kişi', '“Bekle!”', '“Bekleme!”'], rows: [['bana', 'beklememi söyledi', 'beklemememi söyledi'], ['sana', 'beklemeni söyledi', 'beklememeni söyledi'], ['ona', 'beklemesini söyledi', 'beklememesini söyledi'], ['bize', 'beklememizi söyledi', 'beklemememizi söyledi'], ['size', 'beklemenizi söyledi', 'beklememenizi söyledi'], ['onlara', 'beklemelerini söyledi', 'beklememelerini söyledi']] }],
   ex: [['Doktor dinlenmemi söyledi.', 'The doctor told me to rest.', 'طلب مني الطبيب أن أستريح.'], ['Annem geç kalmamamı istedi.', 'My mother wanted me not to be late.', 'أرادت أمي ألا أتأخر.'], ['Müdür raporu bitirmemizi rica etti.', 'The manager asked us to finish the report.', 'رجانا المدير أن ننهي التقرير.']],

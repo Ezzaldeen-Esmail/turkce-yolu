@@ -63,7 +63,7 @@ main { flex: 1; width: 100%; max-width: 1120px; margin: 0 auto; padding: clamp(1
 .stepnav { margin-top: 2rem; } .step h2 .ib { margin-inline-start: .2rem; }
 .gram { background: var(--card); border-radius: 10px; padding: clamp(1rem, 3vw, 1.8rem); margin-bottom: 1.2rem; } .gram > p { max-width: 70ch; margin-top: .6rem; } .gram > p.ar { max-width: none; } .gram > header { margin-bottom: 1rem; } .gram header .mean { color: var(--mut); } .gram .gq { margin-top: 1.4rem; }
 .tw { overflow-x: auto; margin: 1.1rem 0; } .gt { border-collapse: collapse; min-width: min(100%, 420px); } .gt th, .gt td { padding: .5rem .95rem; border: 1px solid var(--line); text-align: start; } .gt th { background: var(--soft); font-weight: 600; } .gt td:first-child { font-weight: 500; }
-.exs li, .mist li, .notes li { padding: .55rem 0; border-bottom: 1px solid var(--line); } .exs li:last-child, .mist li:last-child, .notes li:last-child { border: 0; } .exs p:not(.tr), .mist p + p, .notes p { color: var(--mut); font-size: .96rem; } .exs .tr, .mist b { font-size: 1.06rem; } s { color: var(--no); margin-inline-end: .7rem; }
+.exs li, .mist li, .notes li { padding: .55rem 0; border-bottom: 1px solid var(--line); } .exs li:last-child, .mist li:last-child, .notes li:last-child { border: 0; } .exs p:not(.tr), .mist p + p, .notes p { color: var(--mut); font-size: .96rem; } .exs .tr, .mist b { font-size: 1.06rem; } .mist s { margin: 0 !important; } .mist s + b { margin-inline-start: .8rem; } s { color: var(--no); margin-inline-end: .7rem; }
 .nextg { margin-top: 1.6rem; }
 
 /* ---------- Words ---------- */

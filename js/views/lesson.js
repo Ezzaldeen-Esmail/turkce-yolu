@@ -6,7 +6,7 @@
   TY.grammarBody = g => `${g.text.map(x => TY.p(x[0], x[1])).join('')}${g.tables.map(TY.table).join('')}
     <h3>${u('Examples', 'أمثلة')}</h3><ul class="exs">${g.ex.map(e => `<li><p class="tr">${TY.t(e[0])} ${TY.say(e[0])}</p>${TY.p(e[1], e[2])}</li>`).join('')}</ul>
     ${g.notes.length ? `<h3>${u('Exceptions and notes', 'استثناءات وملاحظات')}</h3>${g.notes.map(x => TY.p(x[0], x[1])).join('')}` : ''}
-    <h3>${u('Common mistakes', 'أخطاء شائعة')}</h3><ul class="mist">${g.mistakes.map(m => `<li><p><s lang="tr">${TY.esc(m[0])}</s> <b class="tr">${TY.t(m[1])}</b></p>${TY.p(m[2], m[3])}</li>`).join('')}</ul>`;
+    <h3>${u('Common mistakes', 'أخطاء شائعة')}</h3><ul class="mist">${g.mistakes.map(m => `<li><p><s lang="tr" dir="ltr">${TY.esc(m[0])}</s> <b class="tr">${TY.t(m[1])}</b></p>${TY.p(m[2], m[3])}</li>`).join('')}</ul>`;
 
   function test(id) {
     const g = TY.lessonGrammar(id).filter(x => x.items), w = TY.lessonWords(id);
