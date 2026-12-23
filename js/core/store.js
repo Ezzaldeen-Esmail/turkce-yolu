@@ -124,7 +124,7 @@
     }
     TY.ready().forEach(lv => {
       const passed = S.data.exams.some(e => e.level === lv.id && e.type === 'mixed' && e.pct >= 60);
-      if (S.levelDone(lv) === lv.lessons.length && !passed) out.push({ icon: 'exam', title: t(`Take the ${lv.name} mixed exam`, `قدّم امتحان ${lv.name} الشامل`), why: t('You have finished every lesson of this level.', 'أنهيت كل دروس هذا المستوى.'), href: '#exams-' + lv.id + '-mixed' });
+      if (TY.openLessons(lv).every(l => S.isDone(l.id)) && !passed) out.push({ icon: 'exam', title: t(`Take the ${lv.name} mixed exam`, `قدّم امتحان ${lv.name} الشامل`), why: lv.upTo ? t(`You have finished every ${lv.name} lesson that is ready.`, `أنهيت كل دروس ${lv.name} الجاهزة.`) : t('You have finished every lesson of this level.', 'أنهيت كل دروس هذا المستوى.'), href: '#exams-' + lv.id + '-mixed' });
     });
     if (out.length < 3 && S.data.log.length) out.push({ icon: 'practice', title: t('Do a mixed revision', 'مراجعة شاملة'), why: t('Questions from everything you have studied so far.', 'أسئلة من كل ما درسته حتى الآن.'), href: '#practice-revision' });
     return out.slice(0, 3);

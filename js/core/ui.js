@@ -39,7 +39,7 @@
     lv.lessons.forEach(l => {
       const u = TY.unitOf(l.id), r = 'abc'.indexOf(l.id.slice(-1)) + 1, done = TY.store.isDone(l.id), now = next && next.id === l.id;
       const state = done ? TY.u('finished', 'مكتمل') : TY.store.lesson(l.id).ts ? TY.u('started', 'بدأ') : TY.u('not started', 'لم يبدأ');
-      h += `<li style="--u:${u};--r:${r}"><a href="#${lv.ready ? 'lesson-' + l.id : 'path-' + lv.id}" class="tile${done ? ' done' : ''}${now ? ' now' : ''}" title="${l.code} ${TY.esc(l.tr)}" aria-label="${l.code} ${TY.esc(l.tr)}, ${state}">${TY.tile(u + r)}<b>${l.code}</b></a></li>`;
+      h += `<li style="--u:${u};--r:${r}"><a href="#${TY.isOpen(l.id) ? 'lesson-' + l.id : 'path-' + lv.id}" class="tile${done ? ' done' : ''}${now ? ' now' : ''}" title="${l.code} ${TY.esc(l.tr)}" aria-label="${l.code} ${TY.esc(l.tr)}, ${state}">${TY.tile(u + r)}<b>${l.code}</b></a></li>`;
     });
     return h + '</ol>';
   };
@@ -53,7 +53,8 @@
   TY.CAT = { phrases: ['Phrases', 'عبارات'], verbs: ['Verbs', 'أفعال'], describing: ['Describing words', 'صفات'], places: ['Places', 'أماكن'], time: ['Time', 'الوقت'], home: ['Home', 'البيت'], daily: ['Daily life', 'الحياة اليومية'], countries: ['Countries', 'البلدان'], celebration: ['Celebrations', 'المناسبات'], school: ['School', 'المدرسة'], things: ['Things', 'أشياء'], hobbies: ['Hobbies', 'الهوايات'], work: ['Work', 'العمل'], people: ['People', 'الناس'], food: ['Food', 'الطعام'], family: ['Family', 'العائلة'], body: ['Body', 'الجسم'], nature: ['Nature', 'الطبيعة'], numbers: ['Numbers', 'الأعداد'], health: ['Health', 'الصحة'], colours: ['Colours', 'الألوان'], words: ['Useful words', 'كلمات مفيدة'], positions: ['Positions', 'المواقع'], language: ['Language', 'اللغة'], ideas: ['Ideas', 'أفكار'], travel: ['Travel', 'السفر'] };
   const pair = (map, k) => (map[k] ? TY.u(map[k][0], map[k][1]) : k);
   TY.posName = k => pair(TY.POS, k); TY.catName = k => pair(TY.CAT, k); TY.statusName = k => pair(TY.STATUS, k);
-  TY.soon = () => { const l = TY.curriculum.filter(x => !x.ready).map(x => x.name); return l.length ? u('Still to come: ', 'قريبًا: ') + l.join(', ') + '.' : ''; };
+  TY.soon = () => { const l = TY.curriculum.filter(x => !x.ready || x.upTo).map(x => (x.upTo ? TY.u(`${x.name} from unit ${x.upTo + 1}`, `${x.name} من الوحدة ${x.upTo + 1}`) : x.name)); return l.length ? TY.u('Still to come: ', 'قريبًا: ') + l.join(', ') + '.' : ''; };
+  TY.partNote = lv => (lv.ready && lv.upTo ? `<p class="note">${TY.u(`Units 1 to ${lv.upTo} of ${lv.name} are ready. The units after that are still in preparation.`, `الوحدات من 1 إلى ${lv.upTo} من ${lv.name} جاهزة، وما بعدها قيد الإعداد.`)}</p>` : '');
   TY.original = () => `<p class="origin">${TY.u('Original text written for this site, not from the book', 'نص أصلي كُتب لهذا الموقع وليس من الكتاب')}</p>`;
   TY.letters = () => `<div class="letters" role="group" aria-label="${TY.u('Turkish letters', 'الحروف التركية')}">${['ç', 'ğ', 'ı', 'ö', 'ş', 'ü', 'İ', '’'].map(c => `<button type="button" data-letter="${c}">${c}</button>`).join('')}</div>`;
 
@@ -82,7 +83,7 @@
   const NOUN = /^(l[ae]r)?([ıiuü]m|m|[ıiuü]n|n|s?[ıiuü]|[ıiuü]?m[ıiuü]z|[ıiuü]?n[ıiuü]z)?(n?[dt][ae](n|ki|y[ıi]m|y[ıi]z|s[ıi]n)?|n?[ae]|y[ae]|y[ıiuü]|n?[ıiuü]n|y?l[ae]|y[ıiuü][mz]|s[ıiuü]n([ıiuü]z)?)?$/;
   const VERB = /^(m?[ıiuü]yor(um|sun|uz|sunuz|lar)?|m?[ae]?[dt][ıiuü](m|n|k|n[ıiuü]z|l[ae]r)?|m[ae]k|m[ae]d[ae]n|[dt][ıiuü]kt[ae]n)$/;
   /* Forms that look like another word: six/under, writing/summer, man/my island, Selin/flood */
-  const SKIP = new Set('altı altıda yazı yedi adam adama adamı altına altında hatta kaydı kazan kazanı santim toplarım vardı yüzden zorunda zorundasın zorundayım zorundayız altındaki geleceksin hata hatası karnın kolye yağsın yersin yüzde yazın yeniden özellikle alana asılı küpe türkü yazım masala topla tabaka selin'.split(' '));
+  const SKIP = new Set('altı altıda yazı yedi adam adama adamı altına altında hatta kaydı kazan kazanı santim toplarım vardı yüzden zorunda zorundasın zorundayım zorundayız altındaki geleceksin hata hatası karnın kolye yağsın yersin yüzde yazın yeniden özellikle alana asılı küpe türkü yazım masala topla tabaka selin adamın altından anlatın anlatınız beyin fazla görüşme insani oydu yazma yazıyı şirin’i şirin’in'.split(' '));
   let index;
   function lookup(tok) {
     if (!index) {

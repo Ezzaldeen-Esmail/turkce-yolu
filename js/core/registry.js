@@ -24,7 +24,10 @@ window.TY = (function () {
   TY.levelOf = id => TY.level(id.split('-')[0]);
   TY.unitOf = id => parseInt(id.split('-')[1], 10);
   TY.allLessons = () => TY.curriculum.flatMap(l => l.lessons);
-  TY.readyLessons = () => TY.ready().flatMap(l => l.lessons);
+  /* A level can go live in part: `upTo: 6` in curriculum.js opens units 1 to 6 and keeps the rest marked as later. */
+  TY.isOpen = id => { const l = TY.levelOf(id); return !!l.ready && TY.unitOf(id) <= (l.upTo || 99); };
+  TY.openLessons = lv => lv.lessons.filter(l => TY.isOpen(l.id));
+  TY.readyLessons = () => TY.ready().flatMap(TY.openLessons);
   TY.lessonWords = id => TY.words.filter(w => w.lesson === id);
   TY.lessonGrammar = id => TY.grammar.filter(g => g.lesson === id);
 
