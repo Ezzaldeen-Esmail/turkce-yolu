@@ -101,7 +101,7 @@ lessons: [
     prompts: [['Draw your family tree and describe it aloud.', 'ارسم شجرة عائلتك وصفها بصوت عالٍ.'], ['Describe one relative in five sentences.', 'صف أحد أقاربك في خمس جمل.']]
   },
   writing: {
-    task: ['Introduce your family. Write about at least three people: name, age, job and character.', 'عرّف بعائلتك. اكتب عن ثلاثة أشخاص على الأقل: الاسم والعمر والعمل والطباع.'], words: '45–70',
+    task: ['Introduce your family. Write about at least three people: name, age, job and character.', 'عرّف بعائلتك. اكتب عن ثلاثة أشخاص على الأقل: الاسم والعمر والعمل والطباع.'], words: '25–40',
     model: 'Bizim ailemiz beş kişi. Babamın adı Sami. O elli yaşında ve terzi. Annem ev hanımı, yemekleri çok lezzetli. Ablam İzmir’de yaşıyor, kocası öğretmen. Erkek kardeşim on iki yaşında ve çok yaramaz. Ailemi çok seviyorum.',
     phrases: [['Ailemiz … kişi.', 'There are … of us in our family.', 'عائلتنا … أشخاص.'], ['… adı …', 'His/her name is …', 'اسمه / اسمها …']],
     check: [['Every family word has a possessive ending.', 'كل كلمة قرابة فيها لاحقة ملكية.'], ['I used onun … -(s)I correctly.', 'استخدمت onun … ‎-(s)I‎ بشكل صحيح.'], ['I wrote about at least three people.', 'كتبت عن ثلاثة أشخاص على الأقل.']]
@@ -135,7 +135,7 @@ lessons: [
     prompts: [['Teach three words of your language, in Turkish.', 'علّم ثلاث كلمات من لغتك باستخدام التركية.'], ['Compare your alphabet with the Turkish one.', 'قارن أبجديتك بالأبجدية التركية.']]
   },
   writing: {
-    task: ['Write a profile text for a language-exchange site.', 'اكتب نصًا تعريفيًا لموقع تبادل لغات.'], words: '40–65',
+    task: ['Write a profile text for a language-exchange site.', 'اكتب نصًا تعريفيًا لموقع تبادل لغات.'], words: '25–40',
     model: 'Merhaba! Ben Lina, yirmi iki yaşındayım. Suriyeliyim ve İstanbul’da yaşıyorum. Ana dilim Arapça, İngilizce de biliyorum. Türkçe öğreniyorum ve pratik yapmak istiyorum. Müzik dinliyorum, fotoğraf çekiyorum. Arapça öğrenmek istiyor musun? Bana yaz!',
     phrases: [['… de biliyorum.', 'I also know …', 'أعرف أيضًا …'], ['Bana yaz!', 'Write to me!', 'اكتب لي!']],
     check: [['Languages end in -CA and start with a capital.', 'اللغات تنتهي بـ ‎-CA‎ وتبدأ بحرف كبير.'], ['I gave my country and my mother tongue.', 'ذكرت بلدي ولغتي الأم.'], ['I said what I want to do.', 'قلت ماذا أريد أن أفعل.']]
@@ -170,7 +170,7 @@ lessons: [
     prompts: [['Say five things you love and use the accusative.', 'اذكر خمسة أشياء تحبها مع لاحقة المفعول.'], ['What is good and what is hard about living away from family?', 'ما الجيد وما الصعب في العيش بعيدًا عن العائلة؟']]
   },
   writing: {
-    task: ['Write an e-mail to your family. Tell them about your home, your lessons and what you miss.', 'اكتب رسالة إلى عائلتك عن بيتك ودروسك وما تشتاق إليه.'], words: '50–80',
+    task: ['Write an e-mail to your family. Tell them about your home, your lessons and what you miss.', 'اكتب رسالة إلى عائلتك عن بيتك ودروسك وما تشتاق إليه.'], words: '30–50',
     model: 'Sevgili ailem, nasılsınız? Ben çok iyiyim. Yurdumu ve arkadaşlarımı seviyorum. Her gün Türkçe öğreniyorum, derslerim biraz zor. Hafta sonları şehri geziyorum. Sizi ve evimizi çok özlüyorum. Annemin yemeklerini de özlüyorum! Yakında sizi arıyorum. Hepinizi öpüyorum. Lina',
     phrases: [['Sevgili ailem,', 'Dear family,', 'عائلتي العزيزة،'], ['Hepinizi öpüyorum.', 'Kisses to you all.', 'قبلاتي لكم جميعًا.']],
     check: [['Definite objects have -(y)I.', 'المفعولات المحددة فيها ‎-(y)I.'], ['General objects have no ending.', 'المفعولات العامة بلا لاحقة.'], ['There is a greeting and an ending.', 'هناك تحية وختام.'], ['I used özlemek at least once.', 'استخدمت özlemek مرة على الأقل.']]

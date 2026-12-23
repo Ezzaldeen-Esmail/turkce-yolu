@@ -106,7 +106,7 @@ lessons: [
     prompts: [['Tell your day from morning to night in eight sentences.', 'احكِ يومك من الصباح إلى الليل في ثماني جمل.'], ['Look out of the window and say what people are doing.', 'انظر من النافذة وقل ماذا يفعل الناس.']]
   },
   writing: {
-    task: ['Write about a normal day in your life. Use önce, sonra and at least one negative sentence.', 'اكتب عن يوم عادي في حياتك. استخدم önce و sonra وجملة منفية على الأقل.'], words: '45–70',
+    task: ['Write about a normal day in your life. Use önce, sonra and at least one negative sentence.', 'اكتب عن يوم عادي في حياتك. استخدم önce و sonra وجملة منفية على الأقل.'], words: '25–40',
     model: 'Her gün saat yedide kalkıyorum. Önce duş alıyorum, sonra kahvaltı ediyorum. Sekizde evden çıkıyorum ve kursa gidiyorum. Dersler birde bitiyor. Öğleden sonra kütüphanede ders çalışıyorum. Akşam arkadaşlarımla konuşuyorum. Televizyon izlemiyorum. On birde yatıyorum.',
     phrases: [['Önce … sonra …', 'First … then …', 'أولًا … ثم …'], ['Her gün …', 'Every day …', 'كل يوم …']],
     check: [['Every verb has -Iyor and a personal ending.', 'كل فعل فيه ‎-Iyor‎ ولاحقة الشخص.'], ['I used at least three times of day.', 'ذكرت ثلاثة أوقات على الأقل.'], ['I wrote one negative sentence.', 'كتبت جملة منفية.'], ['Verbs ending in a/e are narrowed correctly.', 'الأفعال المنتهية بـ a/e مكتوبة بشكل صحيح.']]
@@ -140,7 +140,7 @@ lessons: [
     prompts: [['Name two things you adore, two you like and two you hate.', 'اذكر شيئين تعشقهما وشيئين تحبهما وشيئين تكرههما.'], ['Describe your way to work or school step by step.', 'صف طريقك إلى العمل أو المدرسة خطوة بخطوة.']]
   },
   writing: {
-    task: ['Invent a club. Say where you go, what you do and what you love or hate.', 'ابتكر ناديًا: إلى أين تذهبون وماذا تفعلون وماذا تعشقون أو تكرهون.'], words: '40–65',
+    task: ['Invent a club. Say where you go, what you do and what you love or hate.', 'ابتكر ناديًا: إلى أين تذهبون وماذا تفعلون وماذا تعشقون أو تكرهون.'], words: '20–35',
     model: 'Biz Çay ve Kitap Kulübüyüz. Her cumartesi eski bir kafeye gidiyoruz. Çay içiyoruz ve kitaplardan konuşuyoruz. Yeni insanlarla tanışıyoruz. Romanlara bayılıyoruz, gürültüden nefret ediyoruz! Sen de gel!',
     phrases: [['Biz … Kulübüyüz.', 'We are the … Club.', 'نحن نادي …'], ['Sen de gel!', 'You come too!', 'تعال أنت أيضًا!']],
     check: [['I used -A at least twice and -DAn at least once.', 'استخدمت ‎-A‎ مرتين و ‎-DAn‎ مرة على الأقل.'], ['The verbs have the right case.', 'الأفعال مع الحالة الصحيحة.'], ['I used biz endings (-Iyoruz).', 'استخدمت لواحق biz.']]
@@ -175,7 +175,7 @@ lessons: [
     prompts: [['Say five things you want to do in Türkiye.', 'اذكر خمسة أشياء تريد فعلها في تركيا.'], ['Invite a friend out and agree on a time.', 'ادعُ صديقًا للخروج واتفقا على وقت.']]
   },
   writing: {
-    task: ['Write a message to a friend. Invite them out this weekend, say what you want to do and suggest a time.', 'اكتب رسالة إلى صديق تدعوه للخروج في نهاية الأسبوع، وقل ماذا تريد أن تفعل واقترح وقتًا.'], words: '35–60',
+    task: ['Write a message to a friend. Invite them out this weekend, say what you want to do and suggest a time.', 'اكتب رسالة إلى صديق تدعوه للخروج في نهاية الأسبوع، وقل ماذا تريد أن تفعل واقترح وقتًا.'], words: '20–35',
     model: 'Selam Emre! Pazar günü müsait misin? Adalar’a gitmek istiyorum. Orada bisiklete binmek ve balık yemek istiyorum. Yalnız gitmek istemiyorum. Saat dokuzda iskelede buluşmak ister misin? Görüşürüz!',
     phrases: [['… müsait misin?', 'Are you available …?', 'هل أنت متفرغ …؟'], ['… ister misin?', 'Would you like to …?', 'هل تحب أن …؟']],
     check: [['I used -mek/-mak istiyorum at least twice.', 'استخدمت ‎-mek/-mak istiyorum‎ مرتين على الأقل.'], ['I suggested a time and a place.', 'اقترحت وقتًا ومكانًا.'], ['I greeted and said goodbye.', 'بدأت بتحية وختمت بوداع.']]

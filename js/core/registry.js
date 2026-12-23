@@ -9,7 +9,9 @@ window.TY = (function () {
   };
   TY.vocab = function (level, rows) {
     rows.forEach(r => {
-      const w = { key: level + ':' + r[0], level, tr: r[0], en: r[1], ar: r[2], pos: r[3], cat: r[4], lesson: r[5], ex: [r[6], r[7], r[8]] };
+      /* The same spelling twice (yemek: food, to eat) keeps two separate records. */
+      const k = level + ':' + r[0];
+      const w = { key: TY.wordByKey[k] ? k + ' (' + r[3] + ')' : k, level, tr: r[0], en: r[1], ar: r[2], pos: r[3], cat: r[4], lesson: r[5], ex: [r[6], r[7], r[8]] };
       TY.words.push(w); TY.wordByKey[w.key] = w;
     });
   };

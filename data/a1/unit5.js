@@ -122,7 +122,7 @@ lessons: [
     prompts: [['Say the time now, then every quarter of an hour for two hours.', 'قل الوقت الآن ثم كل ربع ساعة لمدة ساعتين.'], ['Tell your schedule for tomorrow.', 'احكِ برنامجك ليوم غد.']]
   },
   writing: {
-    task: ['Write your plan for tomorrow with at least five clock times in words.', 'اكتب خطتك للغد مع خمسة أوقات على الأقل مكتوبة بالكلمات.'], words: '45–70',
+    task: ['Write your plan for tomorrow with at least five clock times in words.', 'اكتب خطتك للغد مع خمسة أوقات على الأقل مكتوبة بالكلمات.'], words: '25–40',
     model: 'Yarın çok işim var. Yedi buçukta kalkıyorum. Dokuzdan on ikiye kadar kurstayım. Yarımda arkadaşımla yemek yiyoruz. İkiyi çeyrek geçe bankada randevum var. Beşe yirmi kala eve dönüyorum. Akşam sekizde annemi arıyorum.',
     phrases: [['-DAn -(y)A kadar', 'from … until …', 'من … إلى …'], ['Randevum var.', 'I have an appointment.', 'لدي موعد.']],
     check: [['Geçe follows -(y)I and kala follows -(y)A.', '‏geçe بعد ‎-(y)I‎ و kala بعد ‎-(y)A.'], ['“At” a time has -DA.', '«في الساعة» فيها ‎-DA.'], ['I used “from … until” once.', 'استخدمت «من … إلى» مرة.']]
@@ -156,7 +156,7 @@ lessons: [
     prompts: [['Tell the story of your last holiday in eight sentences.', 'احكِ عن آخر عطلة لك في ثماني جمل.'], ['Explain a holiday in your country.', 'اشرح عيدًا في بلدك.']]
   },
   writing: {
-    task: ['Write about a holiday or celebration last year. What did you do, eat and wear? Who was there?', 'اكتب عن عيد أو احتفال في العام الماضي: ماذا فعلت وأكلت ولبست؟ ومن كان هناك؟'], words: '50–80',
+    task: ['Write about a holiday or celebration last year. What did you do, eat and wear? Who was there?', 'اكتب عن عيد أو احتفال في العام الماضي: ماذا فعلت وأكلت ولبست؟ ومن كان هناك؟'], words: '30–50',
     model: 'Geçen yıl bayramı ailemle kutladım. Sabah erken kalktık ve yeni kıyafetler giydik. Büyükannemi ziyaret ettik. O bize şeker ve harçlık verdi. Öğlen bütün aile beraber yemek yedik. Kuzenlerimle bahçede oynadık. Çok eğlendim. Bu yıl ailemden uzaktayım ve onları özledim.',
     phrases: [['Geçen yıl …', 'Last year …', 'العام الماضي …'], ['Çok eğlendik.', 'We had a lot of fun.', 'استمتعنا كثيرًا.']],
     check: [['Finished actions have -DI.', 'الأفعال المنتهية فيها ‎-DI.'], ['I used -tI after hard consonants.', 'استخدمت ‎-tI‎ بعد الحروف المهموسة.'], ['I used one negative past verb.', 'استخدمت فعلًا ماضيًا منفيًا.'], ['The order of events is clear.', 'ترتيب الأحداث واضح.']]
@@ -190,7 +190,7 @@ lessons: [
     prompts: [['Describe your morning using önce and sonra five times.', 'صف صباحك مستخدمًا önce و sonra خمس مرات.'], ['Say five things you have been doing for a long time.', 'اذكر خمسة أشياء تفعلها منذ مدة طويلة.']]
   },
   writing: {
-    task: ['Write about your last birthday, or a friend’s. Use önce, sonra and one -DAn beri or -DIr.', 'اكتب عن عيد ميلادك الأخير أو عيد ميلاد صديق. استخدم önce و sonra ومرة ‎-DAn beri‎ أو ‎-DIr.'], words: '55–85',
+    task: ['Write about your last birthday, or a friend’s. Use önce, sonra and one -DAn beri or -DIr.', 'اكتب عن عيد ميلادك الأخير أو عيد ميلاد صديق. استخدم önce و sonra ومرة ‎-DAn beri‎ أو ‎-DIr.'], words: '35–55',
     model: 'Geçen cuma arkadaşım Emre’nin doğum günüydü. Onu üç yıldır tanıyorum. Partiden önce pasta yaptık ve evi süsledik. Emre işten sonra geldi ve çok şaşırdı. Mumları üflemeden önce bir dilek tuttu. Pastayı yedikten sonra şarkı söyledik. Gece on ikiye kadar eğlendik.',
     phrases: [['Dilek tuttu.', 'He made a wish.', 'تمنّى أمنية.'], ['Çok şaşırdı.', 'He was very surprised.', 'تفاجأ كثيرًا.']],
     check: [['I used -DAn önce/sonra with nouns.', 'استخدمت ‎-DAn önce/sonra‎ مع الأسماء.'], ['I used -mAdAn önce or -DIktAn sonra with a verb.', 'استخدمت ‎-mAdAn önce‎ أو ‎-DIktAn sonra‎ مع فعل.'], ['I used “since” or “for” once.', 'استخدمت «منذ» مرة.']]

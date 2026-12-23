@@ -120,7 +120,7 @@ lessons: [
     prompts: [['Play “whose is it?” with ten objects at home.', 'العب «لمن هذا؟» بعشرة أشياء في البيت.'], ['Explain how five relatives are related to you.', 'اشرح صلة قرابتك بخمسة أشخاص.']]
   },
   writing: {
-    task: ['Write about your relatives. Use at least four phrases like “amcamın kızı” and two like “çay bardağı”.', 'اكتب عن أقاربك. استخدم أربعة تراكيب مثل «amcamın kızı» وتركيبين مثل «çay bardağı».'], words: '55–85',
+    task: ['Write about your relatives. Use at least four phrases like “amcamın kızı” and two like “çay bardağı”.', 'اكتب عن أقاربك. استخدم أربعة تراكيب مثل «amcamın kızı» وتركيبين مثل «çay bardağı».'], words: '30–50',
     model: 'Benim ailem büyük. Babamın üç kardeşi var. Amcamın kızı Rana tıp öğrencisi. Teyzemin kocası bir otel müdürü. Dedemin evi köyde. Evin bahçesinde limon ağaçları var. Yaz tatilinde hepimiz dedemin evinde buluşuyoruz. Babaannemin mercimek çorbası en iyi çorba!',
     phrases: [['… en sevdiğim akrabam.', '… is my favourite relative.', '… أحب أقاربي إليّ.'], ['Hepimiz …', 'All of us …', 'كلنا …']],
     check: [['Owners take -(n)In and things take -(s)I.', 'المالك يأخذ ‎-(n)In‎ والشيء ‎-(s)I.'], ['Types have no -(n)In (yaz tatili).', 'الأنواع بلا ‎-(n)In‎ (yaz tatili).'], ['I added n before case endings.', 'أضفت n قبل لواحق الحالة.']]
@@ -154,7 +154,7 @@ lessons: [
     prompts: [['Describe the way from your home to the nearest shop.', 'صف الطريق من بيتك إلى أقرب متجر.'], ['Describe where everything is on your desk.', 'صف مكان كل شيء على مكتبك.']]
   },
   writing: {
-    task: ['Describe your neighbourhood. Say where at least five places are.', 'صف حيّك واذكر مكان خمسة أماكن على الأقل.'], words: '55–85',
+    task: ['Describe your neighbourhood. Say where at least five places are.', 'صف حيّك واذكر مكان خمسة أماكن على الأقل.'], words: '40–65',
     model: 'Benim mahallem çok sakin. Evimin karşısında bir ilkokul var. Okulun yanındaki parkta her akşam çocuklar oynuyor. Köşedeki markette her şey var. Marketin arkasında bir spor salonu, onun üstünde bir kütüphane var. Metro istasyonu evime beş dakika. Alt kattaki komşum çok iyi bir insan. Mahallemi seviyorum.',
     phrases: [['… var, onun yanında …', 'There is …, next to it …', 'هناك … وبجانبه …'], ['… dakika uzakta.', '… minutes away.', 'على بعد … دقيقة.']],
     check: [['I used -(n)In … -(s)InDA correctly.', 'استخدمت ‎-(n)In … -(s)InDA‎ بشكل صحيح.'], ['I used -DAki at least twice.', 'استخدمت ‎-DAki‎ مرتين على الأقل.'], ['There are at least five places.', 'ذكرت خمسة أماكن على الأقل.']]
@@ -188,7 +188,7 @@ lessons: [
     prompts: [['Compare two cities you know in five sentences.', 'قارن بين مدينتين تعرفهما في خمس جمل.'], ['Name the parts of the face and body while you touch them.', 'سمِّ أجزاء الوجه والجسم وأنت تلمسها.']]
   },
   writing: {
-    task: ['Write a message to your teacher. You are ill and cannot come. Say what hurts, since when and how you feel compared with yesterday.', 'اكتب رسالة إلى معلمك: أنت مريض ولن تأتي. قل ما يؤلمك ومنذ متى وكيف تشعر مقارنة بالأمس.'], words: '45–75',
+    task: ['Write a message to your teacher. You are ill and cannot come. Say what hurts, since when and how you feel compared with yesterday.', 'اكتب رسالة إلى معلمك: أنت مريض ولن تأتي. قل ما يؤلمك ومنذ متى وكيف تشعر مقارنة بالأمس.'], words: '30–50',
     model: 'Sayın Hocam, iyi günler. Ben Yusuf. Dünden beri hastayım. Başım ve karnım ağrıyor, ateşim de var. Dün doktora gittim, bana ilaç verdi. Bugün dünden daha iyiyim ama çok halsizim. Bu yüzden yarınki derse gelmiyorum. Özür dilerim. Saygılarımla, Yusuf',
     phrases: [['Sayın Hocam,', 'Dear teacher, (formal)', 'أستاذي الفاضل، (رسمي)'], ['Saygılarımla,', 'Respectfully,', 'مع الاحترام،']],
     check: [['Body parts have a possessive ending (başım).', 'أعضاء الجسم فيها لاحقة ملكية (başım).'], ['I used -DAn beri or -DIr.', 'استخدمت ‎-DAn beri‎ أو ‎-DIr.'], ['I used daha once.', 'استخدمت daha مرة.'], ['The style is polite (siz).', 'الأسلوب مهذب (siz).']]

@@ -68,7 +68,7 @@
   }
 
   V.exams = function (el, args) {
-    const lv = TY.level(args[0]) && TY.level(args[0]).ready ? TY.level(args[0]) : TY.ready().slice(-1)[0], type = args[1], back = ['#exams-' + lv.id, u('All exams', 'كل الامتحانات')];
+    const lv = TY.level(args[0]) && TY.level(args[0]).ready ? TY.level(args[0]) : (TY.ready().find(l => l.id === S.data.set.level) || TY.ready()[0]), type = args[1], back = ['#exams-' + lv.id, u('All exams', 'كل الامتحانات')];
     if (type === 'writing') return writing(el, lv, back);
     if (EX[type]) {
       el.innerHTML = `<div class="panel start"><h1>${lv.name} ${TY.examName(type)}</h1><p>${u(EX[type][2], EX[type][3])}. ${u('There is no feedback until the end, and you cannot go back to a question. Each answer is final.', 'لا تظهر النتيجة إلا في النهاية، ولا يمكنك الرجوع إلى سؤال سابق.')}</p>${(type === 'listening' || type === 'mixed') && !TY.speech.ready() ? `<p class="note">${u('This browser has no Turkish voice, so listening questions show the text instead. That makes them reading questions.', 'لا يوجد صوت تركي في هذا المتصفح، لذلك يظهر النص بدل الصوت وتصبح أسئلة الاستماع أسئلة قراءة.')}</p>` : ''}<div class="row"><button type="button" class="btn">${u('Start the exam', 'ابدأ الامتحان')}</button><a class="btn ghost" href="${back[0]}">${back[1]}</a></div></div>`;

@@ -118,7 +118,7 @@ lessons: [
     prompts: [['Say five things that are in your bag and two that are not.', 'اذكر خمسة أشياء في حقيبتك وشيئين ليسا فيها.'], ['Where is everyone in your family now?', 'أين أفراد عائلتك الآن؟']]
   },
   writing: {
-    task: ['Describe your classroom, office or dormitory room. Say what there is, what there is not and where things are.', 'صف صفك أو مكتبك أو غرفتك في السكن: ماذا يوجد وماذا لا يوجد وأين الأشياء.'], words: '30–50',
+    task: ['Describe your classroom, office or dormitory room. Say what there is, what there is not and where things are.', 'صف صفك أو مكتبك أو غرفتك في السكن: ماذا يوجد وماذا لا يوجد وأين الأشياء.'], words: '20–35',
     model: 'Benim odam ikinci katta. Odada iki yatak ve bir masa var. Bilgisayar masada, kitaplar dolapta. Duvarda bir resim var. Odada televizyon yok.',
     phrases: [['Odada … var.', 'There is … in the room.', 'في الغرفة …'], ['… yok.', 'There is no …', 'لا يوجد …']],
     check: [['I used -da, -de, -ta and -te correctly.', 'استخدمت ‎-da, -de, -ta, -te‎ بشكل صحيح.'], ['I used var and yok.', 'استخدمت var و yok.'], ['There is no plural after a number.', 'لا جمع بعد العدد.']]
@@ -153,7 +153,7 @@ lessons: [
     prompts: [['Say your phone number, then say it backwards.', 'قل رقم هاتفك ثم قله بالعكس.'], ['Say the ages of five people you know.', 'اذكر أعمار خمسة أشخاص تعرفهم.']]
   },
   writing: {
-    task: ['Fill in this form about yourself in full sentences: name, age, address, floor, birthday, phone.', 'اكتب معلومات هذه الاستمارة عن نفسك بجمل كاملة: الاسم والعمر والعنوان والطابق وتاريخ الميلاد والهاتف.'], words: '30–50',
+    task: ['Fill in this form about yourself in full sentences: name, age, address, floor, birthday, phone.', 'اكتب معلومات هذه الاستمارة عن نفسك بجمل كاملة: الاسم والعمر والعنوان والطابق وتاريخ الميلاد والهاتف.'], words: '20–35',
     model: 'Benim adım Lina Haddad. Yirmi iki yaşındayım. Adresim Gül Sokak, numara sekiz. Evim beşinci katta. Doğum günüm 3 Mart. Evde dört kişiyiz.',
     phrases: [['… yaşındayım.', 'I am … years old.', 'عمري … سنة.'], ['Adresim …', 'My address is …', 'عنواني …']],
     check: [['I wrote at least two numbers in words.', 'كتبت عددين على الأقل بالحروف.'], ['I used an ordinal number.', 'استخدمت عددًا ترتيبيًا.'], ['I did not use real private details here.', 'لم أكتب بيانات شخصية حقيقية هنا.']]
@@ -189,7 +189,7 @@ lessons: [
     prompts: [['Describe your best friend with six adjectives.', 'صف أقرب صديق لك بست صفات.'], ['Ask three people where they are now.', 'اسأل ثلاثة أشخاص أين هم الآن.']]
   },
   writing: {
-    task: ['Describe yourself and one friend. Use at least four adjectives and one değil.', 'صف نفسك وصديقًا لك. استخدم أربع صفات على الأقل و değil مرة واحدة.'], words: '35–60',
+    task: ['Describe yourself and one friend. Use at least four adjectives and one değil.', 'صف نفسك وصديقًا لك. استخدم أربع صفات على الأقل و değil مرة واحدة.'], words: '25–40',
     model: 'Ben Mei. Yirmi sekiz yaşındayım ve mühendisim. Çalışkan ve düzenliyim. Arkadaşım Selin öğrenci. O çok sosyal ve komik. Selin sessiz değil! Biz çok iyi arkadaşız.',
     phrases: [['O çok …', 'He/she is very …', 'هو / هي … جدًا'], ['… ama …', '… but …', '… لكن …']],
     check: [['Every “I am” sentence has a personal ending.', 'كل جملة بمعنى «أنا» فيها لاحقة الشخص.'], ['I used değil with the right ending.', 'استخدمت değil مع اللاحقة الصحيحة.'], ['I used at least four adjectives.', 'استخدمت أربع صفات على الأقل.']]

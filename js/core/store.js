@@ -100,7 +100,8 @@
     S.save();
   };
   S.levelDone = lv => lv.lessons.filter(l => S.isDone(l.id)).length;
-  S.nextLesson = () => TY.readyLessons().find(l => !S.isDone(l.id));
+  /* The level being studied comes first, then later levels, then anything skipped. */
+  S.nextLesson = () => { const all = TY.readyLessons(), open = l => !S.isDone(l.id), i = all.findIndex(l => l.id.startsWith(S.data.set.level + '-')); return all.slice(Math.max(0, i)).find(open) || all.find(open); };
 
   /* Reading and listening scores, exams, bookmarks */
   S.text = (kind, id) => S.data.texts[kind + ':' + id];

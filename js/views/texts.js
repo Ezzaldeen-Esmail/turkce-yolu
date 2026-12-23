@@ -40,8 +40,9 @@
   };
 
   TY.listener = function (el, A, id, done) {
-    const prep = A.prep.map(p => TY.words.find(w => TY.lower(w.tr) === TY.lower(p))).filter(Boolean);
-    el.innerHTML = `<article class="listen"><h2>${TY.t(A.title)}</h2><div class="mean">${TY.m(A.en, A.ar)}</div>${TY.original()}<h3>${u('Words to know before you listen', 'كلمات تحتاجها قبل الاستماع')}</h3><ul class="wl">${prep.map(TY.wordRow).join('')}</ul><div class="ply"></div></article><section class="qs"></section>`;
+    /* A prep entry is a word from the lists, or [turkish, english, arabic] for an extra word. */
+    const prep = A.prep.map(p => { if (Array.isArray(p)) return `<li class="wr"><span class="wt">${TY.t(p[0])}</span>${TY.say(p[0])}<span class="mean">${TY.m(p[1], p[2])}</span><span></span><span></span></li>`; const w = TY.words.find(x => TY.lower(x.tr) === TY.lower(p)); return w ? TY.wordRow(w) : ''; });
+    el.innerHTML = `<article class="listen"><h2>${TY.t(A.title)}</h2><div class="mean">${TY.m(A.en, A.ar)}</div>${TY.original()}<h3>${u('Words to know before you listen', 'كلمات تحتاجها قبل الاستماع')}</h3><ul class="wl">${prep.join('')}</ul><div class="ply"></div></article><section class="qs"></section>`;
     TY.player(el.querySelector('.ply'), A.lines, {}); questions(el.querySelector('.qs'), A.q, 'listen', id, done, A.title);
   };
 
@@ -104,7 +105,7 @@
         el.innerHTML = `<p class="crumb"><a href="#${name}">${u(title[0], title[1])}</a> <a href="#lesson-${id}">${L.level.toUpperCase()} ${TY.outline(id).code}</a></p><div class="bodyx"></div>${n ? `<p class="nextg"><a href="#${name}-${n.o.id}">${u('Next: ', 'التالي: ')}${n.o.code} ${TY.t(get(n.L)[0])}</a></p>` : ''}`;
         S.touchLesson(id); return open(el.querySelector('.bodyx'), L, id);
       }
-      el.innerHTML = `<header class="ph1"><h1>${u(title[0], title[1])}</h1><p>${u(intro[0], intro[1])}</p></header>${TY.ready().map(lv => `<h2>${lv.name}</h2><ul class="glist">${lessons().filter(x => x.L.level === lv.id).map(x => { const g = get(x.L); return `<li><a href="#${name}-${x.o.id}"><span class="code">${x.o.code}</span><span><b>${TY.t(g[0])}</b><span class="mean">${TY.m(g[1], g[2])}</span></span><span class="mut num">${state(x.o.id)}</span></a></li>`; }).join('')}</ul>`).join('')}<p class="mut">${u('A2 to C1 will be added level by level.', 'ستُضاف المستويات من A2 إلى C1 تباعًا.')}</p>`;
+      el.innerHTML = `<header class="ph1"><h1>${u(title[0], title[1])}</h1><p>${u(intro[0], intro[1])}</p></header>${TY.ready().map(lv => `<h2>${lv.name}</h2><ul class="glist">${lessons().filter(x => x.L.level === lv.id).map(x => { const g = get(x.L); return `<li><a href="#${name}-${x.o.id}"><span class="code">${x.o.code}</span><span><b>${TY.t(g[0])}</b><span class="mean">${TY.m(g[1], g[2])}</span></span><span class="mut num">${state(x.o.id)}</span></a></li>`; }).join('')}</ul>`).join('')}<p class="mut">${TY.soon()}</p>`;
     };
   }
   const best = kind => id => { const s = S.text(kind, id); return s ? u('best ', 'الأفضل ') + s.best + '%' : ''; };

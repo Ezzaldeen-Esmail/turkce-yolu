@@ -1,6 +1,6 @@
 /* Shared interface pieces: icons, tiles, dialogs, toasts, word pop-up, buttons. */
 (function () {
-  const TY = window.TY;
+  const TY = window.TY, u = TY.u;
   const I = {
     home: '<path d="M4 11.5 12 5l8 6.5V20h-5.5v-5h-5v5H4z"/>',
     path: '<path d="M6 20c0-4 12-4 12-8S6 8 6 4"/><circle cx="6" cy="4" r="1.6"/><circle cx="6" cy="20" r="1.6"/>',
@@ -53,6 +53,7 @@
   TY.CAT = { phrases: ['Phrases', 'عبارات'], verbs: ['Verbs', 'أفعال'], describing: ['Describing words', 'صفات'], places: ['Places', 'أماكن'], time: ['Time', 'الوقت'], home: ['Home', 'البيت'], daily: ['Daily life', 'الحياة اليومية'], countries: ['Countries', 'البلدان'], celebration: ['Celebrations', 'المناسبات'], school: ['School', 'المدرسة'], things: ['Things', 'أشياء'], hobbies: ['Hobbies', 'الهوايات'], work: ['Work', 'العمل'], people: ['People', 'الناس'], food: ['Food', 'الطعام'], family: ['Family', 'العائلة'], body: ['Body', 'الجسم'], nature: ['Nature', 'الطبيعة'], numbers: ['Numbers', 'الأعداد'], health: ['Health', 'الصحة'], colours: ['Colours', 'الألوان'], words: ['Useful words', 'كلمات مفيدة'], positions: ['Positions', 'المواقع'], language: ['Language', 'اللغة'], ideas: ['Ideas', 'أفكار'], travel: ['Travel', 'السفر'] };
   const pair = (map, k) => (map[k] ? TY.u(map[k][0], map[k][1]) : k);
   TY.posName = k => pair(TY.POS, k); TY.catName = k => pair(TY.CAT, k); TY.statusName = k => pair(TY.STATUS, k);
+  TY.soon = () => { const l = TY.curriculum.filter(x => !x.ready).map(x => x.name); return l.length ? u('Still to come: ', 'قريبًا: ') + l.join(', ') + '.' : ''; };
   TY.original = () => `<p class="origin">${TY.u('Original text written for this site, not from the book', 'نص أصلي كُتب لهذا الموقع وليس من الكتاب')}</p>`;
   TY.letters = () => `<div class="letters" role="group" aria-label="${TY.u('Turkish letters', 'الحروف التركية')}">${['ç', 'ğ', 'ı', 'ö', 'ş', 'ü', 'İ', '’'].map(c => `<button type="button" data-letter="${c}">${c}</button>`).join('')}</div>`;
 
@@ -80,8 +81,8 @@
   /* Highlights known words inside a text. Endings are checked, so “kar” is not found inside “karşı”. */
   const NOUN = /^(l[ae]r)?([ıiuü]m|m|[ıiuü]n|n|s?[ıiuü]|[ıiuü]?m[ıiuü]z|[ıiuü]?n[ıiuü]z)?(n?[dt][ae](n|ki|y[ıi]m|y[ıi]z|s[ıi]n)?|n?[ae]|y[ae]|y[ıiuü]|n?[ıiuü]n|y?l[ae]|y[ıiuü][mz]|s[ıiuü]n([ıiuü]z)?)?$/;
   const VERB = /^(m?[ıiuü]yor(um|sun|uz|sunuz|lar)?|m?[ae]?[dt][ıiuü](m|n|k|n[ıiuü]z|l[ae]r)?|m[ae]k|m[ae]d[ae]n|[dt][ıiuü]kt[ae]n)$/;
-  /* Forms that look like another word: six/under, writing/summer, seven/ate */
-  const SKIP = new Set(['altı', 'altıda', 'yazı', 'yedi']);
+  /* Forms that look like another word: six/under, writing/summer, man/my island, Selin/flood */
+  const SKIP = new Set('altı altıda yazı yedi adam adama adamı altına altında hatta kaydı kazan kazanı santim toplarım vardı yüzden zorunda selin'.split(' '));
   let index;
   function lookup(tok) {
     if (!index) {
@@ -103,6 +104,7 @@
     for (let i = t.length - 1; i >= 2; i--) {
       const h = t.slice(0, i), r = t.slice(i);
       if (index.v[h] && VERB.test(r)) return index.v[h];
+      if (index.v[h] && /[ıiuü]$/.test(h) && /^yor/.test(r)) return index.v[h];
       if (index.v[h + '~'] && /^[ıiuü]yor/.test(r)) return index.v[h + '~'];
     }
   }

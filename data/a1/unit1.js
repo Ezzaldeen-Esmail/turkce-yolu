@@ -148,7 +148,7 @@ lessons: [
     prompts: [['Introduce yourself in four sentences.', 'عرّف بنفسك في أربع جمل.'], ['Introduce a friend: name, country, job.', 'عرّف بصديق: الاسم والبلد والعمل.']]
   },
   writing: {
-    task: ['Write a short message to your new class group. Give your name, country and job, and greet everyone.', 'اكتب رسالة قصيرة لمجموعة صفك الجديدة: اسمك وبلدك وعملك مع تحية للجميع.'], words: '20–40',
+    task: ['Write a short message to your new class group. Give your name, country and job, and greet everyone.', 'اكتب رسالة قصيرة لمجموعة صفك الجديدة: اسمك وبلدك وعملك مع تحية للجميع.'], words: '10–25',
     model: 'Herkese merhaba! Benim adım Yusuf. Ben Ürdünlüyüm. Öğrenciyim. Şimdi İstanbul’dayım. Memnun oldum. Görüşmek üzere!',
     phrases: [['Herkese merhaba!', 'Hello everyone!', 'مرحبًا بالجميع!'], ['Ben …liyim.', 'I am from …', 'أنا من …']],
     check: [['I greeted the group.', 'حييت المجموعة.'], ['My name, country and job are there.', 'ذكرت اسمي وبلدي وعملي.'], ['My personal endings follow vowel harmony (-yim, -yım, -yum, -yüm).', 'لواحق الشخص تتبع توافق الحركات.'], ['Names start with a capital letter.', 'الأسماء تبدأ بحرف كبير.']]
@@ -182,7 +182,7 @@ lessons: [
     prompts: [['Say the days of the week, then backwards.', 'قل أيام الأسبوع ثم بالعكس.'], ['Say which months are hot and cold in your country.', 'قل أي الشهور حار وأيها بارد في بلدك.']]
   },
   writing: {
-    task: ['Write your week: what is there on each day? Use “… günü … var”.', 'اكتب أسبوعك: ماذا يوجد في كل يوم؟ استخدم «… günü … var».'], words: '25–45',
+    task: ['Write your week: what is there on each day? Use “… günü … var”.', 'اكتب أسبوعك: ماذا يوجد في كل يوم؟ استخدم «… günü … var».'], words: '20–35',
     model: 'Pazartesi günü Türkçe dersi var. Salı günü iş var. Çarşamba günü sinema var. Cuma günü sınav var. Pazar günü tatil!',
     phrases: [['… günü … var.', 'There is … on …', 'يوجد … يوم …'], ['… günü boşum.', 'I am free on …', 'أنا متفرغ يوم …']],
     check: [['I used at least five days.', 'استخدمت خمسة أيام على الأقل.'], ['I wrote ı, i, ş, ç and ü correctly.', 'كتبت ı, i, ş, ç, ü بشكل صحيح.'], ['Each sentence ends with var or yok.', 'كل جملة تنتهي بـ var أو yok.']]
@@ -218,7 +218,7 @@ lessons: [
     prompts: [['Point to ten things around you and say Bu …', 'أشر إلى عشرة أشياء حولك وقل Bu …'], ['Ask yes/no questions until you guess an object.', 'اطرح أسئلة بنعم أو لا حتى تخمّن شيئًا.']]
   },
   writing: {
-    task: ['Describe your home or room. What is it? What is there? What colours?', 'صف بيتك أو غرفتك: ما المكان؟ ماذا يوجد فيه؟ ما الألوان؟'], words: '30–50',
+    task: ['Describe your home or room. What is it? What is there? What colours?', 'صف بيتك أو غرفتك: ما المكان؟ ماذا يوجد فيه؟ ما الألوان؟'], words: '20–35',
     model: 'Burası benim odam. Oda küçük ama güzel. Bu masa kahverengi. Şu sandalye mavi. Bunlar benim kitaplar. Burası büyük değil, ama çok temiz!',
     phrases: [['Burası …', 'This (place) is …', 'هذا (المكان) …'], ['… ama …', '… but …', '… لكن …']],
     check: [['I used bu, şu or o correctly.', 'استخدمت bu أو şu أو o بشكل صحيح.'], ['I used burası or şurası for places.', 'استخدمت burası أو şurası للأماكن.'], ['There are at least two colours.', 'ذكرت لونين على الأقل.'], ['I used değil once.', 'استخدمت değil مرة.']]
