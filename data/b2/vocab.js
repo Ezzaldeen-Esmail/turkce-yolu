@@ -70,7 +70,7 @@ TY.vocab('b2', [
 ["boynuz", "horn", "قرن (حيوان)", "noun", "things", "b2-2b", "Eskiden haber boynuz çalınarak verilirdi.", "In the past news was given by blowing a horn.", "كان الخبر يُعلن قديمًا بالنفخ في القرن."],
 ["takipçi", "follower", "متابِع", "noun", "people", "b2-2b", "Sayfanın bin takipçisi oldu.", "The page has reached a thousand followers.", "صار للصفحة ألف متابع."],
 ["basın", "the press", "الصحافة", "noun", "ideas", "b2-2b", "Olay basın tarafından duyuruldu.", "The event was announced by the press.", "أعلنت الصحافة الحادثة."],
-["mülâkat", "interview", "مقابلة", "noun", "ideas", "b2-2b", "Mülâkat iki gazeteci tarafından yapıldı.", "The interview was done by two journalists.", "أجرى المقابلة صحفيان."],
+["mülakat", "interview", "مقابلة", "noun", "ideas", "b2-2b", "Mülakat iki gazeteci tarafından yapıldı.", "The interview was done by two journalists.", "أجرى المقابلة صحفيان.", "mülâkat"],
 ["kısa yol", "shortcut", "اختصار / طريق مختصر", "noun", "ideas", "b2-2b", "Bu tuşların bir kısa yolu var.", "There is a shortcut for these keys.", "هناك اختصار لهذه المفاتيح."],
 ["gizlilik", "privacy, confidentiality", "خصوصية / سرية", "noun", "ideas", "b2-2b", "Gizlilik ayarlarını kontrol et.", "Check your privacy settings.", "تحقق من إعدادات الخصوصية."],
 ["tutucu", "conservative", "محافظ", "adjective", "describing", "b2-2b", "Bu konuda biraz tutucuyum.", "I’m a bit conservative on this subject.", "أنا محافظ قليلًا في هذا الموضوع."],

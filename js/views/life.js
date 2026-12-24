@@ -32,8 +32,8 @@
   V.life = function (el, args) {
     const s = TY.life.find(x => x.id === args[0]), P = s && TY.scenes[s.id];
     if (!P) {
-      el.innerHTML = `<header class="ph1"><h1>${TY.t('Gerçek Hayatta Türkçe')}</h1><p>${u('Turkish in real life: twelve situations you meet in Türkiye. Listen, learn the sentences, then speak yourself.', 'التركية في الحياة الواقعية: اثنا عشر موقفًا تصادفها في تركيا. استمع وتعلّم الجمل ثم تكلم بنفسك.')}</p></header>
-        <ul class="glist">${TY.life.map(x => { const o = TY.outline(x.after), t = S.text('life', x.id); const in2 = `<span class="code">${x.after.split('-')[0].toUpperCase()}</span><span><b>${TY.t(x.tr)}</b><span class="mean">${TY.m(x.en, x.ar)}</span></span><span class="mut">${x.ready ? (t ? u('best ', 'الأفضل ') + t.best + '%' : u(`after ${o.code}`, `بعد ${o.code}`)) : u('In preparation', 'قيد الإعداد')}</span>`; return `<li>${x.ready ? `<a href="#life-${x.id}">${in2}</a>` : `<div class="off">${in2}</div>`}</li>`; }).join('')}</ul>`;
+      el.innerHTML = `<header class="ph1"><h1>${TY.t('Gerçek Hayatta Türkçe')}</h1><p>${u('Turkish in real life: situations you meet in Türkiye. Listen, learn the sentences, then speak yourself.', 'التركية في الحياة الواقعية: مواقف تصادفها في تركيا. استمع وتعلّم الجمل ثم تكلم بنفسك.')}</p></header>
+        ${[['', u('Everyday life', 'الحياة اليومية')], ['b2', u('B2: when it gets difficult', 'B2: حين يصعب الأمر')], ['c1', u('C1: formal Turkish', 'C1: التركية الرسمية')]].map(([g, h]) => `<h2>${h}</h2><ul class="glist">${TY.life.filter(x => (x.group || '') === g).map(x => { const o = TY.outline(x.after), t = S.text('life', x.id); const in2 = `<span class="code">${x.after.split('-')[0].toUpperCase()}</span><span><b>${TY.t(x.tr)}</b><span class="mean">${TY.m(x.en, x.ar)}</span></span><span class="mut">${x.ready ? (t ? u('best ', 'الأفضل ') + t.best + '%' : u(`after ${o.code}`, `بعد ${o.code}`)) : u('In preparation', 'قيد الإعداد')}</span>`; return `<li>${x.ready ? `<a href="#life-${x.id}">${in2}</a>` : `<div class="off">${in2}</div>`}</li>`; }).join('')}</ul>`).join('')}`;
       return;
     }
     const o = TY.outline(s.after);

@@ -173,7 +173,7 @@ lessons: [
   },
   writing: {
     task: ['Write a blog post about your last weekend or a trip. How was the weather, the place, the food? What went wrong, and why?', 'اكتب تدوينة عن آخر عطلة أو رحلة: كيف كان الجو والمكان والطعام؟ ما الذي لم ينجح ولماذا؟'], words: '55–90',
-    model: 'Geçen hafta sonu arkadaşlarımla Ağva’daydık. Hava ilk gün harikaydı, bu yüzden hemen sahile gittik. Deniz soğuktu ama yine de yüzdük. Akşam balık yedik, lokanta küçüktü ama sahibi çok güleryüzlüydü. İkinci gün her şey değişti! Sabah yağmur başladı, şemsiyemiz yoktu. Otobüsü de kaçırdık çünkü saatler yanlıştı. Durakta iki saat bekledik. Akşam evdeydik, hem ıslak hem yorgunduk. Ama yine de çok güzel bir hafta sonuydu!',
+    model: 'Geçen hafta sonu arkadaşlarımla Ağva’daydık. Hava ilk gün harikaydı, bu yüzden hemen sahile gittik. Deniz soğuktu ama yine de yüzdük. Akşam balık yedik, lokanta küçüktü ama sahibi çok güler yüzlüydü. İkinci gün her şey değişti! Sabah yağmur başladı, şemsiyemiz yoktu. Otobüsü de kaçırdık çünkü saatler yanlıştı. Durakta iki saat bekledik. Akşam evdeydik, hem ıslak hem yorgunduk. Ama yine de çok güzel bir hafta sonuydu!',
     phrases: [['Her şey değişti.', 'Everything changed.', 'تغيّر كل شيء.'], ['Yine de …', 'Still, nevertheless …', 'ومع ذلك …']],
     check: [['States use -(y)DI and actions use -DI.', 'الحالات بـ ‎-(y)DI‎ والأفعال بـ ‎-DI.'], ['I used çünkü and bu yüzden correctly.', 'استخدمت çünkü و bu yüzden بشكل صحيح.'], ['I gave my opinion of at least two things.', 'أبديت رأيي في شيئين على الأقل.']]
   }

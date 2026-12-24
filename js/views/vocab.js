@@ -35,7 +35,7 @@
     draw();
   };
 
-  const list = () => TY.words.filter(w => (!f.unit || w.level + '-' + TY.unitOf(w.lesson) === f.unit || w.lesson === f.unit) && (!f.cat || w.cat === f.cat) && (!f.pos || w.pos === f.pos) && (!f.st || (f.st === 'fav' ? S.isFav(w.key) : S.status(w.key) === f.st)) && (!f.q || TY.fold(w.tr).includes(TY.fold(f.q)) || w.en.toLowerCase().includes(f.q.toLowerCase()) || w.ar.replace(/[ً-ْ]/g, '').includes(f.q.replace(/[ً-ْ]/g, ''))));
+  const list = () => TY.words.filter(w => (!f.unit || w.level + '-' + TY.unitOf(w.lesson) === f.unit || w.lesson === f.unit) && (!f.cat || w.cat === f.cat) && (!f.pos || w.pos === f.pos) && (!f.st || (f.st === 'fav' ? S.isFav(w.key) : S.status(w.key) === f.st)) && (!f.q || TY.fold(w.tr).includes(TY.fold(f.q)) || (w.old && TY.fold(w.old).includes(TY.fold(f.q))) || w.en.toLowerCase().includes(f.q.toLowerCase()) || w.ar.replace(/[ً-ْ]/g, '').includes(f.q.replace(/[ً-ْ]/g, ''))));
 
   V.vocab = function (el, args) {
     if (args[0] === 'review') return review(el);

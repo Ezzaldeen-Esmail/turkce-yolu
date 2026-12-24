@@ -34,7 +34,7 @@
   };
   Q.meaning = w => { const o = TY.shuffle([w, ...others(w, 3, 'en')]); return { type: 'choice', kind: 'vocab', task: ['What does it mean?', 'ما المعنى؟'], prompt: TY.t(w.tr), speak: w.tr, options: o.map(x => TY.m(x.en, x.ar)), fixed: true, ok: o.indexOf(w), ref: { word: w.key }, note: w, answer: w.tr }; };
   Q.word = w => { const o = TY.shuffle([w, ...others(w, 3, 'tr')]); return { type: 'choice', kind: 'vocab', task: ['Choose the Turkish word', 'اختر الكلمة التركية'], prompt: TY.m(w.en, w.ar), options: o.map(x => TY.t(x.tr)), fixed: true, ok: o.indexOf(w), ref: { word: w.key }, note: w, answer: w.tr }; };
-  Q.type = w => ({ type: 'text', kind: 'vocab', task: ['Write the Turkish word', 'اكتب الكلمة التركية'], prompt: TY.m(w.en, w.ar), answers: [w.tr].concat(TY.words.filter(x => x.key !== w.key && (x.en === w.en || x.ar === w.ar)).map(x => x.tr)), hint: TY.syllables(w.tr).replace(/[^·\s]/g, (c, i) => (i === 0 ? c : '_')), ref: { word: w.key }, note: w });
+  Q.type = w => ({ type: 'text', kind: 'vocab', task: ['Write the Turkish word', 'اكتب الكلمة التركية'], prompt: TY.m(w.en, w.ar), answers: [w.tr].concat(w.old || [], TY.words.filter(x => x.key !== w.key && (x.en === w.en || x.ar === w.ar)).map(x => x.tr)), hint: TY.syllables(w.tr).replace(/[^·\s]/g, (c, i) => (i === 0 ? c : '_')), ref: { word: w.key }, note: w });
   Q.cloze = w => {
     const toks = w.ex[0].split(' '), i = toks.findIndex(t => TY.norm(t) === TY.norm(w.tr));
     if (i < 0 || toks.length < 3) return null;
