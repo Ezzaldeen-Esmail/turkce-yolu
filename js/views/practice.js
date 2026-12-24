@@ -63,7 +63,7 @@
     const gram = k => { const a = Math.round(k * 2 / 3), pool = TY.sample(X.grammar, a).map(x => Q.from(x[1], { grammar: x[0] })), rest = TY.sample(Q.grammarItems(g => g.level === lv).filter(x => ['fill', 'fix', 'order'].includes(x.k)), k - a).map(x => x.q()); return sec(TY.shuffle([...pool, ...rest]), 'grammar'); };
     const read = list => sec(list.flatMap(r => r.q.map(q => Object.assign(Q.from(q), { context: `<details class="ctx" open><summary>${TY.t(r.title)}</summary><div class="tr" lang="tr">${r.p.map(p => `<p>${TY.esc(p[0])}</p>`).join('')}</div></details>` }))), 'reading');
     const listen = list => sec(list.flatMap(r => { const i = X.listenings.indexOf(r); return r.q.map(q => Object.assign(Q.from(q), { context: `<div class="ctx" data-listen="${i}"></div>` })); }), 'listening');
-    if (type === 'vocabulary') return vocab(20); if (type === 'grammar') return gram(20); if (type === 'reading') return read(X.readings); if (type === 'listening') return listen(X.listenings);
+    if (type === 'vocabulary') return vocab(20); if (type === 'grammar') return gram(20); if (type === 'reading') return read(TY.sample(X.readings, 2)); if (type === 'listening') return listen(TY.sample(X.listenings, 2));
     return [...vocab(10), ...gram(10), ...read(TY.sample(X.readings, 1)), ...listen(TY.sample(X.listenings, 1))];
   }
 

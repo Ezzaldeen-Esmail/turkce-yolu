@@ -83,7 +83,7 @@
   const NOUN = /^(l[ae]r)?([ıiuü]m|m|[ıiuü]n|n|s?[ıiuü]|[ıiuü]?m[ıiuü]z|[ıiuü]?n[ıiuü]z)?(n?[dt][ae](n|ki|y[ıi]m|y[ıi]z|s[ıi]n)?|n?[ae]|y[ae]|y[ıiuü]|n?[ıiuü]n|y?l[ae]|y[ıiuü][mz]|s[ıiuü]n([ıiuü]z)?)?$/;
   const VERB = /^(m?[ıiuü]yor(um|sun|uz|sunuz|lar)?|m?[ae]?[dt][ıiuü](m|n|k|n[ıiuü]z|l[ae]r)?|m[ae]k|m[ae]d[ae]n|[dt][ıiuü]kt[ae]n)$/;
   /* Forms that look like another word: six/under, writing/summer, man/my island, Selin/flood */
-  const SKIP = new Set('altı altıda yazı yedi adam adama adamı altına altında hatta kaydı kazan kazanı santim toplarım vardı yüzden zorunda zorundasın zorundayım zorundayız altındaki geleceksin hata hatası karnın kolye yağsın yersin yüzde yazın yeniden özellikle alana asılı küpe türkü yazım masala topla tabaka selin adamın altından anlatın anlatınız beyin fazla görüşme insani oydu yazma yazıyı şirin’i şirin’in'.split(' '));
+  const SKIP = new Set('altı altıda yazı yedi adam adama adamı altına altında hatta kaydı kazan kazanı santim toplarım vardı yüzden zorunda zorundasın zorundayım zorundayız altındaki geleceksin hata hatası karnın kolye yağsın yersin yüzde yazın yeniden özellikle alana asılı küpe türkü yazım masala topla tabaka selin adamın altından anlatın anlatınız beyin fazla görüşme insani oydu yazma yazıyı şirin’i şirin’in şirin onur kare kara gülsün deniyordu yaşa yendi adaya açmadan halayı kovan dizine temizler ucuzlar verin mısırın giderim gidersin dönerim çıktılar çıktınız'.split(' '));
   let index;
   function lookup(tok) {
     if (!index) {

@@ -1,4 +1,4 @@
-/* C1 · Extra sentence-building tasks for units 1 to 6. Original. */
+/* C1 · Extra sentence-building tasks for the whole level. Original. */
 TY.add('c1', {
 unit: 0, lessons: [], grammar: [],
 build: [
@@ -22,6 +22,25 @@ build: [
   ['c1-adur', ['build', 'siz / başla- / ben / hemen / gel- (-(y)Adur, şimdiki zaman)', 'Siz başlayadurun, ben hemen geliyorum.', 'Tell people to begin without you.', 'قل للناس أن يبدؤوا دونك.']],
   ['c1-gore', ['build', 'sen / gül- (geçmiş) / haber / iyi (-DIğInA göre)', 'Güldüğüne göre haber iyi.', 'Guess the news from your friend’s face.', 'خمّن الخبر من وجه صديقك.']],
   ['c1-takdirde', ['build', 'kart / kaybol- / banka / ara- (resmî, takdirde, siz)', 'Kart kaybolduğu takdirde bankayı arayınız.|Kart kaybolduğu takdirde bankayı arayın.|Kartınız kaybolduğu takdirde bankayı arayınız.|Kartınız kaybolduğu takdirde bankayı arayın.', 'Write an instruction for a bank card.', 'اكتب تعليمة لبطاقة مصرفية.']],
-  ['c1-durumunda', ['build', 'yağmur / yağ- / maç / ertele- (edilgen, gelecek, durumunda)', 'Yağmur yağması durumunda maç ertelenecek.|Yağmur yağması durumunda maç ertelenecektir.|Yağmur yağması hâlinde maç ertelenecek.|Yağmur yağması hâlinde maç ertelenecektir.', 'Announce what happens if it rains.', 'أعلن ما سيحدث في حالة المطر.']]
+  ['c1-durumunda', ['build', 'yağmur / yağ- / maç / ertele- (edilgen, gelecek, durumunda)', 'Yağmur yağması durumunda maç ertelenecek.|Yağmur yağması durumunda maç ertelenecektir.|Yağmur yağması hâlinde maç ertelenecek.|Yağmur yağması hâlinde maç ertelenecektir.', 'Announce what happens if it rains.', 'أعلن ما سيحدث في حالة المطر.']],
+  ['c1-mis-olan', ['build', 'yarın / açıl- / sergi / üç / salon / var (-(y)AcAk olan)', 'Yarın açılacak olan sergide üç salon var.|Yarın açılacak sergide üç salon var.', 'Announce tomorrow’s exhibition.', 'أعلن عن معرض الغد.']],
+  ['c1-mis-oldugu', ['build', 'siz / dinle- / şarkı / çok / eski (-mAktA olduğu)', 'Dinlemekte olduğunuz şarkı çok eski.|Sizin dinlemekte olduğunuz şarkı çok eski.', 'Introduce a song on the radio.', 'قدّم أغنية في الإذاعة.']],
+  ['c1-sayesinde', ['build', 'biz / siz / zamanında / bitir- (geçmiş, teşekkür)', 'Sizin sayenizde zamanında bitirdik.|Biz sizin sayenizde zamanında bitirdik.', 'Thank the people who helped you finish.', 'اشكر من ساعدوكم على الإنهاء.']],
+  ['c1-diye', ['build', 'ben / geç kal- (−) / taksi / bin- (diye, geçmiş)', 'Geç kalmayayım diye taksiye bindim.|Ben geç kalmayayım diye taksiye bindim.', 'Say why you took a taxi.', 'قل لماذا ركبت سيارة أجرة.']],
+  ['c1-tirildi', ['build', 'mektup / avukat / yaz- (geçmiş, ettirgen + edilgen)', 'Mektup avukata yazdırıldı.|Mektup bir avukata yazdırıldı.', 'Say a lawyer was asked to write the letter.', 'قل إن محاميًا كُلف بكتابة الرسالة.']],
+  ['c1-istiril', ['build', 'hediyeler / çocuklar / arasında / bölüş- (geçmiş, ettirgen + edilgen)', 'Hediyeler çocuklar arasında bölüştürüldü.', 'Say the presents were shared out.', 'قل إن الهدايا وُزعت.']],
+  ['c1-cift-ettirgen', ['build', 'babam / araba / şoför / yıka- (geçmiş, çift ettirgen)', 'Babam arabayı şoföre yıkattırdı.|Babam şoföre arabayı yıkattırdı.', 'Describe a chain of orders.', 'صف سلسلة من الأوامر.']],
+  ['c1-ikileme', ['build', 'biz / koş- koş- (-(y)A) / durak / git- (geçmiş)', 'Koşa koşa durağa gittik.|Biz koşa koşa durağa gittik.|Durağa koşa koşa gittik.', 'Say you ran to the stop.', 'قل إنكم ركضتم إلى الموقف.']],
+  ['c1-mecaz', ['build', 'sen / söz / ben / kır- (mecaz, geçmiş)', 'Sözün beni kırdı.|Senin sözün beni kırdı.', 'Say a remark hurt you.', 'قل إن كلامًا جرحك.']],
+  ['c1-ad-aktarmasi', ['build', 'bütün / köy / düğün / gel- (geçmiş)', 'Bütün köy düğüne geldi.', 'Say everybody in the village came.', 'قل إن أهل القرية كلهم جاؤوا.']],
+  ['c1-degil-degil', ['build', 'ben / bu film / sev- / ama / uzun (-mIyor değil)', 'Bu filmi sevmiyor değilim ama uzun.|Ben bu filmi sevmiyor değilim ama uzun.|Bu filmi sevmiyor değilim, ama uzun.', 'Say you like the film, with a “but”.', 'قل إن الفيلم يعجبك مع «لكن».']],
+  ['c1-mis-gibi', ['build', 'çocuk / uyu- / yap- (-(I)yormuş gibi, geçmiş)', 'Çocuk uyuyormuş gibi yaptı.', 'The child pretended to be asleep.', 'تظاهر الطفل بالنوم.']],
+  ['c1-masindan-once', ['build', 'telefon / bulun- / insanlar / mektup / yaz- (-mAsIndAn önce, -(I/A)rdI)', 'Telefonun bulunmasından önce insanlar mektup yazardı.', 'Compare life before the telephone.', 'قارن الحياة قبل الهاتف.']],
+  ['c1-gereksiz', ['build', 'ben / o / güven- / ve / o / sev- (geniş zaman, iki nesne)', 'Ona güvenirim ve onu severim.|Ben ona güvenirim ve onu severim.|Ona güvenir ve onu severim.', 'Give each verb its own object.', 'أعطِ كل فعل مفعوله.']],
+  ['c1-belirsizlik', ['build', 'ben / o / hasta ol- / bil- (−, geçmiş zaman: -mIyordu; belirsizlik olmadan)', 'Onun hasta olduğunu bilmiyordum.|Ben onun hasta olduğunu bilmiyordum.', 'Say clearly who was ill.', 'قل بوضوح من كان مريضًا.']],
+  ['c1-imali-mi', ['build', 'ben / sen / yalan / söyle- (geniş zaman, imalı soru: “söylemem”)', 'Ben sana yalan söyler miyim?|Sana yalan söyler miyim?|Ben sana hiç yalan söyler miyim?|Sana hiç yalan söyler miyim?', 'Protest that you never lie to your friend.', 'احتج بأنك لا تكذب على صديقك.']],
+  ['c1-mislik', ['build', 'ben / at / bin- / var (-mIşlIk)', 'Ata binmişliğim var.|Benim ata binmişliğim var.', 'Say you have ridden a horse before.', 'قل إنه سبق لك ركوب الخيل.']],
+  ['c1-hal-ekleri', ['build', 'o / korku / bağır- (−, -(y)AmA, geçmiş; sebep)', 'Korkudan bağıramadı.|O korkudan bağıramadı.', 'Say why he couldn’t shout.', 'قل لماذا لم يستطع الصراخ.']],
+  ['c1-konu', ['build', 'ekran / uzak / yakın et- / yakın / uzak et- (geniş zaman; -(y)I)', 'Ekran uzağı yakın eder, yakını uzak eder.|Ekran uzağı yakın, yakını uzak eder.', 'Write a main idea about screens.', 'اكتب فكرة رئيسية عن الشاشات.']]
 ]
 });

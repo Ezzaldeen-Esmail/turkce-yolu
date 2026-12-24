@@ -12,9 +12,9 @@ It is plain HTML, CSS and JavaScript. There is no server, no account, no API key
 | A2 | 18 | Complete |
 | B1 | 18 | Complete |
 | B2 | 18 | Complete |
-| C1 | 36 | Units 1 to 6 complete (18 lessons), units 7 to 12 in preparation |
+| C1 | 36 | Complete |
 
-A1 contains 856 words with example sentences and 26 grammar points. A2 adds 614 words and 26 grammar points. B1 adds 495 words and 23 grammar points, B2 adds 309 words and 21 grammar points, and units 1 to 6 of C1 add 357 words and 21 grammar points. The B2 list covers the course book’s own word lists plus about 50 extra topic words. Each level (for C1, the part that is ready) has 18 readings, 18 dialogues, 18 role-plays, 18 writing tasks and six exams, and nine kinds of practice cover them all.
+A1 contains 856 words with example sentences and 26 grammar points. A2 adds 614 words and 26 grammar points. B1 adds 495 words and 23 grammar points, B2 adds 309 words and 21 grammar points, and C1 adds 616 words and 40 grammar points. The B2 list covers the course book’s own word lists plus about 50 extra topic words. The book’s word list for C1 unit 7 repeats the list of unit 6, so the words of that unit are extra art words. Each lesson (18 per level, 36 in C1) has a reading, a dialogue, a role-play and a writing task, each level has six exams, and nine kinds of practice cover them all.
 
 ## Try it on your computer
 
@@ -48,8 +48,8 @@ assets/               logo and the Rubik font
 - **Links:** `TY.site` at the top of `js/app.js`.
 - **Logo:** replace `assets/logo-192.png` and `assets/favicon.png`.
 - **Colours:** the variables at the top of `css/base.css`.
-- **A translation or sentence:** edit the text in the folder of its level, for example `data/b1/`. Words are in `vocab.js`, lessons in `unit1.js` to `unit6.js`.
-- **More of C1:** add `unit7.js` and so on to `data/c1/`, list them under `files` in `data/curriculum.js`, and raise `upTo` (remove it when all 12 units are there).
+- **A translation or sentence:** edit the text in the folder of its level, for example `data/b1/`. Words are in `vocab.js`, lessons in `unit1.js`, `unit2.js` and so on.
+- **A new level:** put its files in a new folder in `data/`, list them under `files` in `data/curriculum.js` and set `ready: true`. Add `upTo: 6` to open only units 1 to 6.
 
 ## Progress
 
