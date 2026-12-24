@@ -173,11 +173,11 @@
       let k = t.match(/^(.{2,}?)m[ıiuü]$/u); if (k && /\?/.test(raw[i]) && known.has(k[1]) && !known.has(t)) out.bad.push([T[i], 'Write the question word mI separately.', 'اكتب أداة السؤال mI منفصلة.']);
       k = t.match(/^(.{2,}?)[’']?l([ıiuü])(y[ıiuü]m)?$/u); if (k && LANDS.includes(k[1]) && HI[lastV(k[1])] !== k[2]) out.bad.push([T[i], `The last vowel is ${lastV(k[1])}, so -l${HI[lastV(k[1])]}.`, `آخر حركة هي ${lastV(k[1])}، إذن ‎-l${HI[lastV(k[1])]}.`]);
       const m = da && t.match(/^(.{2,}?)(’|')?([dt][ae])$/u); if (!m) return;
-      if (!m[2] && (/[’']/.test(m[1]) || /^(hata|hafta|galata|harita|kursta|pasta|posta|usta|kıta|nokta|bi[zr]de|si[zn]de|haftada|hatada)$/.test(t))) return; const st = m[1], isName = !!m[2] || (/^\p{Lu}/u.test(T[i]) && !first(i) && !/:$/.test(raw[i - 1]) && !/^["“«]/.test(raw[i]) && !known.has(st) && !/[cç][ae]$/.test(st)), adv = /^(bura|ora|şura|nere)$/.test(st);
+      if (!m[2] && (/[’']/.test(m[1]) || /^(hata|hafta|galata|harita|kursta|rojda|pasta|posta|usta|kıta|nokta|bi[zr]de|si[zn]de|haftada|hatada)$/.test(t))) return; const st = m[1], isName = !!m[2] || (/^\p{Lu}/u.test(T[i]) && !first(i) && !/:$/.test(raw[i - 1]) && !/^["“«]/.test(raw[i]) && !known.has(st) && !/[cç][ae]$/.test(st)), adv = /^(bura|ora|şura|nere)$/.test(st);
       if (known.has(t) && !adv && !known.has(st)) return;
       if (!adv && !isName && !known.has(st)) return;
       if (isName && !m[2]) out.bad.push([T[i], 'If this is a name, write an apostrophe before the ending.', 'إن كان هذا اسم علم فاكتب فاصلة عليا قبل اللاحقة.']);
-      const back = [...st].reverse().find(c => 'aıoueiöüâîû'.includes(c)), r = ('fstkçşhp'.includes(st.slice(-1)) ? 't' : 'd') + (st === 'saat' ? 'e' : 'aıouâû'.includes(back) ? 'a' : 'e');
+      const back = [...st].reverse().find(c => 'aıoueiöüâîû'.includes(c)), r = ('fstkçşhp'.includes(st.slice(-1)) ? 't' : 'd') + (/^(saat|h[aâ]l)$/.test(st) ? 'e' : 'aıouâû'.includes(back) ? 'a' : 'e');
       const e = m[3] === r ? null : Q.ending(st, m[3], r); if (e) e.forEach(x => out.bad.push([T[i], x[0], x[1]])); else out.loc.push(T[i]);
     });
     const all = ` ${low.filter(Boolean).join(' ')} `; out.count = (w, how) => low.filter(t => t && (w.includes(t) || (how && w.some(e => t.length > e.length + 1 && (how === 'end' ? t.endsWith(e) : t.includes(e)))))).length + w.filter(e => e.includes(' ') && all.includes(` ${e} `)).length;
