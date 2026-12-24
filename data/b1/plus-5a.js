@@ -88,7 +88,7 @@ mission: { title: ['My day without rules', 'يومي بلا قواعد'], task: 
   steps: [['Three wishes with keşke', 'ثلاث أمنيات بـ keşke'], ['Where would you wake up?', 'أين تستيقظ؟'], ['Two dreams with a result: … olsa … -(A/I)rIm', 'حلمان مع نتيجة: ‏… olsa … -(A/I)rIm'], ['Whom would you take with you?', 'من تأخذ معك؟'], ['One small part that you can really do tomorrow', 'جزء صغير تستطيع فعله حقًا غدًا']],
   model: 'Keşke yarın her şey mümkün olsa! Sabah bir dağ evinde uyansam, pencereden karı izlesem. Uçabilsem kahvaltı için Van’a giderim, öğle yemeğini annemle Amman’da yerim. Öğleden sonra bütün arkadaşlarım bir teknede olsa, birlikte şarkı söyleriz. Akşam ne yapsam? Belki sadece yıldızlara bakarım. Bunların hepsi hayal. Ama yarın sabah annemi arayıp onunla kahvaltı edebilirim, telefonda bile olsa.' },
 aloud: ['Keşke burada olsan!', 'Çok param olsa dünyayı gezerim.', 'Akşam ne pişirsek?', 'Biraz dinlensen?'],
-auto: { min: 55, need: [['any', 2, 'keşke', 'keşke twice', 'keşke مرتين'], ['any', 2, 'olsa|olsam|olsak|sam|sem|sak|sek', '-sA twice', '‎-sA مرتين']] },
+auto: { min: 55, need: [['any', 1, 'keşke', 'keşke', 'keşke'], ['any', 2, 'olsa|olsam|olsak|sam|sem|sak|sek', '-sA twice', '‎-sA']] },
 slips: [
   { who: 'ar', bad: 'Keşke ben zengin.', good: 'Keşke zengin olsam.', why: ['“Laytanī ghaniyyan” has no verb; Turkish needs olsam.', '«ليتني غنيًا» بلا فعل، والتركية تحتاج olsam.'] },
   { who: 'en', bad: 'Keşke sen buradaydın.', good: 'Keşke burada olsan.', why: ['English uses “were”, a past form. Turkish uses -sA.', 'الإنجليزية تستخدم صيغة ماضية، والتركية تستخدم ‎-sA.'] },

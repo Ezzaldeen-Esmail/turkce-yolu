@@ -92,7 +92,7 @@ mission: { title: ['Dear friend, you should …', 'صديقي العزيز، ي�
   steps: [['Home and transport', 'السكن والمواصلات'], ['People: how to get to know them', 'الناس: كيف يتعرف عليهم'], ['Two things not to do: -mAmAlI', 'شيئان لا ينبغي فعلهما: ‎-mAmAlI'], ['One thing with mutlaka', 'شيء مع mutlaka'], ['A guess: … olmalısın', 'تخمين: ‏… olmalısın']],
   model: 'Sevgili Yunus, çok heyecanlı olmalısın! İzmir’e gelmeden önce kalın bir kazak almalısın, kışlar serin. Metroya yakın bir ev bulmalısın. Komşularına ilk gün selam vermelisin. Yazın öğlen dışarı çıkmamalısın, hava çok sıcak oluyor. İlk eve hemen “evet” dememelisin, birkaç eve bakmalısın. Akşam sahilde yürümeyi de mutlaka denemelisin!' },
 aloud: ['Ne yapmalıyım?', 'Daha çok dinlenmelisin.', 'Kızgınken yazmamalısın.', 'Işıklar yanıyor, evde olmalı.'],
-auto: { min: 50, need: [['any', 3, 'malısın|melisin|malısınız|melisiniz|malıyız|meliyiz|mamalısın|memelisin|malıyım|meliyim', '-mAlI three times', '‎-mAlI ثلاث مرات'], ['any', 1, 'mutlaka|bence', 'mutlaka, bence', 'mutlaka, bence']] },
+auto: { min: 45, need: [['any', 3, 'malısın|melisin|malısınız|melisiniz|malıyız|meliyiz|mamalısın|memelisin|malıyım|meliyim', '-mAlI three times', '‎-mAlI ثلاث مرات'], ['any', 1, 'mutlaka|bence', 'mutlaka, bence', 'mutlaka, bence']] },
 slips: [
   { who: 'ar', bad: 'Lazım sen gitmelisin.', good: 'Gitmelisin.', why: ['One “should” is enough.', '«ينبغي» واحدة تكفي.'] },
   { who: 'en', bad: 'Sen gitmeli.', good: 'Gitmelisin.', why: ['“Should” never changes; -meli needs a person.', '‎-meli تحتاج إلى شخص.'] },

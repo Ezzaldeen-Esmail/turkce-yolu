@@ -89,7 +89,7 @@ mission: { title: ['My plan for the next month', 'خطتي للشهر القاد
   steps: [['Your aim', 'هدفك'], ['Three actions with -mAk için', 'ثلاثة أفعال مع ‎-mAk için'], ['One with -mAmAk için', 'فعل مع ‎-mAmAk için'], ['Who can help, and how: -mAsI için', 'من يساعدك وكيف: ‎-mAsI için'], ['How you will know that it worked', 'كيف ستعرف أن الخطة نجحت']],
   model: 'Amacım üç ay sonra Türkçe bir iş görüşmesi yapabilmek. Yeni kelimeler öğrenmek için her sabah on kart çalışacağım. Unutmamak için cumartesileri hepsini tekrar edeceğim. Konuşmak için komşum Ayşe Teyze’yle çay içeceğim; yavaş konuşması için ondan rica edeceğim. Kulağımın alışması için otobüste podcast dinleyeceğim. Ayın sonunda bir deneme görüşmesi yapacağım.' },
 aloud: ['Seni görmek için geldim.', 'Unutmamak için yazıyorum.', 'Anlaman için yavaş konuşuyorum.', 'Film başlamak üzere!'],
-auto: { min: 55, need: [['any', 3, 'için', 'için three times', 'için ثلاث مرات'], ['any', 1, 'mamak|memek|unutmamak', '-mAmAk için', '‎-mAmAk için']] },
+auto: { min: 45, need: [['any', 3, 'için', 'için three times', 'için ثلاث مرات'], ['any', 1, 'mamak|memek|unutmamak', '-mAmAk için', '‎-mAmAk için']] },
 slips: [
   { who: 'ar', bad: 'Geldim için öğrenmek.', good: 'Öğrenmek için geldim.', why: ['“Likay ataʿallam” comes first in Turkish.', '«كي أتعلم» تسبق الفعل في التركية.'] },
   { who: 'en', bad: 'Öğrenmeye geldim için.', good: 'Öğrenmek için geldim.', why: ['“To” before a verb of purpose is -mek için.', '«كي» هي ‎-mek için.'] },

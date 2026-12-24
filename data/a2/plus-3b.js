@@ -90,7 +90,7 @@ mission: { title: ['Three days somewhere', 'ثلاثة أيام في مكان م
   steps: [['Where and how you will travel', 'إلى أين وكيف ستسافرون'], ['Where you will be each day', 'أين ستكونون كل يوم'], ['The weather, and what you will take', 'الجو وماذا ستأخذون'], ['One thing there will not be', 'شيء لن يكون موجودًا'], ['How you will feel at the end', 'كيف ستكونون في النهاية']],
   model: 'Üç günlük Van gezisi. Birinci gün uçakla gideceğiz, öğlen Van’da olacağız. Hava serin olacak, bu yüzden kazak alacağız. İkinci gün gemiyle adaya gideceğiz, orada lokanta olmayacak, yemeğimizi hazırlayacağız. Üçüncü gün ünlü Van kahvaltısı olacak! Akşam evde olacağız, yorgun ama mutlu.' },
 aloud: ['Akşam evde olacağım.', 'Hava nasıl olacak?', 'Kahvaltı dahil mi?', 'Tur kaç gün sürecek?'],
-auto: { min: 45, need: [['any', 2, 'olacak|olacağım|olacağız|olmayacak', 'olacak twice', 'olacak مرتين'], ['any', 2, 'acağız|eceğiz|acağım|eceğim|acak|ecek|yacağız|yeceğiz', 'two plans', 'خطتان']] },
+auto: { min: 40, need: [['any', 2, 'olacak|olacağım|olacağız|olmayacak', 'olacak twice', 'olacak مرتين'], ['end', 2, 'acağız|eceğiz|acağım|eceğim|acak|ecek|yacağız|yeceğiz', 'two plans', 'خطتان']] },
 slips: [
   { who: 'ar', bad: 'Yarın hava güzel.', good: 'Yarın hava güzel olacak.', why: ['“Sa-yakūn” cannot be left out.', '«سيكون» لا تُحذف.'] },
   { who: 'en', bad: 'Orada olacak bir sınav.', good: 'Orada bir sınav olacak.', why: ['“There will be” comes last.', '«سيكون هناك» تأتي في النهاية.'] },

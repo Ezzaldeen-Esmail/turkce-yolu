@@ -95,7 +95,7 @@ mission: { title: ['The job for me', 'العمل المناسب لي'], task: ['
   steps: [['Two things you like doing: -mAyI', 'شيئان تحب فعلهما: ‎-mAyI'], ['Two things you dislike or fear: -mAktAn', 'شيئان لا تحبهما أو تخافهما: ‎-mAktAn'], ['Something you started or decided: -mAyA', 'شيء بدأته أو قررته: ‎-mAyA'], ['What your boss should do: -mAsInI istiyorum', 'ما تريد أن يفعله مديرك: ‎-mAsInI istiyorum'], ['Your conclusion', 'خلاصتك']],
   model: 'İnsanlara bir şey öğretmeyi ve yeni yerler görmeyi seviyorum. Bütün gün masada oturmaktan sıkılıyorum, baskı altında çalışmaktan da hoşlanmıyorum. Geçen yıl rehberlik kursuna gitmeye başladım. Müdürümün beni dinlemesini ve bana güvenmesini istiyorum. Maaşın dolgun olması önemli ama her şey değil. Bence benim için en iyi iş turist rehberliği.' },
 aloud: ['Yemek yapmayı seviyorum.', 'Hata yapmaktan korkma.', 'Türkçe öğrenmeye başladım.', 'Bana yardım etmeni istiyorum.'],
-auto: { min: 55, need: [['any', 1, 'mayı|meyi', '-mAyI', '‎-mAyI'], ['any', 1, 'maktan|mekten', '-mAktAn', '‎-mAktAn'], ['any', 1, 'maya|meye', '-mAyA', '‎-mAyA']] },
+auto: { min: 45, need: [['any', 1, 'mayı|meyi', '-mAyI', '‎-mAyI'], ['any', 1, 'maktan|mekten', '-mAktAn', '‎-mAktAn'], ['any', 1, 'maya|meye', '-mAyA', '‎-mAyA']] },
 slips: [
   { who: 'ar', bad: 'İstiyorum ki sen gel.', good: 'Gelmeni istiyorum.', why: ['“Urīdu an taʾtī”: Turkish says “I want your coming”.', '«أريد أن تأتي» تصبح «أريد مجيئك».'] },
   { who: 'en', bad: 'Yüzmek seviyorum.', good: 'Yüzmeyi seviyorum.', why: ['“I like swimming”: the swimming is an object, so it needs -yi.', '«السباحة» مفعول به فتحتاج ‎-yi.'] },

@@ -90,7 +90,7 @@ mission: { title: ['A message to a friend', 'رسالة إلى صديق'], task:
   steps: [['Greet, and say how long it has been', 'سلّم وقل كم مضى من الوقت'], ['A shared memory with three -ş verbs', 'ذكرى مشتركة مع ثلاثة أفعال بـ ‎-ş'], ['One sentence with birbirimiz-', 'جملة مع birbirimiz-'], ['A place and a time', 'مكان ووقت'], ['A warm ending', 'خاتمة دافئة']],
   model: 'Merhaba Karim, nasılsın? Altı aydır görüşmedik! Dün eski fotoğraflara baktım: Seninle ilk gün yurtta tanıştık, sonra bir pizzayı paylaştık. Bir kez futbol yüzünden tartıştık ama ertesi gün barıştık. Birbirimizden çok şey öğrendik, değil mi? Cumartesi günü iskelenin önünde buluşalım mı? İstersen saat üçte çay içeriz, uzun uzun sohbet ederiz. Seni çok özledim. Görüşmek üzere!' },
 aloud: ['Sinemanın önünde buluştuk.', 'Birbirimize yardım ediyoruz.', 'Özür dilerim. Barışalım mı?', 'Dün Ali’yle görüştüm.'],
-auto: { min: 55, need: [['any', 3, 'görüş|buluş|tanış|paylaş|tartış|barış|anlaş|laştık|leştik|kucaklaş|dertleş|mektuplaş', '-(I)ş / -lAş three times', '‎-(I)ş / -lAş ثلاث مرات'], ['any', 1, 'birbir', 'birbiri', 'birbiri']] },
+auto: { min: 50, need: [['in', 3, 'görüş|buluş|tanış|paylaş|tartış|barış|anlaş|laştık|leştik|kucaklaş|dertleş|mektuplaş', '-(I)ş / -lAş three times', '‎-(I)ş / -lAş ثلاث مرات'], ['in', 1, 'birbir', 'birbiri', 'birbiri']] },
 slips: [
   { who: 'ar', bad: 'Arkadaşıma tartıştım.', good: 'Arkadaşımla tartıştım.', why: ['The partner takes ile, like Arabic “maʿa”.', 'الطرف الآخر يأخذ ile مثل «مع».'] },
   { who: 'en', bad: 'Ali’yi görüştüm.', good: 'Ali’yle görüştüm.', why: ['“I met Ali” has no “with” in English, but Turkish needs ile.', 'التركية تحتاج ile هنا.'] },

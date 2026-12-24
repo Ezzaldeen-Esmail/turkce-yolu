@@ -85,7 +85,7 @@ mission: { title: ['Looking for a partner', 'أبحث عن شريك لغة'], ta
   steps: [['Name, country, city', 'الاسم والبلد والمدينة'], ['Mother tongue and other languages, and how well', 'اللغة الأم واللغات الأخرى ومستواها'], ['Two hobbies', 'هوايتان'], ['Why do you want to practise?', 'لماذا تريد أن تتدرب؟'], ['Which days are you free?', 'في أي أيام أنت متفرغ؟']],
   model: 'Selam! Ben Hana, Ürdünlüyüm, şimdi İzmir’de yaşıyorum. Ana dilim Arapça, İngilizcem çok iyi, Türkçem orta. Müzikten ve yürüyüşten hoşlanıyorum. Türk arkadaşlarla konuşmak istiyorum. Salı ve cuma akşamları müsaitim.' },
 aloud: ['Ana dilim Arapça.', 'Türkçem çok iyi değil ama öğreniyorum.', 'Hangi dilleri biliyorsunuz?', 'Bu Türkçe ne demek?'],
-auto: { min: 25, need: [['any', 2, 'arapça|türkçe|ingilizce|fransızca|almanca|rusça|ispanyolca|farsça|kürtçe|çince|japonca|italyanca|urduca', 'languages', 'لغات']] },
+auto: { min: 25, need: [['any', 1, 'arapça|türkçe|ingilizce|fransızca|almanca|rusça|ispanyolca|farsça|kürtçe|çince|japonca|italyanca|urduca', 'languages', 'لغات']] },
 slips: [
   { who: 'ar', bad: 'Ben Arapça.', good: 'Ben Arabım.', why: ['Arapça is the language, Arap is the person.', '‏Arapça هي اللغة، و Arap هو الشخص. في العربية كلمة «عربي» للاثنين.'] },
   { who: 'en', bad: 'Türkçe konuşmak biliyorum.', good: 'Türkçe biliyorum.', why: ['You simply “know” a language.', 'في التركية «تعرف» اللغة مباشرة.'] },

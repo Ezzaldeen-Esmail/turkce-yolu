@@ -91,7 +91,7 @@ mission: { title: ['My next twelve months', 'سنتي القادمة'], task: ['
   steps: [['Next month', 'الشهر القادم'], ['In the summer', 'في الصيف'], ['One thing you will not do any more', 'شيء لن تفعله بعد الآن'], ['One maybe', 'شيء محتمل'], ['A promise to yourself', 'وعد لنفسك']],
   model: 'Gelecek ay Türkçe sınavına gireceğim. Sınavdan sonra bir hafta dinleneceğim. Yazın bir otelde çalışacağım ve para biriktireceğim. Artık her gün üç saat telefona bakmayacağım! Belki eylülde Van’a gideceğim. Kendime söz veriyorum: Her gün yeni beş kelime öğreneceğim ve vazgeçmeyeceğim.' },
 aloud: ['Yarın ne yapacaksın?', 'Bu akşam dışarı çıkmayacağım.', 'Bize gelecek misiniz?', 'Söz, geç kalmayacağım!'],
-auto: { min: 45, need: [['any', 3, 'acağım|eceğim|yacağım|yeceğim|acağız|eceğiz|acak|ecek', '-(y)AcAk three times', '‎-(y)AcAk ثلاث مرات'], ['any', 1, 'mayacağım|meyeceğim', 'won’t', 'لن']] },
+auto: { min: 35, need: [['any', 3, 'acağım|eceğim|yacağım|yeceğim|acağız|eceğiz|acak|ecek', '-(y)AcAk three times', '‎-(y)AcAk ثلاث مرات'], ['end', 1, 'mayacağım|meyeceğim', 'won’t', 'لن']] },
 slips: [
   { who: 'ar', bad: 'Ben sa geliyorum.', good: 'Ben geleceğim.', why: ['“Sa-” is not at the front: the future is an ending.', 'السين ليست في البداية: المستقبل لاحقة.'] },
   { who: 'en', bad: 'Gideceğim yemek.', good: 'Yemek yiyeceğim.', why: ['“Going to eat” has no “go” in Turkish.', 'لا يوجد فعل «ذهب» في صيغة المستقبل.'] },

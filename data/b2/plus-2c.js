@@ -90,7 +90,7 @@ mission: { title: ['The day everything went wrong', 'يوم سار كل شيء �
   steps: [['Where you were going, and how', 'إلى أين كنت ذاهبًا وكيف'], ['Two sentences with -DIğImdA', 'جملتان مع ‎-DIğImdA'], ['One exact moment: tam … sırada', 'لحظة بعينها: ‏tam … sırada'], ['Who helped you', 'مَن ساعدك'], ['How it ended', 'كيف انتهت']],
   model: 'Geçen bayram ailemi görmek için otobüsle Konya’ya gidiyordum. Otogara vardığımda otobüsüm kalkmak üzereydi. Tam bindiğim sırada çantam açıldı ve bütün portakallar yere düştü! Eğilip toplarken gözlüğüm de kırıldı. Yanımdaki teyze bana gülümsedi ve portakallardan birini soydu. Yolda çok sohbet ettik. Konya’ya geldiğimizde beni ailesiyle tanıştırdı. O gün gözlüğümü kaybettim ama iyi bir dost kazandım.' },
 aloud: ['Eve geldiğimde kimse yoktu.', 'Tam çıktığım sırada telefon çaldı.', 'Gideceğin zaman haber ver.', 'Özür dilerim, trafiğe takıldım.'],
-auto: { min: 60, need: [['any', 2, 'ğımda|ğimde|ğumda|ğümde|ğında|ğinde|ğunda|ğünde|ğımızda|ğimizde|ğumuzda|ğümüzde|klarında|klerinde|zaman', '-DIğIndA / zaman twice', '‎-DIğIndA / zaman مرتين'], ['any', 1, 'sırada', 'sırada', 'sırada']] },
+auto: { min: 50, need: [['any', 2, 'ğımda|ğimde|ğumda|ğümde|ğında|ğinde|ğunda|ğünde|ğımızda|ğimizde|ğumuzda|ğümüzde|klarında|klerinde|zaman', '-DIğIndA / zaman twice', '‎-DIğIndA / zaman مرتين'], ['any', 1, 'sırada', 'sırada', 'sırada']] },
 slips: [
   { who: 'ar', bad: 'Ne zaman geldim, kimse yoktu.', good: 'Geldiğimde kimse yoktu.', why: ['ne zaman only asks; “ʿindamā” is an ending.', '‏ne zaman للسؤال فقط، و«عندما» لاحقة.'] },
   { who: 'en', bad: 'Zaman ben geldim …', good: 'Ben geldiğim zaman …', why: ['zaman stands at the end of its part.', '‏zaman تأتي في آخر جزئها.'] },

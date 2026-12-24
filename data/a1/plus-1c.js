@@ -171,7 +171,7 @@ mission: {
   model: 'Merhaba! Burası benim oda. Bu bir masa, bu bilgisayar, bunlar benim kitaplar. Şu dolap, şu da halı. Halı kırmızı. Bilgisayar yeni değil. Güzel mi?'
 },
 aloud: ['Affedersiniz, bu ne?', 'Burası neresi?', 'Bunlar bardak mı?', 'Hayır, bardak değil, fincan.'],
-auto: { min: 20, need: [['any', 3, 'bu|şu|o|bunlar|şunlar|onlar|burası|şurası|orası', 'bu, şu, o, burası …', '‏bu, şu, o, burası …'], ['any', 1, 'değil', 'değil', 'değil'], ['any', 2, 'kırmızı|mavi|sarı|yeşil|beyaz|siyah|gri|mor|pembe|turuncu|kahverengi|lacivert', 'colours', 'ألوان']] },
+auto: { min: 20, need: [['any', 3, 'bu|şu|o|bunlar|şunlar|onlar|burası|şurası|orası', 'bu, şu, o, burası …', '‏bu, şu, o, burası …'], ['any', 1, 'değil', 'değil', 'değil'], ['any', 1, 'kırmızı|mavi|sarı|yeşil|beyaz|siyah|gri|mor|pembe|turuncu|kahverengi|lacivert', 'colours', 'ألوان']] },
 slips: [
   { who: 'ar', bad: 'Mı bu kitap?', good: 'Bu kitap mı?', why: ['mI comes after the word, not at the start.', '«هل» في أول الجملة العربية، أما mI فتأتي بعد الكلمة.'] },
   { who: 'ar', bad: 'Bu değil kitap.', good: 'Bu kitap değil.', why: ['Değil comes after the word.', '«ليس» قبل الكلمة في العربية، أما değil فبعدها.'] },

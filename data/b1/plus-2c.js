@@ -87,7 +87,7 @@ mission: { title: ['Everybody has advice for me', 'الجميع ينصحني'], 
   steps: [['Two people and what they wanted: -mAmI istedi', 'شخصان وما أراداه: ‎-mAmI istedi'], ['Something you were told NOT to do', 'شيء قيل لك ألا تفعله'], ['The best advice you got', 'أفضل نصيحة تلقيتها'], ['Your decision: -mAyA karar verdim', 'قرارك: ‎-mAyA karar verdim'], ['Your advice to a younger person', 'نصيحتك لمن هو أصغر منك']],
   model: 'Annem doktor olmamı istiyordu, dedem ise dükkânda onunla çalışmamı bekliyordu. Öğretmenim başka ülkeye gitmekten korkmamamı söyledi. Bu, en iyi tavsiyeydi. Sonunda Türkiye’de mimarlık okumaya karar verdim. Annem önce üzüldü ama gitmeme izin verdi. Şimdi küçük kardeşime herkesi dinlemesini ama kararı kendisinin vermesini tavsiye ediyorum.' },
 aloud: ['Beklememi söyledi.', 'Geç kalmamamı istedi.', 'Oturmama izin verir misiniz?', 'Sana ne yapmanı söyledi?'],
-auto: { min: 55, need: [['any', 2, 'mamı|memi|manı|meni|masını|mesini|mamızı|memizi|mamamı|mememi', 'reported requests, twice', 'نقل الطلب مرتين'], ['any', 1, 'karar', 'karar vermek', 'karar vermek']] },
+auto: { min: 40, need: [['end', 2, 'mamı|memi|manı|meni|masını|mesini|mamızı|memizi|mamamı|mememi', 'reported requests, twice', 'نقل الطلب مرتين'], ['any', 1, 'karar', 'karar vermek', 'karar vermek']] },
 slips: [
   { who: 'ar', bad: 'Bana söyledi ki bekle.', good: 'Bana beklememi söyledi.', why: ['“Qāla lī an antaẓir”: the “an” disappears into -memi.', '«قال لي أن أنتظر»: «أن» تذوب في ‎-memi.'] },
   { who: 'en', bad: 'O söyledi beni beklemek.', good: 'Bana beklememi söyledi.', why: ['“Told me to wait”: bana, and the verb last.', '‏bana والفعل في النهاية.'] },

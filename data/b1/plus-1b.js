@@ -90,7 +90,7 @@ mission: { title: ['The day everything went wrong', 'يوم ساء كل شيء']
   steps: [['When and where; the weather', 'متى وأين؛ الجو'], ['What everybody was doing: -Iyordu, three times', 'ماذا كان الجميع يفعلون: ‎-Iyordu ثلاث مرات'], ['Birden …', 'فجأة: ‏Birden …'], ['How you solved it', 'كيف حللتها'], ['How you feel about it today', 'شعورك اليوم']],
   model: 'Geçen kış bir pazar akşamıydı. Dışarıda kar yağıyordu. Kardeşim çizgi film izliyor, annem kek yapıyordu, ben de ders çalışıyordum. Birden mutfaktan duman geldi. Annem telaşlandı, kardeşim “İmdat!” diye bağırdı. Ben hemen fırını kapattım ve pencereyi açtım. Kek kömür gibiydi! O gece pizza yedik. Şimdi her pazar bu hikâyeyi gülerek anlatıyoruz.' },
 aloud: ['Ne yapıyordun?', 'Tam çıkıyordum, telefon çaldı.', 'Eskiden Bursa’da yaşıyordum.', 'Boru patladı, su akıyor!'],
-auto: { min: 55, need: [['any', 3, 'yordum|yordun|yordu|yorduk|yordunuz|yorlardı', '-Iyordu three times', '‎-Iyordu ثلاث مرات'], ['any', 1, 'birden|o sırada|tam', 'birden, o sırada, tam', 'birden, o sırada, tam']] },
+auto: { min: 50, need: [['any', 3, 'yordum|yordun|yordu|yorduk|yordunuz|yorlardı', '-Iyordu three times', '‎-Iyordu ثلاث مرات'], ['any', 1, 'birden|o sırada|tam', 'birden, o sırada, tam', 'birden, o sırada, tam']] },
 slips: [
   { who: 'ar', bad: 'Ben idi uyuyorum.', good: 'Uyuyordum.', why: ['“Kuntu” is the ending -dum at the back.', '«كنت» هي اللاحقة ‎-dum في النهاية.'] },
   { who: 'en', bad: 'Ben kullandım araba kullanmak.', good: 'Eskiden araba kullanıyordum.', why: ['“Used to” is eskiden + -Iyordu.', '«كان من عادتي» = eskiden + ‎-Iyordu.'] },

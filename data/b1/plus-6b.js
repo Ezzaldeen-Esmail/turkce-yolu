@@ -90,7 +90,7 @@ mission: { title: ['Three doors', 'ثلاثة أبواب'], task: ['Ask an older
   steps: [['Who you asked', 'مَن سألت'], ['Their day: two sentences with -(y)IncA', 'يومه: جملتان مع ‎-(y)IncA'], ['Your day: one with -(A/I)r -mAz', 'يومك: جملة مع ‎-(A/I)r -mAz'], ['What has become better, what is missing', 'ما الذي تحسن وما الذي ينقص'], ['One habit you would like to bring back', 'عادة تود إعادتها']],
   model: 'Anneannemle telefonda konuştum. Onun çocukluğunda babası eve gelince herkes sofraya oturuyordu. Yemek bitince dedesi masal anlatıyordu. Benim evimde ise herkes eve girer girmez telefonuna bakıyor. Şimdi evlerimiz daha rahat ve daha sıcak, ama akşam sohbetleri az. Anneannem masalları anlatmaya başlayınca zamanı unuttum. Artık her pazar akşamı onu arıyorum, bana bir masal anlatıyor.' },
 aloud: ['Eve gelince beni ara.', 'Varır varmaz ararım.', 'Sen gelmeyince merak ettim.', 'Büyüyünce ne olacaksın?'],
-auto: { min: 60, need: [['any', 2, 'ınca|ince|unca|ünce', '-(y)IncA twice', '‎-(y)IncA مرتين'], ['any', 1, 'maz|mez', '-(A/I)r -mAz', '‎-(A/I)r -mAz']] },
+auto: { min: 50, need: [['any', 2, 'ınca|ince|unca|ünce', '-(y)IncA twice', '‎-(y)IncA مرتين'], ['any', 1, 'maz|mez', '-(A/I)r -mAz', '‎-(A/I)r -mAz']] },
 slips: [
   { who: 'ar', bad: 'Ne zaman geldim, uyudum.', good: 'Gelince uyudum.', why: ['ne zaman only asks. “When I came” is -ince.', '‏ne zaman للسؤال فقط. و«عندما أتيت» هي ‎-ince.'] },
   { who: 'en', bad: 'Ben gelincem …', good: 'Ben gelince …', why: ['No person ending after -ince.', 'لا لاحقة شخص بعد ‎-ince.'] },

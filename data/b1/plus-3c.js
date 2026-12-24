@@ -98,7 +98,7 @@ mission: { title: ['A letter to my old self', 'رسالة إلى نفسي الق
   steps: [['What happened', 'ماذا حدث'], ['Two sentences with -mAlIydIm', 'جملتان مع ‎-mAlIydIm'], ['One with -mAmAlIydIm', 'جملة مع ‎-mAmAlIydIm'], ['What somebody told you', 'ماذا قال لك أحدهم'], ['What you do differently today', 'ما الذي تفعله الآن بشكل مختلف']],
   model: 'Geçen yıl kışın Erzurum’a gittim. Yanıma sadece ince bir ceket aldım. Hava durumuna bakmalıydım ve kalın bir mont almalıydım! İlk gün iki saat dışarıda yürüdüm, sonra hasta oldum. O kadar yürümemeliydim. Pansiyon sahibi gülerek “Oğlum, bana sormalıydın” dedi ve bana kendi kazağını verdi. Şimdi her yolculuktan önce hava durumuna bakıyorum.' },
 aloud: ['Bana söylemeliydin.', 'O kadar yememeliydim.', 'Ne yapmalıydım?', 'Haklısın, bir dahaki sefere dikkat ederim.'],
-auto: { min: 55, need: [['any', 2, 'malıydım|meliydim|malıydık|meliydik|malıydın|meliydin|malıydı|meliydi', '-mAlIydI twice', '‎-mAlIydI مرتين'], ['any', 1, 'mamalıydım|memeliydim|mamalıydık|memeliydik|yürümemeliydim', '-mAmAlIydI', '‎-mAmAlIydI']] },
+auto: { min: 50, need: [['any', 2, 'malıydım|meliydim|malıydık|meliydik|malıydın|meliydin|malıydı|meliydi', '-mAlIydI twice', '‎-mAlIydI مرتين'], ['any', 1, 'mamalıydım|memeliydim|mamalıydık|memeliydik|yürümemeliydim', '-mAmAlIydI', '‎-mAmAlIydI']] },
 slips: [
   { who: 'ar', bad: 'Lazım idi sen söylemek.', good: 'Söylemeliydin.', why: ['“Kāna yanbaghī an” is one word in Turkish.', '«كان ينبغي أن» كلمة واحدة في التركية.'] },
   { who: 'en', bad: 'Gitmeliydim. (you did go)', good: 'İyi ki gittim.', why: ['gitmeliydim means you did NOT go. If you went and are glad: iyi ki gittim.', '‏gitmeliydim تعني أنك لم تذهب. وإن ذهبت وأنت مسرور فقل ‏iyi ki gittim.'] },

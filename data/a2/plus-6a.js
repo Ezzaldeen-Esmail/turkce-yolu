@@ -92,7 +92,7 @@ mission: { title: ['Why should we take you?', 'لماذا نختارك؟'], task
   steps: [['Who you are', 'من أنت'], ['Languages and skills: -(y)Abil, three times', 'اللغات والمهارات: ‎-(y)Abil ثلاث مرات'], ['One honest “can’t”', '«لا أستطيع» واحدة بصدق'], ['Experience: what you did before', 'الخبرة: ماذا عملت من قبل'], ['When you can start', 'متى تستطيع البدء']],
   model: 'Merhaba, adım Lina, yirmi iki yaşındayım. Kitapçı ilanınız için geldim. Arapça, İngilizce ve Türkçe konuşabiliyorum. Kasa kullanabilirim ve ekiple iyi çalışabilirim. Ağır kutuları tek başıma taşıyamam ama müşterilere iyi kitaplar önerebilirim. Geçen yıl bir kütüphanede çalıştım. Hafta içi öğleden sonra gelebilirim. Gelecek hafta başlayabilirim.' },
 aloud: ['Üç dil konuşabiliyorum.', 'Araba kullanamam.', 'Hafta sonu çalışabilir misiniz?', 'Dün gece uyuyamadım.'],
-auto: { min: 45, need: [['any', 2, 'abilirim|ebilirim|yabilirim|yebilirim|abiliyorum|ebiliyorum|yabiliyorum|yebiliyorum', 'can, twice', '«أستطيع» مرتين'], ['any', 1, 'amam|emem|yamam|yemem|amıyorum|emiyorum|yamıyorum|yemiyorum', 'can’t, once', '«لا أستطيع» مرة']] },
+auto: { min: 40, need: [['end', 2, 'abilirim|ebilirim|yabilirim|yebilirim|abiliyorum|ebiliyorum|yabiliyorum|yebiliyorum', 'can, twice', '«أستطيع» مرتين'], ['end', 1, 'amam|emem|yamam|yemem|amıyorum|emiyorum|yamıyorum|yemiyorum', 'can’t, once', '«لا أستطيع» مرة']] },
 slips: [
   { who: 'ar', bad: 'Ben yapabilirim konuşmak.', good: 'Konuşabilirim.', why: ['“Astaṭīʿ an” is not a second verb: it goes inside.', '«أستطيع أن» ليست فعلًا ثانيًا بل تدخل في الفعل.'] },
   { who: 'en', bad: 'Can sen yüz?', good: 'Yüzebilir misin?', why: ['No word in front; everything is in the ending.', 'لا كلمة في البداية، كل شيء في اللاحقة.'] },

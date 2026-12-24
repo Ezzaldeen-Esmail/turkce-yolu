@@ -87,7 +87,7 @@ mission: { title: ['What Turkish taught me', 'ما علمتني إياه الت�
   steps: [['One thing that is easy for you', 'شيء سهل عليك'], ['One that is hard in spite of your work: … rağmen', 'شيء صعب رغم جهدك: ‏… rağmen'], ['The funny mistake', 'الخطأ المضحك'], ['What you do now rather than keep silent: -mAktAnsA', 'ما تفعله الآن بدل السكوت: ‎-mAktAnsA'], ['A tip for others', 'نصيحة للآخرين']],
   model: 'Arapçada fiil çoğu zaman başta, Türkçede sonda. Buna alıştım ama çok çalışmama rağmen p ve b seslerini karıştırıyorum. Bir gün garsona “Bir pardak su lütfen” dedim. Garson gülmesine rağmen hemen “bardağımı” getirdi. Şimdi susmaktansa ellerimle anlatıyorum. Size tavsiyem: Hata yapmaktan korkmayın, en güzel hikâyeler hatalardan çıkıyor.' },
 aloud: ['Yağmura rağmen gittik.', 'Çok çalışmama rağmen karıştırıyorum.', 'Susmaktansa konuş!', 'Her şeye rağmen mutluyum.'],
-auto: { min: 55, need: [['any', 1, 'rağmen', 'rağmen', 'rağmen'], ['any', 1, 'maktansa|mektense|susmaktansa|beklemektense', '-mAktAnsA', '‎-mAktAnsA']] },
+auto: { min: 45, need: [['any', 1, 'rağmen', 'rağmen', 'rağmen'], ['any', 1, 'maktansa|mektense|susmaktansa|beklemektense', '-mAktAnsA', '‎-mAktAnsA']] },
 slips: [
   { who: 'ar', bad: 'rağmen yağmur', good: 'yağmura rağmen', why: ['“Raghma” comes before in Arabic, after in Turkish.', '«رغم» تسبق في العربية وتأتي بعد الاسم في التركية.'] },
   { who: 'en', bad: 'Rağmen hastaydı, geldi.', good: 'Hasta olmasına rağmen geldi.', why: ['“Although” does not open the sentence.', '«رغم» لا تفتتح الجملة.'] },

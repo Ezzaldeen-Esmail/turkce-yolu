@@ -90,7 +90,7 @@ mission: { title: ['Then and now', 'آنذاك والآن'], task: ['Tell yourse
   steps: [['Two things you no longer do: artık … -mIyorum', 'شيئان لم تعد تفعلهما: ‏artık … -mIyorum'], ['One thing you do now', 'شيء صرت تفعله'], ['One thing that is still the same: hâlâ', 'شيء ما زال كما هو: ‏hâlâ'], ['A comparison with sanki', 'تشبيه بـ sanki'], ['A kind sentence to yourself', 'جملة لطيفة لنفسك']],
   model: 'Merhaba eski ben! Artık her şeyden korkmuyorum. Artık “bilmiyorum” demekten utanmıyorum. Şimdi başka bir ülkede yaşıyor, Türkçe kavga bile edebiliyorum! Ama hâlâ sabahları çayımı kahvaltıdan önce içiyorum, hâlâ uçakta uyuyamıyorum. Bazen kalabalık bir sokakta yürürken sanki seni görüyorum: Büyük bir bavulla, küçük adımlarla yürüyorsun. Mutluymuş gibi yapma, üzülmek de güzel. Merak etme, yolun sonunda ben varım.' },
 aloud: ['Artık burada yaşamıyorum.', 'Sanki beni duymuyor.', 'Uyuyormuş gibi yapma!', 'Hâlâ seni bekliyorum.'],
-auto: { min: 60, need: [['any', 2, 'artık', 'artık twice', 'artık مرتين'], ['any', 1, 'sanki', 'sanki', 'sanki'], ['any', 1, 'hâlâ', 'hâlâ', 'hâlâ']] },
+auto: { min: 55, need: [['any', 2, 'artık', 'artık twice', 'artık مرتين'], ['any', 1, 'sanki', 'sanki', 'sanki'], ['any', 1, 'hâlâ', 'hâlâ', 'hâlâ']] },
 slips: [
   { who: 'ar', bad: 'Artık çalışıyorum orada. (no longer)', good: 'Artık orada çalışmıyorum.', why: ['“Lam yaʿud” needs a negative verb too: -mıyorum.', '«لم يعد» تحتاج هنا فعلًا منفيًا: ‎-mıyorum.'] },
   { who: 'en', bad: 'Sanki eğer …', good: 'Sanki …', why: ['“As if” is one word, without eğer.', '«كأن» كلمة واحدة بلا eğer.'] },

@@ -91,7 +91,7 @@ mission: { title: ['Three rules for my town', 'ثلاث قواعد لبلدتي'
   steps: [['The place, in two sentences', 'المكان في جملتين'], ['What grows with the visitors: two -DIkçA', 'ما يزداد مع الزوار: مرتان ‎-DIkçA'], ['A benefit and a harm: bir yandan … bir yandan …', 'فائدة وضرر: ‏bir yandan … bir yandan …'], ['Three rules', 'ثلاث قواعد'], ['A condition: … -DIğI sürece …', 'شرط: ‏… -DIğI sürece …']],
   model: 'Ailem Ürdün’de küçük bir vadide yaşıyor. Eskiden orada sadece çobanlar vardı. Turistler geldikçe yeni kafeler açılıyor, gençler iş buluyor. Bir yandan bu çok güzel. Bir yandan da kalabalık arttıkça vadi kirleniyor. Bence üç kural lazım: Arabalar dışarıda kalsın, herkes çöpünü yanında götürsün ve rehberler köyden olsun. Misafirler bu kurallara uyduğu sürece kapımız herkese açık.' },
 aloud: ['Yaşadıkça öğreniyoruz.', 'Hava gittikçe soğuyor.', 'Burada kaldığınız sürece misafirimizsiniz.', 'Çalışmadığın sürece başaramazsın.'],
-auto: { min: 65, need: [['any', 2, 'dıkça|dikçe|dukça|dükçe|tıkça|tikçe|tukça|tükçe', '-DIkçA twice', '‎-DIkçA مرتين'], ['any', 1, 'sürece', 'sürece', 'sürece']] },
+auto: { min: 50, need: [['any', 2, 'dıkça|dikçe|dukça|dükçe|tıkça|tikçe|tukça|tükçe', '-DIkçA twice', '‎-DIkçA مرتين'], ['any', 1, 'sürece', 'sürece', 'sürece']] },
 slips: [
   { who: 'ar', bad: 'Her ne zaman okurum, o zaman öğrenirim.', good: 'Okudukça öğreniyorum.', why: ['“Kullamā” is one ending in Turkish.', '«كلما» لاحقة واحدة في التركية.'] },
   { who: 'en', bad: 'Daha okurum, daha öğrenirim.', good: 'Okudukça daha çok öğreniyorum.', why: ['“The more, the more” is not said twice.', 'لا تتكرر «كلما» مرتين.'] },

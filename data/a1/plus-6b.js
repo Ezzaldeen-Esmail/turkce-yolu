@@ -94,7 +94,7 @@ mission: { title: ['How do I get to you?', 'كيف أصل إليك؟'], task: ['
   steps: [['Start at a stop or a square', 'ابدأ من موقف أو ميدان'], ['Give two directions', 'أعطِ اتجاهين'], ['Name two places: what is next to them, opposite them?', 'اذكر مكانين: ماذا بجانبهما ومقابلهما؟'], ['Say which house: the one …ki', 'قل أي بيت: ‏…ki'], ['Say what there is in front of or behind the house', 'قل ماذا يوجد أمام البيت أو خلفه']],
   model: 'Otobüsten in ve düz yürü. Bankanın yanındaki sokaktan sağa dön. Sokağın sonunda bir park var. Parkın karşısındaki beyaz bina bizim ev. Önünde büyük bir ağaç var. Kapının yanında zil var, adım orada!' },
 aloud: ['Affedersiniz, en yakın durak nerede?', 'Düz gidin, sonra sağa dönün.', 'Bankanın karşısında mı, yanında mı?', 'Köşedeki fırın çok iyi.'],
-auto: { min: 40, need: [['any', 3, 'yanında|yanındaki|önünde|önündeki|arkasında|arkasındaki|karşısında|karşısındaki|arasında|altında|üstünde|içinde|ortasında|sonunda|sağında|solunda|yakınında', 'position words', 'كلمات مكان']] },
+auto: { min: 30, need: [['any', 3, 'yanında|yanındaki|önünde|önündeki|arkasında|arkasındaki|karşısında|karşısındaki|arasında|altında|üstünde|içinde|ortasında|sonunda|sağında|solunda|yakınında', 'position words', 'كلمات مكان']] },
 slips: [
   { who: 'ar', bad: 'yanında okul', good: 'okulun yanında', why: ['The place you know comes first, with -(n)In.', '«بجانب المدرسة» تنعكس: المدرسة أولًا مع ‎-(n)In.'] },
   { who: 'en', bad: 'Kedi altında masa.', good: 'Kedi masanın altında.', why: ['The position word comes last.', 'كلمة المكان في الآخر.'] },

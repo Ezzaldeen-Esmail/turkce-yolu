@@ -161,7 +161,7 @@ mission: {
   model: 'Benim adım Hana. H, A, N, A. Doğum günüm on Mayıs. Pazartesi günü ders var, salı günü iş var, pazar günü tatil. Bugün çarşamba, yarın perşembe. İlkbahar çok güzel!'
 },
 aloud: ['Işıl, I, Ş, I, L.', 'Bugün çarşamba.', 'Ağustos çok sıcak.', 'Üç kuş, dört ördek.'],
-auto: { min: 20, need: [['any', 5, 'pazartesi|salı|çarşamba|perşembe|cuma|cumartesi|pazar', 'days of the week', 'أيام الأسبوع'], ['any', 4, 'var|yok', 'var or yok', '‏var أو yok']] },
+auto: { min: 20, need: [['any', 5, 'pazartesi|salı|çarşamba|perşembe|cuma|cumartesi|pazar', 'days of the week', 'أيام الأسبوع'], ['any', 2, 'var|yok', 'var or yok', '‏var أو yok']] },
 slips: [
   { who: 'ar', bad: 'yağmur: “yaghmur”', good: 'yağmur: “yaamur”', why: ['ğ is not a rough gh. It only makes the a long.', '‏ğ ليس غ، بل يطيل a فقط.'] },
   { who: 'ar', bad: 'Bir bardak su, lutfen.', good: 'Bir bardak su, lütfen.', why: ['u and ü are different letters. Arabic writes both with the letter waw, so listen carefully.', '‏u و ü حرفان مختلفان. نكتبهما في العربية بالواو، فانتبه إلى الفرق.'] },

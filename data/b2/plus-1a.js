@@ -88,7 +88,7 @@ mission: { title: ['Five things only', 'خمسة أشياء فقط'], task: ['Yo
   steps: [['Where you are going, and the weather', 'إلى أين تذهب والطقس'], ['Five things, each with a reason', 'خمسة أشياء ومع كل منها سبب'], ['Four -(I)n / -(I)l verbs', 'أربعة أفعال بـ ‎-(I)n / -(I)l'], ['What you leave at home on purpose', 'ما تتركه في البيت عمدًا'], ['A piece of advice', 'نصيحة']],
   model: 'Kasımda bir haftalığına Trabzon’a gidiyorum. Orada hava yağmurlu, bu yüzden önce yağmurluğumu alıyorum. İkincisi kalın bir kazak, çünkü akşamları kalın giyinmezsem hemen üşürüm. Üçüncüsü küçük bir havlu: Her yerde yıkanıp kurulanabilirim. Dördüncüsü bir kitap, otobüste sıkılmamak için. Beşincisi rahat ayakkabı, yoksa çok yorulurum. Saç kurutma makinesini evde bırakıyorum. Size tavsiyem: Bir gün önce hazırlanın ve telaşlanmayın.' },
 aloud: ['Hâlâ hazırlanmadın mı?', 'Yıkanıyorum, beş dakika bekle.', 'Üzülme, her şey düzelir.', 'Kendine iyi bak!'],
-auto: { min: 60, need: [['any', 3, 'yıkan|giyin|hazırlan|kurulan|taran|süslen|saklan|dinlen|telaşlan|yorul|üzül|taşın|övün', 'reflexive verbs three times', 'أفعال انعكاسية ثلاث مرات']] },
+auto: { min: 55, need: [['in', 3, 'yıkan|giyin|hazırlan|kurulan|taran|süslen|saklan|dinlen|telaşlan|yorul|üzül|taşın|övün', 'reflexive verbs three times', 'أفعال انعكاسية ثلاث مرات']] },
 slips: [
   { who: 'ar', bad: 'Kendimi yıkandım.', good: 'Yıkandım.', why: ['Like “istaḥmamtu”: no extra “nafsī”.', 'مثل «استحممت»: لا حاجة إلى «نفسي».'] },
   { who: 'en', bad: 'Sabah yıkadım.', good: 'Sabah yıkandım.', why: ['English “I washed” needs no object. Turkish asks: washed what?', 'الفعل yıkadım يحتاج مفعولًا: غسلت ماذا؟'] },

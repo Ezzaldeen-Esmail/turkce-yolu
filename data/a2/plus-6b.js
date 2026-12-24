@@ -94,7 +94,7 @@ mission: { title: ['Something is wrong with the room', 'مشكلة في الغر
   steps: [['Greet, and give your room number', 'سلّم واذكر رقم غرفتك'], ['Say what is wrong', 'قل ما المشكلة'], ['A very polite request', 'طلب مهذب جدًا'], ['Ask permission for something', 'اطلب الإذن بشيء'], ['Say what might change', 'قل ما قد يتغير']],
   model: 'İyi günler. 12–15 Mayıs için iki kişilik bir oda ayırabilir misiniz? Sessiz bir oda istiyoruz. Trenimiz geç geliyor, gece on birde orada olabiliriz. O saatte giriş yapabilir miyiz? Küçük bir kedimiz var, onu da getirebilir miyiz? Planımız değişebilir, bir gün daha kalabiliriz. Bize telefon numaranızı gönderebilir misiniz? Teşekkürler, iyi çalışmalar.' },
 aloud: ['Girebilir miyim?', 'Bize yardım edebilir misiniz?', 'Yarın yağmur yağabilir.', 'Burada fotoğraf çekemezsiniz.'],
-auto: { min: 45, need: [['any', 1, 'miyim|miyiz', 'may I, may we', 'هل يمكنني'], ['any', 1, 'misiniz', 'could you', 'هل يمكنكم'], ['any', 1, 'abiliriz|ebiliriz|abilir|ebilir|yabilir|yebilir|abilirim|ebilirim|meyebilir|mayabilir', 'might', 'قد']] },
+auto: { min: 45, need: [['any', 1, 'miyim|miyiz', 'may I, may we', 'هل يمكنني'], ['any', 1, 'misiniz', 'could you', 'هل يمكنكم'], ['end', 1, 'abiliriz|ebiliriz|abilir|ebilir|yabilir|yebilir|abilirim|ebilirim|meyebilir|mayabilir', 'might', 'قد']] },
 slips: [
   { who: 'ar', bad: 'Mümkün girmek?', good: 'Girebilir miyim?', why: ['“Mumkin adkhul?” is understood, but this is what people say.', '«ممكن أدخل؟» تُفهم حرفيًا، لكن هذا ما يقوله الناس.'] },
   { who: 'en', bad: 'Ben gelemem. (you mean: I might not)', good: 'Gelmeyebilirim.', why: ['gelemem is a clear “I can’t”.', '‏gelemem تعني بوضوح «لا أستطيع».'] },

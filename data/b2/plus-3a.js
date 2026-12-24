@@ -91,7 +91,7 @@ mission: { title: ['The person who changed me', 'الشخص الذي غيّرن�
   steps: [['Who, and what they are like: two character words', 'مَن هو وكيف طباعه: كلمتان عن الطباع'], ['What they made you do: -DIr, -t or -Ir', 'ماذا جعلك تفعل: ‎-DIr أو ‎-t أو ‎-Ir'], ['What made you laugh or cry', 'ما الذي أضحكك أو أبكاك'], ['One small scene', 'مشهد صغير'], ['What is different today', 'ما المختلف اليوم']],
   model: 'Üniversitede ilk ev arkadaşım Kemal’di. Çok azimli ama biraz şımarıktı. Beni her sabah altıda uyandırıyor, yağmurda bile bana spor yaptırıyordu. İlk hafta onu hiç sevmedim. Bir akşam çok üzgündüm; Kemal bana çorba içirdi, sonra komik sesler çıkarıp beni güldürdü. O gece bana hayatını anlattı. Ondan sabırlı olmayı öğrendim. Şimdi ayrı şehirlerdeyiz ama ben hâlâ altıda kalkıyorum.' },
 aloud: ['Saçımı kestirmek istiyorum.', 'Beni güldürme!', 'Seni en çok ne kızdırır?', 'Telefonumu tamir ettirdim.'],
-auto: { min: 60, need: [['any', 3, 'tır|tir|tur|tür|dırı|diri|duru|dürü|dırd|dird|durd|dürd|irdi|ırdı|lattı|letti|uttu|ütt|içir|bekletti|lattır|yaptır', 'the causative three times', 'التعدية ثلاث مرات']] },
+auto: { min: 55, need: [['in', 3, 'tır|tir|tur|tür|dırı|diri|duru|dürü|dırd|dird|durd|dürd|irdi|ırdı|lattı|letti|uttu|ütt|içir|bekletti|lattır|yaptır', 'the causative three times', 'التعدية ثلاث مرات']] },
 slips: [
   { who: 'ar', bad: 'Saçımı kestim. (at the barber’s)', good: 'Saçımı kestirdim.', why: ['Arabic says “I cut my hair”; Turkish shows that the barber did it.', 'نقول «قصصت شعري»، والتركية تُظهر أن الحلاق فعل ذلك.'] },
   { who: 'en', bad: 'Saçımı kestirdim aldım.', good: 'Saçımı kestirdim.', why: ['“Have … done” is one word.', '«جعلته يُقص» كلمة واحدة.'] },

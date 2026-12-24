@@ -91,7 +91,7 @@ mission: { title: ['How it is done', 'كيف يُصنع'], task: ['Explain a dis
   steps: [['What it is', 'ما هو'], ['What is needed', 'ما الذي يلزم'], ['Five steps with the passive: önce, sonra, en son', 'خمس خطوات بالمجهول: ‏önce, sonra, en son'], ['One thing that is never done: -mAz', 'شيء لا يُفعل أبدًا: ‎-mAz'], ['How it is served or used', 'كيف يُقدَّم أو يُستخدم']],
   model: 'Humus nohutla yapılır. Nohutlar sert olur, bu yüzden akşamdan suya konur. Ertesi gün yumuşayana kadar pişirilir. Sonra nohutlar ezilir; tahin, limon, sarımsak ve tuz eklenir. Hepsi iyice karıştırılır. Humusa asla şeker konmaz! En son bir tabağa alınır, üstüne zeytinyağı dökülür. Sıcak ekmekle yenir ve mutlaka paylaşılır.' },
 aloud: ['Şifreniz kabul edilmedi.', 'Bu kelime nasıl yazılır?', 'Burada sigara içilmez.', 'Bilgisayarım tamir edildi mi?'],
-auto: { min: 60, need: [['any', 5, 'ılır|ilir|ulur|ülür|ınır|inir|unur|ünür|anır|enir|onur|onmaz|enmez|anmaz|ıldı|ildi|uldu|üldü|ndı|ndi|ılmaz|ilmez|edilir', 'the passive five times', 'المجهول خمس مرات']] },
+auto: { min: 45, need: [['in', 5, 'ılır|ilir|ulur|ülür|ınır|inir|unur|ünür|anır|enir|onur|onmaz|enmez|anmaz|ıldı|ildi|uldu|üldü|ndı|ndi|ılmaz|ilmez|edilir', 'the passive five times', 'المجهول خمس مرات']] },
 slips: [
   { who: 'ar', bad: 'Kapıyı açıldı.', good: 'Kapı açıldı.', why: ['Like the nāʾib al-fāʿil: it is a subject, no -(y)I.', 'مثل نائب الفاعل: مرفوع، فلا ‎-(y)I.'] },
   { who: 'en', bad: 'Kapı açık oldu.', good: 'Kapı açıldı.', why: ['“Was opened” is one word in Turkish.', '«فُتح» كلمة واحدة في التركية.'] },

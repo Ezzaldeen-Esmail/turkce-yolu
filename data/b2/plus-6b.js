@@ -95,7 +95,7 @@ mission: { title: ['In spite of everything', 'رغم كل شيء'], task: ['Tell
   steps: [['Who, and what the difficulty was', 'مَن هو وما الصعوبة'], ['Two things at once: … da … da', 'أمران معًا: ‏… da … da'], ['What people said', 'ماذا قال الناس'], ['Whether … or not: -sA da -mAsA da', 'سواء … أم لا: ‎-sA da -mAsA da'], ['Where the person is today', 'أين هو اليوم']],
   model: 'Dayım Samir otuz yaşında görme yetisini kaybetti. İşini de arabasını da bırakmak zorunda kaldı. Herkes “Artık evde otur” dedi. O ise mutfağa girdi ve kokularla yemek yapmayı öğrendi. “Görsem de görmesem de soğan ağlatıyor” diye şaka yapıyordu. Önce komşulara pişirdi, sonra küçük bir lokanta açtı. Bugün lokantasında ben de çalışıyorum. Bir çorbasını iç de âşık olma! Ona nasıl başardığını soranlara hep aynı cevabı veriyor: “Tuzunu denemeden vazgeçme.”' },
 aloud: ['Ben de geliyorum!', 'Anahtar sende mi, bende mi?', 'İstesen de istemesen de geliyoruz.', 'Gel de inanma!'],
-auto: { min: 65, need: [['any', 3, 'da|de', 'da / de three times', 'da / de ثلاث مرات'], ['any', 1, 'sa|se|sem|sam|sen|san', '-sA da -mAsA da', '‎-sA da -mAsA da']] },
+auto: { min: 65, need: [['any', 3, 'da|de', 'da / de three times', 'da / de ثلاث مرات'], ['end', 2, 'sa|se|sem|sam|sen|san|sek|sak', '-sA da -mAsA da', '‎-sA da -mAsA da']] },
 slips: [
   { who: 'ar', bad: 'Bende geliyorum.', good: 'Ben de geliyorum.', why: ['“Anā ayḍan” is two words, in Turkish too.', '«أنا أيضًا» كلمتان، وفي التركية كذلك.'] },
   { who: 'en', bad: 'Ben istiyorum de.', good: 'Ben de istiyorum.', why: ['“Too” stands at the end in English, after the word itself in Turkish.', '«أيضًا» تقف في التركية بعد الكلمة نفسها.'] },

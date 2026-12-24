@@ -90,7 +90,7 @@ mission: { title: ['The news interview', 'مقابلة للأخبار'], task: [
   steps: [['What it is and what it is for: … işe yarıyor', 'ما هو وما فائدته: ‏… işe yarıyor'], ['The inventor: … olduğunu söyledi', 'المخترع: ‏… olduğunu söyledi'], ['A user: … olmadığını söyledi', 'مستخدم: ‏… olmadığını söyledi'], ['An expert, with a doubt: … olup olmadığını …', 'خبير وشك: ‏… olup olmadığını …'], ['Your last sentence', 'جملتك الأخيرة']],
   model: 'Amman’da bir lise öğrencisi, bitkilerle konuşan bir saksı yaptı. Saksının içinde küçük bir sensör var; toprak kuru olunca “Susadım!” diyor. Mucit Rami, annesinin çiçekleri hep unuttuğunu, fikrin böyle doğduğunu söyledi. Annesi ise saksının çok güzel olduğunu ama gece üçte bağırmasının güzel olmadığını anlattı. Bir uzman, bunun bitkiler için iyi olup olmadığını henüz bilmediğini belirtti. Saksıya sorduk: Su istedi.' },
 aloud: ['Hasta olduğunu söyledi.', 'Vaktim olmadığını söyledim.', 'Bana kaç yaşında olduğumu sordu.', 'Boş oda olup olmadığını sorabilir misin?'],
-auto: { min: 60, need: [['any', 2, 'olduğunu|olduklarını|olduğumu|olduğunuzu|olduğumuzu', 'olduğunu twice', 'olduğunu مرتين'], ['any', 1, 'olmadığını|olmadıklarını|olmadığımı', 'olmadığını', 'olmadığını']] },
+auto: { min: 55, need: [['any', 1, 'olduğunu|olduklarını|olduğumu|olduğunuzu|olduğumuzu', 'olduğunu', 'olduğunu'], ['any', 1, 'olmadığını|olmadıklarını|olmadığımı', 'olmadığını', 'olmadığını']] },
 slips: [
   { who: 'ar', bad: 'Söyledi ki hasta.', good: 'Hasta olduğunu söyledi.', why: ['Arabic “innahu marīḍ” has no verb; Turkish adds olmak.', '«إنه مريض» بلا فعل، والتركية تضيف olmak.'] },
   { who: 'en', bad: 'Parası yok olduğunu söyledi.', good: 'Parası olmadığını söyledi.', why: ['yok becomes olmadığını.', '‏yok تصبح olmadığını.'] },

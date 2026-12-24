@@ -89,7 +89,7 @@ mission: { title: ['One day in my city', 'يوم في مدينتي'], task: ['A 
   steps: [['Morning: two actions with -(y)Ip', 'الصباح: فعلان مع ‎-(y)Ip'], ['What to eat, and where', 'ماذا يأكل وأين'], ['A strong recommendation: … yemeden, … görmeden dönmeyin!', 'توصية قوية: ‏… yemeden / görmeden dönmeyin!'], ['A warning: … sormadan …', 'تحذير: ‏… sormadan …'], ['The evening', 'المساء']],
   model: 'Kahire’de bir gün. Sabah erken kalkıp piramitlere gidin, hava serin olur. Fiyatı sormadan deveye binmeyin! Öğlen eski şehre dönüp küçük bir lokantada koşari yiyin. Han el-Halili’de pazarlık yapmadan hiçbir şey almayın. Akşam bir tekneye binip Nil’de güneşin batışını izleyebilirsiniz. Nil’i görmeden Kahire’den ayrılmayın!' },
 aloud: ['Kalkıp giyindim.', 'Kahvaltı yapmadan çıktım.', 'Burada oturup bir çay içelim mi?', 'Baklava yemeden dönmeyin!'],
-auto: { min: 45, need: [['any', 2, 'ıp|ip|up|üp|yıp|yip|yup|yüp', '-(y)Ip twice', '‎-(y)Ip مرتين'], ['any', 1, 'madan|meden', '-mAdAn', '‎-mAdAn']] },
+auto: { min: 40, need: [['any', 2, 'ıp|ip|up|üp|yıp|yip|yup|yüp', '-(y)Ip twice', '‎-(y)Ip مرتين'], ['any', 1, 'madan|meden', '-mAdAn', '‎-mAdAn']] },
 slips: [
   { who: 'ar', bad: 'Geldim ve oturdum ve yedim ve …', good: 'Gelip oturdum, sonra yedim.', why: ['Arabic likes “wa … wa”; Turkish likes -ip.', 'العربية تحب «و … و» والتركية تفضل ‎-ip.'] },
   { who: 'en', bad: 'yemeksiz çıktı (without eating)', good: 'yemeden çıktı', why: ['Without + verb: -mAdAn.', '«دون» + فعل: ‎-mAdAn.'] },

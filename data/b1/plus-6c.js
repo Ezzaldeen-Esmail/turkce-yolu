@@ -91,7 +91,7 @@ mission: { title: ['The door opposite', 'الباب المقابل'], task: ['In
   steps: [['Who you are and which flat', 'من أنت وأي شقة'], ['How long it has been: -(y)AlI … oldu', 'كم مضى: ‎-(y)AlI … oldu'], ['What has been good since then: … beri', 'ما الجيد منذ ذلك الحين: ‏… beri'], ['An idea for everybody', 'فكرة للجميع'], ['Day, time, place', 'اليوم والساعة والمكان']],
   model: 'Merhaba komşular! Ben 12 numaradan Omar. Bu binaya taşınalı sekiz ay oldu. Geldiğimden beri herkes asansörde bana gülümsüyor, çok teşekkür ederim. Ama çoğunuzun adını hâlâ bilmiyorum. Bir fikrim var: Cumartesi günü saat dörtte bahçede birlikte çay içelim. Ben annemin tarifiyle tatlı yapacağım. Elinizde bir şey varsa getirin, yoksa sadece gelin. Görüşmek üzere!' },
 aloud: ['Geldiğimden beri her gün çay içiyorum.', 'Taşınalı bir yıl oldu.', 'Buraya geleli ne kadar oldu?', 'Bir şeye ihtiyacınız olursa buradayım.'],
-auto: { min: 55, need: [['any', 1, 'beri', 'beri', 'beri'], ['any', 1, 'alı|eli', '-(y)AlI', '‎-(y)AlI']] },
+auto: { min: 50, need: [['any', 1, 'beri', 'beri', 'beri'], ['any', 1, 'alı|eli', '-(y)AlI', '‎-(y)AlI']] },
 slips: [
   { who: 'ar', bad: 'Beri geldim …', good: 'Geldiğimden beri …', why: ['“Mundhu” comes first in Arabic, beri last in Turkish.', '«منذ» تأتي أولًا في العربية، و beri تأتي أخيرًا في التركية.'] },
   { who: 'en', bad: 'Geldiğimden beri çok çalıştım. (still)', good: 'Geldiğimden beri çok çalışıyorum.', why: ['“I have worked” still goes on: -ıyor.', 'ما زال مستمرًا: ‎-ıyor.'] },

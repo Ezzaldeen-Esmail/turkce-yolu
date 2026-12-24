@@ -88,7 +88,7 @@ mission: { title: ['It is never too late', 'لا يفوت الأوان أبدً�
   steps: [['Your opinion: Bence …', 'رأيك: ‏Bence …'], ['Two reasons: ilk olarak, ikinci olarak', 'سببان: ‏ilk olarak, ikinci olarak'], ['The other side, and … olsa bile …', 'الرأي الآخر ثم ‏… olsa bile …'], ['A real person as an example: … rağmen', 'شخص حقيقي كمثال: ‏… rağmen'], ['In short: kısacası', 'باختصار: ‏kısacası']],
   model: 'Bence öğrenmek için hiçbir zaman geç değil. İlk olarak, büyükler hedeflerini iyi bilir. İkinci olarak, yaşam deneyimleri onlara yardım eder. Bazıları “Yaşlıların hafızası zayıf” diyor. Bu doğru olsa bile her gün biraz çalışmak yeter. Teyzem elli beş yaşında olmasına rağmen araba kullanmayı öğrendi. Sınavda üç kez kaldı, yine de vazgeçmedi. Kısacası, yavaş gitsek bile yola çıkmalıyız.' },
 aloud: ['Kar yağsa bile gideceğiz.', 'Yorgun olsam da geliyorum.', 'Bir kelime bile söylemedi.', 'Ne olursa olsun vazgeçmem.'],
-auto: { min: 60, need: [['any', 1, 'bile', 'bile', 'bile'], ['any', 1, 'bence', 'bence', 'bence'], ['any', 1, 'kısacası|rağmen|yine', 'kısacası, rağmen', 'kısacası, rağmen']] },
+auto: { min: 55, need: [['any', 1, 'bile', 'bile', 'bile'], ['any', 1, 'bence', 'bence', 'bence'], ['any', 1, 'kısacası|rağmen|yine', 'kısacası, rağmen', 'kısacası, rağmen']] },
 slips: [
   { who: 'ar', bad: 'Bile babam geldi.', good: 'Babam bile geldi.', why: ['“Ḥattā abī”: in Turkish “even” comes after.', '«حتى أبي»: في التركية تأتي «حتى» بعد الكلمة.'] },
   { who: 'en', bad: 'Bile yağmur yağsa …', good: 'Yağmur yağsa bile …', why: ['“Even if” stands after the verb.', '«حتى لو» تأتي بعد الفعل.'] },

@@ -92,7 +92,7 @@ mission: { title: ['Lost in the crowd', 'ضائع في الزحام'], task: ['L
   steps: [['The place, in one sentence', 'المكان في جملة'], ['Four people with -(y)An', 'أربعة أشخاص بـ ‎-(y)An'], ['One with olan or olmayan', 'واحد بـ olan أو olmayan'], ['The one who interests you most, and why', 'مَن يثير اهتمامك أكثر ولماذا'], ['A question to your friend', 'سؤال لصديقك']],
   model: 'Meydanda büyük bir çeşme var. Çeşmenin önünde fotoğraf çeken iki turist duruyor. Bankta gazete okuyan yaşlı bir adam oturuyor. Yanında simit yiyen küçük bir kız var, onun kuşlara bakan bir köpeği de var. Şemsiyesi olmayan bir kadın yağmurda koşuyor. Beni en çok merak ettiren kişi, elinde çiçekle bekleyen genç adam. Saatine bakıp duruyor. Sence o kişi gelecek mi?' },
 aloud: ['Gülen kadın kim?', 'Soru sormak isteyen var mı?', 'Balkonu olan bir ev arıyoruz.', 'Kırmızı ceket giyen kadın teyzem.'],
-auto: { min: 60, need: [['any', 4, 'yan|yen|çeken|okuyan|giyen|duran|oturan|bakan|bekleyen|takan|koşan|gelen|gülen|satan|içen|olan', '-(y)An four times', '‎-(y)An أربع مرات'], ['any', 1, 'olan|olmayan', 'olan, olmayan', 'olan, olmayan']] },
+auto: { min: 55, need: [['any', 4, 'yan|yen|çeken|okuyan|giyen|duran|oturan|bakan|bekleyen|takan|koşan|gelen|gülen|satan|içen|olan', '-(y)An four times', '‎-(y)An أربع مرات'], ['any', 1, 'olan|olmayan', 'olan, olmayan', 'olan, olmayan']] },
 slips: [
   { who: 'ar', bad: 'kadın ki gülüyor', good: 'gülen kadın', why: ['“Allatī taḍḥak” follows in Arabic; in Turkish it comes first, without a word for “who”.', '«التي تضحك» تتبع الاسم في العربية، وفي التركية تسبقه بلا كلمة «التي».'] },
   { who: 'en', bad: 'adam kim konuşuyor', good: 'konuşan adam', why: ['kim only asks. “Who” is the ending -an here.', '‏kim للسؤال فقط، و«الذي» هنا هي اللاحقة ‎-an.'] },

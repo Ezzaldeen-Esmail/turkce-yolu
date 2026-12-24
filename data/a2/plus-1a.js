@@ -98,7 +98,7 @@ mission: { title: ['Teach me one dish', 'علّمني طبقًا'], task: ['Expl
   steps: [['Name the dish and the ingredients', 'اذكر اسم الطبق والمكونات'], ['Four steps: önce, sonra, son olarak', 'أربع خطوات: ‏önce, sonra, son olarak'], ['One thing not to do', 'شيء واحد لا يُفعل'], ['How long it should cook: … pişsin', 'كم ينضج: ‏… pişsin'], ['A wish at the end', 'أمنية في النهاية']],
   model: 'Bizim yemeğimizin adı mücaddara. Malzemeler: bir bardak mercimek, bir bardak pirinç, iki soğan, yağ ve tuz. Önce mercimeği haşla. Sonra pirinci ve suyu ekle, yirmi dakika pişsin. Soğanları ince doğra ve kızart ama yakma. Son olarak soğanları pilavın üstüne koy. Yanında yoğurt ye. Afiyet olsun!' },
 aloud: ['Önce soğanı doğra.', 'Dosdoğru gidin, sonra sola dönün.', 'Acele etme, vaktimiz var.', 'Emre de gelsin mi?'],
-auto: { min: 40, need: [['any', 1, 'önce', 'önce', 'önce'], ['any', 1, 'sonra', 'sonra', 'sonra'], ['any', 1, 'ma|me|mayın|meyin', 'one “don’t”', 'نهي واحد']] },
+auto: { min: 40, need: [['any', 1, 'önce', 'önce', 'önce'], ['any', 1, 'sonra', 'sonra', 'sonra'], ['end', 1, 'ma|me|mayın|meyin', 'one “don’t”', 'نهي واحد']] },
 slips: [
   { who: 'ar', bad: 'Kapıyı aç değil!', good: 'Kapıyı açma!', why: ['“Lā” is not a separate word here: it goes inside the verb.', '«لا» ليست كلمة منفصلة هنا بل تدخل في الفعل.'] },
   { who: 'en', bad: 'Let Ali gel.', good: 'Ali gelsin.', why: ['“Let” is the ending -sIn.', '«فليفعل» هي اللاحقة ‎-sIn.'] },

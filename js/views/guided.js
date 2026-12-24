@@ -180,15 +180,15 @@
       const back = [...st].reverse().find(c => 'aıoueiöüâîû'.includes(c)), r = ('fstkçşhp'.includes(st.slice(-1)) ? 't' : 'd') + (st === 'saat' ? 'e' : 'aıouâû'.includes(back) ? 'a' : 'e');
       const e = m[3] === r ? null : Q.ending(st, m[3], r); if (e) e.forEach(x => out.bad.push([T[i], x[0], x[1]])); else out.loc.push(T[i]);
     });
-    out.count = w => low.filter(t => w.includes(t)).length;
+    const all = ` ${low.filter(Boolean).join(' ')} `; out.count = (w, how) => low.filter(t => t && (w.includes(t) || (how && w.some(e => t.length > e.length + 1 && (how === 'end' ? t.endsWith(e) : t.includes(e)))))).length + w.filter(e => e.includes(' ') && all.includes(` ${e} `)).length;
     return out;
   };
-  /* need: ['loc', n] counts places with -DA; ['any', n, 'word|word', English, Arabic] counts these words */
+  /* need: ['loc', n] counts places with -DA; ['any', n, 'word|word', English, Arabic] counts these words; ['end', …] also counts words that end like this (so does ['any', …] when its name begins with an ending: -Iyordu), ['in', …] words that contain it */
   G.auto = function (el, P, get) {
     el.innerHTML = `<section class="panel gap"><h2>${u('What the site can check', 'ما يستطيع الموقع فحصه')}</h2><p class="mut">${u('It counts words and looks for a few typical slips with simple rules. It does not understand your text and can miss mistakes or point at a correct word.', 'يعدّ الكلمات ويبحث عن بعض الأخطاء الشائعة بقواعد بسيطة. لا يفهم نصك، وقد يفوته خطأ أو يشير إلى كلمة صحيحة.')}</p><button type="button" class="btn ghost">${u('Check my text', 'افحص نصي')}</button><div aria-live="polite" class="res"></div></section>`;
     el.querySelector('.btn').onclick = () => {
       const r = TY.autoCheck(get(), P.auto), li = (ok, h) => `<li class="${ok ? 'ok' : ''}">${ok ? TY.icon('check') : '<span class="ic dot"></span>'}<span>${h}</span></li>`;
-      const row = x => { const c = x[0] === 'loc' ? r.loc.length : r.count(x[2].split('|')); return li(c >= x[1], `${x[0] === 'loc' ? u('places with -DA', 'أماكن مع ‎-DA') : u(x[3], x[4])}: ${c} / ${x[1]}`); };
+      const row = x => { const c = x[0] === 'loc' ? r.loc.length : r.count(x[2].split('|'), x[0] === 'any' ? /^-/.test(x[3]) && 'end' : x[0]); return li(c >= x[1], `${x[0] === 'loc' ? u('places with -DA', 'أماكن مع ‎-DA') : u(x[3], x[4])}: ${c} / ${x[1]}`); };
       el.querySelector('.res').innerHTML = `<ul class="auto">${li(r.n >= P.auto.min, u(`${r.n} words (at least ${P.auto.min})`, `${r.n} كلمة (${P.auto.min} على الأقل)`))}${P.auto.need.map(row).join('')}</ul>${r.bad.length ? `<h3>${u('Look at these again', 'انظر إلى هذه مرة أخرى')}</h3><ul class="notes">${r.bad.map(b => `<li><b class="tr">${TY.t(b[0])}</b>${TY.p(b[1], b[2])}</li>`).join('')}</ul>` : r.n ? `<p>${u('None of these slips was found. Now read your text aloud once and use your own checklist.', 'لم يُعثر على أي من هذه الأخطاء. اقرأ نصك الآن بصوت عالٍ واستخدم قائمتك.')}</p>` : ''}`;
     };
   };

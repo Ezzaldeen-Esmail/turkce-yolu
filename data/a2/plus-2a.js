@@ -94,7 +94,7 @@ mission: { title: ['A life I admire', 'حياة تعجبني'], task: ['Ask an o
   steps: [['Born when and where', 'متى وأين وُلد'], ['School and first job', 'المدرسة وأول عمل'], ['A hard moment', 'لحظة صعبة'], ['What came later: … yıl sonra, sonunda', 'ما جاء بعد ذلك: ‏… yıl sonra, sonunda'], ['Today, and why you admire them', 'اليوم، ولماذا يعجبك']],
   model: 'Teyzem Salma 1968’de Halep’te doğdu. On sekiz yaşında bir okulda işe başladı. 2013’te Türkiye’ye geldi. İlk yıl çok zor geçti ama Türkçe kursuna başladı. İki yıl sonra sınavı kazandı. Sonunda bir okulda iş buldu. Bugün emekli ama hâlâ çocuklara ders veriyor. O benim kahramanım.' },
 aloud: ['1995’te Ankara’da doğdum.', 'Kaç yılında mezun oldunuz?', 'Hiç ödül kazandın mı?', 'On yıl sonra kendi dükkânını açtı.'],
-auto: { min: 45, need: [['any', 4, 'dı|di|du|dü|tı|ti|tu|tü|dım|dim|dum|düm|tım|tim|tum|tüm', 'four past verbs', 'أربعة أفعال ماضية'], ['any', 1, 'önce|sonra|sonunda|ertesi', 'önce, sonra, sonunda', 'önce, sonra, sonunda']] },
+auto: { min: 40, need: [['end', 4, 'dı|di|du|dü|tı|ti|tu|tü|dım|dim|dum|düm|tım|tim|tum|tüm', 'four past verbs', 'أربعة أفعال ماضية'], ['any', 1, 'önce|sonra|sonunda|ertesi', 'önce, sonra, sonunda', 'önce, sonra, sonunda']] },
 slips: [
   { who: 'ar', bad: 'Hiç gittim oraya.', good: 'Oraya hiç gitmedim.', why: ['hiç does not make the sentence negative by itself.', '‏hiç وحدها لا تنفي الجملة.'] },
   { who: 'en', bad: 'Türkiye’de iki yıl yaşadım. (and I still live there)', good: 'İki yıldır Türkiye’de yaşıyorum.', why: ['“Have lived” that continues today is -iyor with -DIr.', 'ما بدأ في الماضي وما زال مستمرًا: ‎-iyor مع ‎-DIr.'] },

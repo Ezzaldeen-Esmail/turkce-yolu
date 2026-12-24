@@ -95,7 +95,7 @@ mission: { title: ['My week: must, needn’t, had to', 'أسبوعي: يلزم،
   steps: [['Two things with -mAm lazım / gerekiyor', 'شيئان مع ‎-mAm lazım / gerekiyor'], ['One thing you don’t have to do', 'شيء لست مضطرًا إليه'], ['One you were forced to do: zorunda kaldım', 'شيء اضطررت إليه: ‏zorunda kaldım'], ['One thing somebody else needs to do', 'شيء يلزم غيرك'], ['How you feel about it', 'شعورك تجاه ذلك']],
   model: 'Bu hafta çok yoğun. Salı günü sunum yapmam gerekiyor, perşembe de oturma iznimi uzatmam lazım. Neyse ki cumartesi çalışmak zorunda değilim! Geçen hafta kombi bozuldu, üç gün soğuk suyla yıkanmak zorunda kaldım. Ev sahibinin bunu daha hızlı çözmesi lazımdı. Hafta sonu hiçbir şey yapmama gerek yok. Sadece uyumam lazım!' },
 aloud: ['Gitmem lazım.', 'Acele etmene gerek yok.', 'Gelmek zorunda değilsin.', 'Yürümek zorunda kaldık.'],
-auto: { min: 50, need: [['any', 2, 'lazım|lazımdı|gerekiyor|gerek|gerekti|gerekecek', 'lazım, gerekiyor twice', 'lazım, gerekiyor مرتين'], ['any', 1, 'zorunda|zorundayım|zorundayız|mecbur|mecburum', 'zorunda', 'zorunda']] },
+auto: { min: 45, need: [['any', 2, 'lazım|lazımdı|gerekiyor|gerek|gerekti|gerekecek', 'lazım, gerekiyor twice', 'lazım, gerekiyor مرتين'], ['any', 1, 'zorunda|zorundayım|zorundayız|mecbur|mecburum', 'zorunda', 'zorunda']] },
 slips: [
   { who: 'ar', bad: 'Lazım ben gitmek.', good: 'Gitmem lazım.', why: ['Arabic “lāzim” comes first; in Turkish lazım comes last.', '«لازم» تسبق في العربية، وفي التركية تأتي lazım في النهاية.'] },
   { who: 'en', bad: 'Gelmemen gerekiyor. (you mean: you needn’t)', good: 'Gelmene gerek yok.', why: ['“Must not” and “don’t have to” are two different things.', '«يجب ألا» و«لست مضطرًا» شيئان مختلفان.'] },

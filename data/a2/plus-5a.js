@@ -96,7 +96,7 @@ mission: { title: ['My country in four seasons', 'بلدي في أربعة فص�
   steps: [['Summer and winter: what the weather does', 'الصيف والشتاء: كيف يكون الجو'], ['What people usually do', 'ماذا يفعل الناس عادةً'], ['Something that rarely happens', 'شيء نادر الحدوث'], ['Something you never do in that season', 'شيء لا تفعله أبدًا في ذلك الفصل'], ['Your favourite season, and why', 'فصلك المفضل ولماذا']],
   model: 'Ben Ürdünlüyüm. Bizde yazlar kurak ve sıcak geçer, hiç yağmur yağmaz. İnsanlar akşamları balkonda oturur, karpuz yer. Kışın bazen yağmur yağar, kar nadiren yağar. Kar yağar ve bütün okullar kapanır! Ben yazın öğlen asla dışarı çıkmam. En sevdiğim mevsim ilkbahar çünkü dağlar yemyeşil olur.' },
 aloud: ['Kışın göller donar.', 'Ben et yemem.', 'Hafta sonları ne yaparsın?', 'Yarın seni ararım.'],
-auto: { min: 45, need: [['any', 1, 'genellikle|bazen|nadiren|her zaman|sık sık|asla|hiç', 'how often', 'كم مرة'], ['any', 1, 'mam|mem|maz|mez|mayız|meyiz', 'one negative', 'نفي واحد']] },
+auto: { min: 40, need: [['any', 1, 'genellikle|bazen|nadiren|her zaman|sık sık|asla|hiç', 'how often', 'كم مرة'], ['end', 1, 'mam|mem|maz|mez|mayız|meyiz', 'one negative', 'نفي واحد']] },
 slips: [
   { who: 'ar', bad: 'Şimdi ders çalışırım. (now)', good: 'Şimdi ders çalışıyorum.', why: ['Arabic uses one form for both; Turkish has two.', 'المضارع في العربية واحد، وفي التركية صيغتان.'] },
   { who: 'en', bad: 'Her gün işe gidiyorum. (never the aorist)', good: 'Her gün işe giderim. / gidiyorum.', why: ['Both are correct for a habit. For a fact about the world only the aorist sounds right.', 'كلاهما صحيح للعادة، أما الحقائق العامة فصيغتها ‎-(I/A)r.'] },

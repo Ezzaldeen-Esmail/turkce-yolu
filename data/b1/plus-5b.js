@@ -92,7 +92,7 @@ mission: { title: ['One small coincidence', 'مصادفة صغيرة'], task: ['
   steps: [['What happened, where, when', 'ماذا حدث وأين ومتى'], ['Two sentences: -sAydI … -(A/I)rdI', 'جملتان: ‎-sAydI … -(A/I)rdI'], ['One with olmasaydı', 'جملة مع olmasaydı'], ['One regret, or one iyi ki', 'ندم واحد أو iyi ki واحدة'], ['What you do today', 'ماذا تفعل اليوم']],
   model: 'İki yıl önce kütüphanede yanlış masaya oturdum. Masada bir Türkçe kitabı vardı, sahibi de Elif’ti. O gün kütüphane kalabalık olmasaydı başka bir masaya otururdum ve Elif’le hiç tanışmazdık. O bana ilk Türkçe kelimelerimi öğretti. Onunla tanışmasaydım belki Türkiye’ye gelmezdim. Keşke o kitabın fotoğrafını çekseydim! Ama iyi ki yanlış masaya oturdum. Bugün Elif’i arayıp ona teşekkür edeceğim.' },
 aloud: ['Keşke seni dinleseydim.', 'Bilseydim gelirdim.', 'Sen olmasaydın yapamazdım.', 'Olan oldu, üzülme.'],
-auto: { min: 55, need: [['any', 2, 'saydı|seydi|salardı|selerdi', '-sAydI twice', '‎-sAydI مرتين'], ['any', 1, 'rdım|rdi|rdı|rdu|rdü|zdım|zdim|zdı|zdi|rdik|zdık|zdik', '-(A/I)rdI / -mAzdI', '‎-(A/I)rdI / -mAzdI']] },
+auto: { min: 55, need: [['in', 2, 'saydı|seydi|salardı|selerdi', '-sAydI twice', '‎-sAydI مرتين'], ['any', 1, 'rdım|rdi|rdı|rdu|rdü|zdım|zdim|zdı|zdi|rdik|zdık|zdik', '-(A/I)rdI / -mAzdI', '‎-(A/I)rdI / -mAzdI']] },
 slips: [
   { who: 'ar', bad: 'Keşke ben dün geldim.', good: 'Keşke dün gelseydim.', why: ['“Laytanī ataytu” uses a plain past; Turkish needs -seydim.', '«ليتني أتيت» بالماضي البسيط، والتركية تحتاج ‎-seydim.'] },
   { who: 'en', bad: 'Bilseydim gelseydim.', good: 'Bilseydim gelirdim.', why: ['“Had” and “would have” are two different forms.', '«لو علمت» و«لأتيت» صيغتان مختلفتان.'] },

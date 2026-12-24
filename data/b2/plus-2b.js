@@ -87,7 +87,7 @@ mission: { title: ['Breaking news from the kitchen', 'خبر عاجل من ال�
   steps: [['A headline', 'عنوان'], ['What happened, when, where', 'ماذا حدث ومتى وأين'], ['Two sentences with tarafından', 'جملتان مع tarafından'], ['One with -CA', 'جملة مع ‎-CA'], ['What will be done now', 'ما الذي سيُفعل الآن']],
   model: 'Son dakika: Buzdolabında büyük kayıp! Dün gece saat 23.00’te son baklava dilimi, gizemli bir kişi tarafından yenildi. Olay sabah annem tarafından fark edildi. Ailemizce hemen bir toplantı düzenlendi. Kardeşimin tişörtünde küçük bir fıstık bulundu, ancak kendisi “Ben uyuyordum” dedi. Baklava kutusu bundan sonra babamın odasında saklanacak. Yeni baklava yarın alınacak. Gelişmeler tarafımdan size bildirilecektir.' },
 aloud: ['Bu haber kim tarafından yazıldı?', 'Yol belediyece kapatıldı.', 'Kaynağı ne?', 'Bu mesaj benim tarafımdan gönderilmedi.'],
-auto: { min: 55, need: [['any', 2, 'tarafından|tarafımdan|tarafımızdan', 'tarafından twice', 'tarafından مرتين'], ['any', 1, 'ince|ınca|mizce|mızca|lıkça|likçe|yece|larca|lerce|bakanlıkça', '-CA', '‎-CA']] },
+auto: { min: 50, need: [['any', 2, 'tarafından|tarafımdan|tarafımızdan', 'tarafından twice', 'tarafından مرتين'], ['any', 1, 'ince|ınca|mizce|mızca|lıkça|likçe|yece|larca|lerce|bakanlıkça', '-CA', '‎-CA']] },
 slips: [
   { who: 'ar', bad: 'Ali’den tarafından yapıldı.', good: 'Ali tarafından yapıldı.', why: ['“Min qibal” already contains “from”.', '«من قِبَل» تتضمن «من» أصلًا.'] },
   { who: 'en', bad: 'Ali ile yapıldı. (by Ali)', good: 'Ali tarafından yapıldı.', why: ['ile is “with, by means of”, not the doer.', '‏ile تعني «مع، بواسطة» لا الفاعل.'] },

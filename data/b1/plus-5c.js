@@ -91,7 +91,7 @@ mission: { title: ['Plan B', 'الخطة البديلة'], task: ['Plan a real d
   steps: [['When and where', 'متى وأين'], ['The weather: two sentences with -sA', 'الطقس: جملتان مع ‎-sA'], ['Somebody is late or ill', 'أحدهم متأخر أو مريض'], ['An offer: İsterseniz …', 'عرض: ‏İsterseniz …'], ['One sentence with yoksa', 'جملة مع yoksa']],
   model: 'Arkadaşlar, cumartesi günü saat onda iskelede buluşalım. Hava güzel olursa adaya gideriz, yağmur yağarsa müzeye gireriz. Bisikletiniz varsa getirin, yoksa orada kiralarız. İsterseniz ben börek yaparım. Biriniz hastaysa haber versin, başka bir güne bırakırız. Vapur tam onda kalkıyor. Geç kalmayın, yoksa bir saat bekleriz! Bir sorun olursa beni arayın.' },
 aloud: ['İstersen gidebiliriz.', 'Yağmur yağarsa evde kalırız.', 'Vaktin varsa bir kahve içelim.', 'Acele et, yoksa geç kalırız!'],
-auto: { min: 55, need: [['any', 3, 'ursa|arsa|erse|irse|ırsa|ürse|varsa|yoksa|ysa|yse|rsen|rsan|rsanız|rseniz|rsek|rsak', '-(y)sA three times', '‎-(y)sA ثلاث مرات'], ['any', 1, 'yoksa', 'yoksa', 'yoksa']] },
+auto: { min: 45, need: [['any', 3, 'ursa|arsa|erse|irse|ırsa|ürse|varsa|yoksa|ysa|yse|rsen|rsan|rsanız|rseniz|rsek|rsak', '-(y)sA three times', '‎-(y)sA ثلاث مرات'], ['any', 1, 'yoksa', 'yoksa', 'yoksa']] },
 slips: [
   { who: 'ar', bad: 'Eğer geliyorsun, haber ver.', good: 'Geliyorsan haber ver.', why: ['“Idhā” is enough in Arabic; Turkish needs -sa on the verb.', '«إذا» تكفي في العربية، والتركية تحتاج ‎-sa على الفعل.'] },
   { who: 'en', bad: 'Eğer yağmur yağar …', good: 'Yağmur yağarsa …', why: ['The “if” sits in the ending.', '«إذا» موجودة في اللاحقة.'] },

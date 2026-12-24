@@ -97,7 +97,7 @@ mission: { title: ['One day I remember', 'يوم أتذكره'], task: ['Tell ab
   steps: [['When was it, and with whom?', 'متى كان ومع من؟'], ['Where did you go?', 'إلى أين ذهبت؟'], ['Three things you did: önce, sonra, sonra', 'ثلاثة أشياء فعلتها: ‏önce, sonra, sonra'], ['One thing that went wrong or that you did not do', 'شيء لم ينجح أو لم تفعله'], ['How was it?', 'كيف كان؟']],
   model: 'Geçen bayram ailemle dedemin evine gittik. Önce kahvaltı yaptık, sonra komşuları ziyaret ettik, sonra parkta yürüdük. Fotoğraf çekmedim çünkü telefonum bozuldu. Ama çok güzeldi!' },
 aloud: ['Hafta sonu ne yaptın?', 'Hiç dinlenmedim!', 'Filmi beğendin mi?', 'Bayramınız kutlu olsun!'],
-auto: { min: 30, need: [['any', 1, 'önce', 'önce', 'önce'], ['any', 1, 'sonra', 'sonra', 'sonra'], ['any', 1, 'dün|geçen|yıl|hafta|bayramda|bayram', 'a time word', 'كلمة زمن']] },
+auto: { min: 20, need: [['any', 1, 'önce', 'önce', 'önce'], ['any', 1, 'sonra', 'sonra', 'sonra'], ['any', 1, 'dün|geçen|yıl|hafta|bayramda|bayram', 'a time word', 'كلمة زمن']] },
 slips: [
   { who: 'ar', bad: 'Ben gittim dün sinemaya.', good: 'Dün sinemaya gittim.', why: ['The verb comes last.', 'الفعل في آخر الجملة، بعكس العربية.'] },
   { who: 'en', bad: 'Geldim mi dün?', good: 'Dün geldin mi?', why: ['The verb keeps its person, then mi.', 'يحتفظ الفعل بلاحقة الشخص ثم mi.'] },

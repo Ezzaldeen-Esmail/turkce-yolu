@@ -93,7 +93,7 @@ mission: { title: ['Someone who got up again', 'شخص نهض من جديد'], t
   steps: [['Two words with -(y)Iş about the person', 'كلمتان بـ ‎-(y)Iş عن الشخص'], ['How life was before: -Iyordu', 'كيف كانت الحياة: ‎-Iyordu'], ['The obstacle', 'العقبة'], ['The turning point', 'نقطة التحول'], ['What you learned from them', 'ماذا تعلمت منه']],
   model: 'Komşumuz Ayten Teyze’nin yürüyüşü hızlı, bakışı parlaktır. On yıl önce bir evde temizlik yapıyordu ve okuma yazma bilmiyordu. Bir gün torununun okuluna gitti ama kapıdaki yazıyı okuyamadı. Bu onun dönüm noktasıydı. Altmış yaşında kursa başladı. Bugün her akşam kitap okuyor ve bana mektup yazıyor! Ondan cesaret etmeyi öğrendim: Her gün yeni bir başlangıç!' },
 aloud: ['Gülüşün çok güzel.', 'Çıkış solda.', 'Kısa bir yürüyüş yapalım mı?', 'O gün hayatımın dönüm noktasıydı.'],
-auto: { min: 55, need: [['any', 2, 'yürüyüşü|bakışı|gülüşü|konuşuşu|duruşu|davranışı|gülüş|bakış|yürüyüş', '-(y)Iş twice', '‎-(y)Iş مرتين'], ['any', 1, 'noktasıydı|noktası', 'dönüm noktası', 'dönüm noktası']] },
+auto: { min: 50, need: [['any', 2, 'yürüyüşü|bakışı|gülüşü|konuşuşu|duruşu|davranışı|gülüş|bakış|yürüyüş', '-(y)Iş twice', '‎-(y)Iş مرتين'], ['any', 1, 'noktasıydı|noktası', 'dönüm noktası', 'dönüm noktası']] },
 slips: [
   { who: 'ar', bad: 'yürümenin yolu', good: 'yürüyüşü', why: ['“Ṭarīqat al-mashy” is one word: yürüyüş, like Arabic mishya.', '«طريقة المشي» كلمة واحدة: ‏yürüyüş مثل «مِشية».'] },
   { who: 'en', bad: 'yol o gülüyor', good: 'gülüşü', why: ['“The way she smiles” is one word.', '«طريقة ابتسامها» كلمة واحدة.'] },

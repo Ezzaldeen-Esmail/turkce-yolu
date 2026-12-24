@@ -98,7 +98,7 @@ mission: { title: ['A special day', 'يوم مميز'], task: ['Tell about a bir
   steps: [['Whose day was it, and when?', 'لمن كان اليوم؟ ومتى؟'], ['What did you do before it?', 'ماذا فعلت قبله؟'], ['What happened, in order?', 'ماذا حدث بالترتيب؟'], ['What did you do after it?', 'ماذا فعلت بعده؟'], ['How long have you known this person?', 'منذ متى تعرف هذا الشخص؟']],
   model: 'Geçen ay arkadaşım Lina evlendi. Düğünden önce bir hediye satın aldım. Düğün salonunda yemek yedik, sonra dans ettik. Pastayı kestikten sonra fotoğraf çektik. Lina’yı on yıldır tanıyorum. Çok mutluydu!' },
 aloud: ['İyi ki doğdun!', 'Ne zamandır Türkiye’desin?', 'Sabahtan beri hiçbir şey yemedim.', 'Yatmadan önce dişlerimi fırçalıyorum.'],
-auto: { min: 35, need: [['any', 1, 'önce', 'önce', 'önce'], ['any', 1, 'sonra', 'sonra', 'sonra'], ['any', 1, 'beri|yıldır|aydır|haftadır|gündür|saattir', 'beri or -DIr', '‏beri أو ‎-DIr']] },
+auto: { min: 25, need: [['any', 1, 'önce', 'önce', 'önce'], ['any', 1, 'sonra', 'sonra', 'sonra'], ['any', 1, 'beri|yıldır|aydır|haftadır|gündür|saattir', 'beri or -DIr', '‏beri أو ‎-DIr']] },
 slips: [
   { who: 'ar', bad: 'önce yemek ellerimi yıkıyorum', good: 'yemekten önce ellerimi yıkıyorum', why: ['The noun comes first, with -ten.', '«قبل الطعام» تنعكس: ‏yemekten önce.'] },
   { who: 'en', bad: 'İki yıldır burada yaşadım.', good: 'İki yıldır burada yaşıyorum.', why: ['It still goes on, so -Iyor.', 'ما زال مستمرًا إذن ‎-Iyor.'] },

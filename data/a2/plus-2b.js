@@ -93,7 +93,7 @@ mission: { title: ['My last weekend', 'عطلتي الماضية'], task: ['Some
   steps: [['Where you were, and with how many people', 'أين كنت ومع كم شخص'], ['The weather', 'الجو'], ['One thing there was, one there was not', 'شيء كان موجودًا وشيء لم يكن'], ['One problem, and bu yüzden …', 'مشكلة ثم ‏bu yüzden …'], ['How it was in the end', 'كيف كان الأمر في النهاية']],
   model: 'Hafta sonum güzeldi. Cumartesi iki arkadaşımla sahildeydik. Hava güneşliydi ama rüzgâr vardı. Yanımızda yemek yoktu, bu yüzden küçük bir lokantaya girdik. Balık çok lezzetliydi ama pahalıydı. Pazar günü evdeydim çünkü çok yorgundum. Kısa ama harika bir hafta sonuydu!' },
 aloud: ['Dün neredeydin?', 'Hava nasıldı?', 'Gelmedim çünkü hastaydım.', 'Çocukken köyde yaşadık.'],
-auto: { min: 45, need: [['any', 3, 'ydı|ydi|ydu|ydü|ydım|ydim|ydik|ydık|dı|di|du|dü|tı|ti|tu|tü|dum|dım', 'was / were three times', '«كان» ثلاث مرات'], ['any', 1, 'bu yüzden|çünkü', 'bu yüzden, çünkü', 'bu yüzden, çünkü']] },
+auto: { min: 35, need: [['end', 3, 'ydı|ydi|ydu|ydü|ydım|ydim|ydik|ydık|dı|di|du|dü|tı|ti|tu|tü|dum|dım', 'was / were three times', '«كان» ثلاث مرات'], ['any', 1, 'bu yüzden|çünkü', 'bu yüzden, çünkü', 'bu yüzden, çünkü']] },
 slips: [
   { who: 'ar', bad: 'Dün kâna hava güzel.', good: 'Dün hava güzeldi.', why: ['“Kāna” is not a word at the front: it is the ending at the back.', '«كان» ليست كلمة في البداية بل لاحقة في النهاية.'] },
   { who: 'en', bad: 'Dün evde oldum.', good: 'Dün evdeydim.', why: ['“Was at home” is a state. olmak is “become”.', '«كنت في البيت» حالة، و olmak تعني «يصير».'] },
