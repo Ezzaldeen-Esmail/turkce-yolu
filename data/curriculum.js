@@ -89,7 +89,7 @@ TY.curriculum = [
     {"id": "b2-6c", "code": "6C", "tr": "Bunları biliyor musunuz?", "en": "Did you know?", "ar": "هل تعرفون هذا؟", "grammar": "üstelik, hatta, ayrıca, bununla birlikte", "pages": "100–103"}
   ] },
 { id: 'c1', name: 'C1', en: "Advanced", ar: "متقدم", goal: ["Read, write and discuss academic topics", "القراءة والكتابة والنقاش في موضوعات أكاديمية"], ready: true,
-  files: ["unit1","plus-1a","plus-1b","plus-1c","unit2","plus-2a","plus-2b","plus-2c","unit3","unit4","unit5","unit6","unit7","unit8","unit9","unit10","unit11","unit12","review","vocab","exam"],
+  files: ["unit1","plus-1a","plus-1b","plus-1c","unit2","plus-2a","plus-2b","plus-2c","unit3","plus-3a","plus-3b","plus-3c","unit4","unit5","unit6","unit7","unit8","unit9","unit10","unit11","unit12","review","vocab","exam"],
   lessons: [
     {"id": "c1-1a", "code": "1A", "tr": "Zamanı ölçmek", "en": "Measuring time", "ar": "قياس الوقت", "grammar": "-Iyordu, -(I/A)rdI", "pages": "10–15"},
     {"id": "c1-1b", "code": "1B", "tr": "Zamanınız var mı?", "en": "Do you have time?", "ar": "هل لديكم وقت؟", "grammar": "-(y)AcAktI", "pages": "16–20"},
