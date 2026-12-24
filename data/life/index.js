@@ -9,7 +9,7 @@ TY.life = [
   { id: 'bank', tr: 'Bankada', en: 'Banking and payments', ar: 'البنك والدفع', after: 'a2-4a', ready: true },
   { id: 'office', tr: 'Resmî işler', en: 'Government and residence appointments', ar: 'المعاملات الرسمية ومواعيد الإقامة', after: 'a2-5a', ready: true },
   { id: 'friends', tr: 'Arkadaşlık', en: 'Making friends and socialising', ar: 'تكوين الصداقات', after: 'a1-5a', ready: true },
-  { id: 'job', tr: 'İş görüşmesi', en: 'Job interviews and the workplace', ar: 'مقابلات العمل ومكان العمل', after: 'b1-2a' },
+  { id: 'job', tr: 'İş görüşmesi', en: 'Job interviews and the workplace', ar: 'مقابلات العمل ومكان العمل', after: 'b1-2a', ready: true },
   { id: 'phone', tr: 'Telefonda', en: 'Phone calls and appointments', ar: 'المكالمات والمواعيد', after: 'a1-5b', ready: true },
   { id: 'travel', tr: 'Şehirler arası yolculuk', en: 'Travelling between cities', ar: 'السفر بين المدن', after: 'a1-6c', ready: true }
 ];
