@@ -588,7 +588,7 @@ TY.vocab('a1', [
 ["saç kestirmek", "to have one's hair cut", "يقص شعره (عند الحلاق)", "verb", "verbs", "a1-3c", "Saç kestirmek istiyorum.", "I want to have my hair cut.", "أريد أن أقص شعري."],
 ["sıkılmak", "to be bored", "يملّ", "verb", "verbs", "a1-3c", "Evde çok sıkılıyorum.", "I get very bored at home.", "أمل كثيرًا في البيت."],
 ["sanmak", "to think, to suppose", "يظن", "verb", "verbs", "a1-3c", "Sanıyorum bugün gelmiyor.", "I think he isn't coming today.", "أظن أنه لن يأتي اليوم."],
-["stres atmak", "to relieve stress", "يخفف التوتر", "verb", "verbs", "a1-3c", "Stres atmak için yürüyorum.", "I walk to relieve stress.", "أمشي لأخفف التوتر."],
+["stres atmak", "to relieve stress", "يخفف التوتر", "verb", "verbs", "a1-3c", "Çok yorgunum, stres atmak istiyorum.", "I’m very tired; I want to relieve stress.", "أنا متعب جدًا وأريد أن أخفف التوتر."],
 ["aile", "family", "عائلة", "noun", "family", "a1-4a", "Ailem çok kalabalık.", "My family is very big.", "عائلتي كبيرة جدًا."],
 ["abla", "older sister", "أخت كبرى", "noun", "family", "a1-4a", "Ablam yirmi beş yaşında.", "My older sister is twenty-five.", "عمر أختي الكبرى خمس وعشرون سنة."],
 ["ağabey", "older brother", "أخ أكبر", "noun", "family", "a1-4a", "Ağabeyim askerde.", "My older brother is in the army.", "أخي الأكبر في الجيش."],

@@ -16,11 +16,11 @@ intro: {
     ['Selin', 'Telefonu kapalı.', 'His phone is off.', 'هاتفه مغلق.'],
     ['Mei', 'Şarjı bitmiştir. Şimdi metrodadır.', 'His battery must be flat. He must be in the metro now.', 'لا بد أن بطاريته فرغت. لا بد أنه في المترو الآن.'],
     ['Selin', 'Belki evde uyuyordur!', 'Maybe he’s asleep at home!', 'ربما هو نائم في البيت!'],
-    ['Yusuf', 'Hiçbiri değil! Tatlı almak için sırada bekledim. Buyurun, sıcacık künefe!', 'None of those! I queued to buy dessert. Here you are, nice warm künefe!', 'لا شيء من ذلك! انتظرت في الطابور لأشتري الحلوى. تفضلوا، كنافة ساخنة!']
+    ['Yusuf', 'Hiçbiri değil! Tatlı aldım, sırada çok bekledim. Buyurun, sıcacık künefe!', 'None of those! I bought dessert; I had to queue a long time. Here you are, nice warm künefe!', 'لا شيء من ذلك! اشتريت الحلوى وانتظرت طويلًا في الطابور. تفضلوا، كنافة ساخنة!']
   ],
   notice: [
     ['mc', 'Mei says “trafikte kalmıştır”. Does she know it?', [['No, she is guessing', 'لا، هي تخمّن'], ['Yes, she saw him', 'نعم، رأته'], ['Yes, he told her', 'نعم، أخبرها']], 0, '-tır makes a guess that sounds sure.', '‎-tır تصنع تخمينًا يبدو واثقًا.', { plain: true, pr: 'تقول مي \u200e“trafikte kalmıştır”\u200e. هل تعرف ذلك فعلًا؟', ask: ['Before you read any rule', 'قبل قراءة أي قاعدة'] }],
-    ['mc', 'Yusuf neden geç geldi?', ['Tatlı aldı.', 'Trafik vardı.', 'Evde uyudu.'], 0, '“Tatlı almak için sırada bekledim.”', '«Tatlı almak için sırada bekledim.»']
+    ['mc', 'Yusuf neden geç geldi?', ['Tatlı aldı.', 'Trafik vardı.', 'Evde uyudu.'], 0, '“Tatlı aldım, sırada çok bekledim.”', '«Tatlı aldım, sırada çok bekledim.»']
   ]
 },
 rules: [
