@@ -173,7 +173,7 @@
       let k = t.match(/^(.{2,}?)m[ıiuü]$/u); if (k && /\?/.test(raw[i]) && known.has(k[1]) && !known.has(t)) out.bad.push([T[i], 'Write the question word mI separately.', 'اكتب أداة السؤال mI منفصلة.']);
       k = t.match(/^(.{2,}?)[’']?l([ıiuü])(y[ıiuü]m)?$/u); if (k && LANDS.includes(k[1]) && HI[lastV(k[1])] !== k[2]) out.bad.push([T[i], `The last vowel is ${lastV(k[1])}, so -l${HI[lastV(k[1])]}.`, `آخر حركة هي ${lastV(k[1])}، إذن ‎-l${HI[lastV(k[1])]}.`]);
       const m = da && t.match(/^(.{2,}?)(’|')?([dt][ae])$/u); if (!m) return;
-      if (!m[2] && (/[’']/.test(m[1]) || /^(hata|hafta|pasta|posta|usta|kıta|nokta|bi[zr]de|si[zn]de|haftada|hatada)$/.test(t) || /[cç][ae]d[ae]$/.test(t))) return; const st = m[1], isName = !!m[2] || (/^\p{Lu}/u.test(T[i]) && !first(i) && !/:$/.test(raw[i - 1]) && !/^["“«]/.test(raw[i]) && !known.has(st)), adv = /^(bura|ora|şura|nere)$/.test(st);
+      if (!m[2] && (/[’']/.test(m[1]) || /^(hata|hafta|pasta|posta|usta|kıta|nokta|bi[zr]de|si[zn]de|haftada|hatada)$/.test(t))) return; const st = m[1], isName = !!m[2] || (/^\p{Lu}/u.test(T[i]) && !first(i) && !/:$/.test(raw[i - 1]) && !/^["“«]/.test(raw[i]) && !known.has(st) && !/[cç][ae]$/.test(st)), adv = /^(bura|ora|şura|nere)$/.test(st);
       if (known.has(t) && !adv && !known.has(st)) return;
       if (!adv && !isName && !known.has(st)) return;
       if (isName && !m[2]) out.bad.push([T[i], 'If this is a name, write an apostrophe before the ending.', 'إن كان هذا اسم علم فاكتب فاصلة عليا قبل اللاحقة.']);
