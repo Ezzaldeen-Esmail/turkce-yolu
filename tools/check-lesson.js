@@ -22,7 +22,7 @@ const item = (w, x) => {
   n++; if (!IDS.has(x[0])) say(w, 'no such rule: ' + x[0]); const i = x[1], k = i[0], o = i.find((v, j) => j && v && typeof v === 'object' && !Array.isArray(v)) || {};
   const ans = { mc: () => i[2][i[3]], suf: () => i[2], fill: () => i[2].split('|')[0], fix: () => i[2], do: () => i[4], tr: () => i[3], build: () => i[2], order: () => i[1] }[k]; const a = ans ? ans() : '';
   if (ans && !a) say(w, 'no answer in ' + JSON.stringify(i).slice(0, 80));
-  if (k === 'suf') { const st = i[1].split(' ').find(t => t.includes('___')).split('___')[0]; const s2 = o.stem || st; ends++; if (!s2) say(w, 'no stem: ' + i[1]); else if (want(s2, i[2]) !== i[2]) say(w, `${s2} takes ${want(s2, i[2])}, not ${i[2]}`); if (!i[3].includes(i[2])) say(w, 'answer is not an option'); }
+  if (k === 'suf') { const st = i[1].split(' ').find(t => t.includes('___')).split('___')[0]; const s2 = o.stem || st; ends++; if (!s2) say(w, 'no stem: ' + i[1]); else if (want(s2, i[2]) !== i[2].replace('’', '')) say(w, `${s2} takes ${want(s2, i[2])}, not ${i[2]}`); if (!i[3].includes(i[2])) say(w, 'answer is not an option'); }
   if (k === 'fill' && o.stem) { ends++; if (want(o.stem, i[2]) !== i[2].replace('’', '')) say(w, `${o.stem} takes ${want(o.stem, i[2])}`); }
   if (k === 'mc') { if (new Set(i[2].map(String)).size < i[2].length) say(w, 'double option'); if (o.no) Object.keys(o.no).forEach(z => { const p = i[2].map(q => (Array.isArray(q) ? q[0] : q)); if (!p.includes(z) || p.indexOf(z) === i[3]) say(w, 'reason for an unknown or right option: ' + z); }); }
   if (typeof a === 'string' && k !== 'fix') turkish(w, k === 'fill' || k === 'suf' ? i[1].replace('___', a) : a.split('|')[0]);
