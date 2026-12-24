@@ -44,7 +44,7 @@ for (const id in P) {
   p.core.flatMap(c => c.w).forEach(w => { if (!W.includes(w[0])) say(id, 'not in the word list: ' + w[0]); w[1].concat(w[2]).forEach(f => { turkish(id, f[0]); both(id, f[1], f[2]); }); });
 }
 for (const id in C) {
-  const c = C[id]; c.q.forEach(x => item(id, x)); c.lines.forEach(l => { turkish(id, l[1]); both(id, l[2], l[3]); });
+  const c = C[id]; both(id, c.listen[0], c.listen[1]); c.words.concat(c.phrases).forEach(w => { turkish(id, w[0]); both(id, w[1], w[2]); }); c.can.concat(c.notes, c.again, [c.scene, c.role.goal]).forEach(w => both(id, w[0], w[1])); c.role.recap.forEach(r => { both(id, r[0], r[1]); turkish(id, r[2]); }); c.q.forEach(x => item(id, x)); c.lines.forEach(l => { turkish(id, l[1]); both(id, l[2], l[3]); });
   const st = c.role.steps, reach = new Set(), ends2 = new Set(); (function go(k) { if (reach.has(k)) return; reach.add(k); if (!st[k]) return say(id, 'no step ' + k); turkish(id, st[k].say[1]); both(id, st[k].say[2], st[k].say[3]); if (st[k].end) { ends2.add(k); return; } if (!st[k].opts.some(o => o[2])) say(id, 'no good answer in ' + k); st[k].opts.forEach(o => { both(id, o[3], o[4]); go(o[1]); }); })(c.role.start);
   Object.keys(st).forEach(k => { if (!reach.has(k)) say(id, 'step never reached: ' + k); }); if (!ends2.size) say(id, 'the call never ends');
 }

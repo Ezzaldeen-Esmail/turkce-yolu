@@ -2,6 +2,7 @@
 TY.scenario('housing', {
 level: 'A1', min: 25,
 can: [['Ask about a room on the phone', 'السؤال عن غرفة بالهاتف'], ['Understand the floor, the rent and what is included', 'فهم الطابق والإيجار وما يشمله'], ['Arrange a visit', 'ترتيب موعد لرؤيتها']],
+listen: ['First time: where is the flat and how much is it? Second time: what is missing?', 'المرة الأولى: أين الشقة وكم إيجارها؟ المرة الثانية: ما الذي ينقصها؟'],
 scene: ['Yusuf has found a room on a rental site. He calls the owner, Nermin Hanım.', 'وجد يوسف غرفة في موقع للإيجارات، فاتصل بصاحبتها نرمين هانم.'],
 lines: [
   ['Yusuf', 'Merhaba, iyi günler. Oda ilanı için arıyorum.', 'Hello, good day. I’m calling about the room advertisement.', 'مرحبًا، طاب يومك. أتصل بخصوص إعلان الغرفة.'],
