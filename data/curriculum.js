@@ -1,7 +1,7 @@
 /* The whole route, A1 to C1. To add a level: put its files in data/<level>/, list them in `files` and set ready: true. Add upTo: 6 to open units 1 to 6 only. */
 TY.curriculum = [
 { id: 'a1', name: 'A1', en: "Beginner", ar: "مبتدئ", goal: ["Introduce yourself and handle simple daily needs", "التعريف بنفسك وتلبية حاجاتك اليومية البسيطة"], ready: true,
-  files: ["unit1", "plus-1a", "plus-1b", "plus-1c", "unit2", "plus-2a", "plus-2b", "plus-2c", "unit3", "plus-3a", "plus-3b", "plus-3c", "unit4", "plus-4a", "plus-4b", "plus-4c", "unit5", "unit6", "review", "vocab", "exam"],
+  files: ["unit1", "plus-1a", "plus-1b", "plus-1c", "unit2", "plus-2a", "plus-2b", "plus-2c", "unit3", "plus-3a", "plus-3b", "plus-3c", "unit4", "plus-4a", "plus-4b", "plus-4c", "unit5", "plus-5a", "plus-5b", "plus-5c", "unit6", "review", "vocab", "exam"],
   lessons: [
     {"id": "a1-1a", "code": "1A", "tr": "Tanışma, selamlaşma, dilekler", "en": "Meeting people, greetings and wishes", "ar": "التعارف والتحيات والأمنيات", "grammar": "Sen and siz, -lI", "pages": "12–15"},
     {"id": "a1-1b", "code": "1B", "tr": "Alfabe", "en": "The alphabet, days, months, seasons", "ar": "الأبجدية والأيام والشهور والفصول", "grammar": "Alphabet and vowel harmony", "pages": "16–18"},
