@@ -67,7 +67,7 @@ TY.curriculum = [
     {"id": "b1-6c", "code": "6C", "tr": "Komşuluk", "en": "Being neighbours", "ar": "الجيرة", "grammar": "-DIğIndAn beri, -(y)AlI", "pages": "94–96"}
   ] },
 { id: 'b2', name: 'B2', en: "Upper intermediate", ar: "فوق المتوسط", goal: ["Argue a point and report what others said", "الدفاع عن رأي ونقل كلام الآخرين"], ready: true,
-  files: ["unit1","unit2","unit3","unit4","unit5","unit6","review","vocab","exam"],
+  files: ["unit1","plus-1a","plus-1b","plus-1c","unit2","unit3","unit4","unit5","unit6","review","vocab","exam"],
   lessons: [
     {"id": "b2-1a", "code": "1A", "tr": "Leylek havada!", "en": "Always on the move", "ar": "كثير السفر", "grammar": "Reflexive verbs", "pages": "8–11"},
     {"id": "b2-1b", "code": "1B", "tr": "Turizmin farklı yüzleri", "en": "The many faces of tourism", "ar": "وجوه السياحة المختلفة", "grammar": "-DIkçA, -DIğI sürece", "pages": "12–15"},
