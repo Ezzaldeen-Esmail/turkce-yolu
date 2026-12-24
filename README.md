@@ -52,7 +52,7 @@ assets/               logo and the Rubik font
 - **A new level:** put its files in a new folder in `data/`, list them under `files` in `data/curriculum.js` and set `ready: true`. Add `upTo: 6` to open only units 1 to 6.
 
 ## Full lessons, real life, mistakes
-- `data/a1/plus-*.js` and `data/a2/plus-*.js` hold the full lessons: all 18 of A1 and all 18 of A2. All 18 of B1 and all 18 of B2 are done too (`data/b1/plus-*.js`, `data/b2/plus-*.js`). Units 1 to 7 of C1 are done as well (`data/c1/plus-*.js`); units 8 to 12 still have the shorter lessons. Check your work with `node tools/check-lesson.js` and `node tools/check-models.js`. How to write the next one: `docs/LESSON-TEMPLATE.md`.
+- `data/a1/plus-*.js` and `data/a2/plus-*.js` hold the full lessons: all 18 of A1 and all 18 of A2. All 18 of B1 and all 18 of B2 are done too (`data/b1/plus-*.js`, `data/b2/plus-*.js`). Units 1 to 8 of C1 are done as well (`data/c1/plus-*.js`); units 9 to 12 still have the shorter lessons. Check your work with `node tools/check-lesson.js` and `node tools/check-models.js`. How to write the next one: `docs/LESSON-TEMPLATE.md`.
 - `data/life/` holds the 12 real-life conversations, each with a role-play.
 - `data/life/` holds the real-life situations. How reviews and the mistake notebook work: `docs/REVIEW-SYSTEM.md`.
 - `node tools/check-lesson.js` checks full lessons and situations. `node tools/audit.js` measures all lessons and writes `docs/lesson-audit.csv`.
