@@ -13,7 +13,7 @@ grammar: [
   notes: [['Many nationalities have their own word: Türk, Alman, Arap, Rus, İngiliz. Do not add -lI to them.', 'لكثير من الجنسيات كلمة خاصة: Türk, Alman, Arap, Rus, İngiliz، ولا نضيف إليها ‎-lI.']],
   mistakes: [['Ben Türkiyeyim.', 'Ben Türkiyeliyim.', 'The country name alone does not mean “from”.', 'اسم البلد وحده لا يعني «من».'], ['Öğretmenim, nasılsın?', 'Öğretmenim, nasılsınız?', 'Use siz with your teacher.', 'استخدم siz مع معلمك.']],
   items: [
-    ['mc', 'Öğretmeninize ne diyorsunuz?', ['Nasılsın?', 'Nasılsınız?', 'Ne haber?'], 1, 'A teacher takes the formal form.', 'نستخدم الصيغة الرسمية مع المعلم.'],
+    ['mc', 'You ask your teacher how she is: …', ['Nasılsın?', 'Nasılsınız?', 'Ne haber?'], 1, 'A teacher takes the formal form.', 'نستخدم الصيغة الرسمية مع المعلم.', { pr: 'تسأل معلمتك عن حالها: …' }],
     ['mc', 'Ben Suriye___.', ['liyim', 'luyum', 'lüyüm'], 0, 'The last vowel is e, so -li + -(y)im.', 'آخر حركة e، إذن ‎-li‎ ثم ‎-(y)im.'],
     ['mc', 'Ben Ürdün___.', ['lıyım', 'luyum', 'lüyüm'], 2, 'The last vowel is ü, so -lü.', 'آخر حركة ü، إذن ‎-lü.'],
     ['fill', 'Senin adın ___?', 'ne', 'question word', 'Ne means “what”.', '‏ne تعني «ما».'],
@@ -38,10 +38,10 @@ grammar: [
   notes: [['i and ı are two different letters, also in capitals: İ and I. “Sınır” (border) and “sinir” (nerve) are different words.', 'الحرفان i و ı مختلفان، حتى في الأحرف الكبيرة: İ و I. كلمة sınır (حدود) غير كلمة sinir (عصب).']],
   mistakes: [['istanbul', 'İstanbul', 'A capital i keeps its dot.', 'يحتفظ حرف i الكبير بنقطته.'], ['okulmi?', 'okul mu?', 'After u, use mu, and write it separately.', 'بعد u نستخدم mu ونكتبها منفصلة.']],
   items: [
-    ['mc', 'Türk alfabesinde kaç harf var?', ['26', '28', '29'], 2, '8 vowels and 21 consonants make 29.', '8 حركات و21 حرفًا ساكنًا = 29.'],
-    ['mc', 'Hangisi ünlü harf?', ['ğ', 'ı', 'ş'], 1, 'The vowels are a, e, ı, i, o, ö, u, ü.', 'الحركات هي a, e, ı, i, o, ö, u, ü.'],
-    ['mc', '“Göz” kelimesinin son ünlüsü ö. Çoğulu nasıl?', ['gözlar', 'gözler', 'gözlır'], 1, 'After ö the A pattern gives e.', 'بعد ö يعطي النمط A الحرف e.'],
-    ['mc', '“ğ” harfi ne yapıyor?', ['Önceki ünlüyü uzatıyor.', '“g” gibi sert okunuyor.', '“h” gibi okunuyor.'], 0, 'Ğ lengthens the vowel before it.', 'الحرف ğ يطيل الحركة التي قبله.'],
+    ['mc', 'How many letters does the Turkish alphabet have?', ['26', '28', '29'], 2, '8 vowels and 21 consonants make 29.', '8 حركات و21 حرفًا ساكنًا = 29.', { pr: 'كم حرفًا في الأبجدية التركية؟' }],
+    ['mc', 'Which one is a vowel?', ['ğ', 'ı', 'ş'], 1, 'The vowels are a, e, ı, i, o, ö, u, ü.', 'الحركات هي a, e, ı, i, o, ö, u, ü.', { pr: 'أيها حركة؟' }],
+    ['mc', 'bir göz, iki göz … → ___', ['gözlar', 'gözler', 'gözlır'], 1, 'After ö the A pattern gives e.', 'بعد ö يعطي النمط A الحرف e.'],
+    ['mc', 'In which word is the a long?', ['dağ', 'dar', 'dal'], 0, 'Ğ lengthens the vowel before it.', 'الحرف ğ يطيل الحركة التي قبله.', { pr: 'في أي كلمة تكون a طويلة؟' }],
     ['match', [['ocak', 'şubat'], ['pazartesi', 'salı'], ['ilkbahar', 'yaz'], ['sabah', 'akşam']], 'Which one comes next?', 'ما الذي يأتي بعده؟'],
     ['fill', 'Pazartesi, salı, ___, perşembe', 'çarşamba', 'day', 'Wednesday comes after Tuesday.', 'الأربعاء يأتي بعد الثلاثاء.'],
     ['fill', 'Bir yılda ___ mevsim var.', 'dört', 'number', 'There are four seasons.', 'هناك أربعة فصول.'],
@@ -62,7 +62,7 @@ grammar: [
   items: [
     ['mc', '— ___ neresi? — Burası çarşı.', ['Bu', 'Burası', 'Burada'], 1, 'Neresi asks about a place, so use burası.', '‏neresi تسأل عن مكان، لذلك نستخدم burası.'],
     ['mc', '— Şunlar ___? — Onlar öğrenci.', ['ne', 'kim', 'neresi'], 1, 'Students are people.', 'الطلاب أشخاص، لذلك kim.'],
-    ['mc', 'Uzaktaki bir bina: “___ bir otel.”', ['Bu', 'O', 'Burası'], 1, 'O is for things far away.', '‏o للبعيد.'],
+    ['mc', 'You point at a building far away: “___ bir otel.”', ['Bu', 'O', 'Burası'], 1, 'O is for things far away.', '‏o للبعيد.', { pr: 'تشير إلى مبنى بعيد: ‎“___ bir otel.”' }],
     ['fill', '— Bu ___? — Bu bir harita.', 'ne', 'question word', 'A map is a thing.', 'الخريطة شيء، لذلك ne.'],
     ['order', 'Burası kafe değil, mağaza.', 'This is not a café, it is a shop.', 'هذا ليس مقهى بل متجر.'],
     ['tr', 'Who is that? (far away)', 'من ذلك؟ (بعيد)', 'O kim?'],
@@ -77,16 +77,16 @@ grammar: [
     ['Do not use the plural after a number or after çok, az, birkaç, kaç. The number already shows the amount.', 'لا نستخدم الجمع بعد العدد أو بعد çok, az, birkaç, kaç، فالعدد يكفي.']
   ],
   tables: [{ head: ['-lar', '-ler'], rows: [['kitaplar', 'evler'], ['kızlar', 'kediler'], ['doktorlar', 'gözler'], ['okullar', 'güller']] }],
-  ex: [['Masada kalemler var.', 'There are pens on the desk.', 'على الطاولة أقلام.'], ['Üç öğrenci burada.', 'Three students are here.', 'ثلاثة طلاب هنا.'], ['Çok araba var.', 'There are many cars.', 'هناك سيارات كثيرة.']],
+  ex: [['Kalemler yeni.', 'The pens are new.', 'الأقلام جديدة.'], ['Üç öğrenci burada.', 'Three students are here.', 'ثلاثة طلاب هنا.'], ['Çok araba var.', 'There are many cars.', 'هناك سيارات كثيرة.']],
   notes: [['Some borrowed words take -ler although their last vowel is a, o or u: saatler, roller, kalpler, seyahatler, meşguller.', 'بعض الكلمات الدخيلة تأخذ ‎-ler‎ مع أن آخر حركة فيها a أو o أو u: saatler, roller, kalpler, seyahatler, meşguller.']],
   mistakes: [['üç kitaplar', 'üç kitap', 'No plural after a number.', 'لا جمع بعد العدد.'], ['saatlar', 'saatler', 'Saat is an exception.', '‏saat استثناء.']],
   items: [
     ['mc', 'çanta → ___', ['çantalar', 'çantaler', 'çantalır'], 0, 'The last vowel is a.', 'آخر حركة a.'],
     ['mc', 'saat → ___', ['saatlar', 'saatler', 'saatlır'], 1, 'Saat is an exception.', '‏saat استثناء.'],
-    ['mc', 'Sınıfta on ___ var.', ['öğrenci', 'öğrenciler', 'öğrencilar'], 0, 'No plural after a number.', 'لا جمع بعد العدد.'],
+    ['mc', 'Burada on ___ var.', ['öğrenci', 'öğrenciler', 'öğrencilar'], 0, 'No plural after a number.', 'لا جمع بعد العدد.'],
     ['fill', 'pencere → pencere___', 'ler', 'suffix', 'The last vowel is e.', 'آخر حركة e.'],
     ['fill', 'okul → okul___', 'lar', 'suffix', 'The last vowel is u.', 'آخر حركة u.'],
-    ['fix', 'Masada beş kalemler var.', 'Masada beş kalem var.', 'After a number the noun stays singular.', 'بعد العدد يبقى الاسم مفردًا.'],
+    ['fix', 'Burada beş kalemler var.', 'Burada beş kalem var.', 'After a number the noun stays singular.', 'بعد العدد يبقى الاسم مفردًا.'],
     ['tr', 'two cats', 'قطتان', 'iki kedi']
   ]
 },
@@ -98,7 +98,7 @@ grammar: [
   ],
   tables: [{ head: ['Last vowel', 'Question', 'Example'], rows: [['a, ı', 'mı', 'Bu masa mı?'], ['e, i', 'mi', 'O öğretmen mi?'], ['o, u', 'mu', 'Burası salon mu?'], ['ö, ü', 'mü', 'Bu yüzük mü?']] }],
   ex: [['Burası banka mı?', 'Is this a bank?', 'هل هذا بنك؟'], ['Hayır, burası banka değil.', 'No, this is not a bank.', 'لا، هذا ليس بنكًا.'], ['Bu mavi mi, yeşil mi?', 'Is this blue or green?', 'هل هذا أزرق أم أخضر؟']],
-  notes: [['Moving mI changes the question. Sen mi geliyorsun? asks who; Bugün mü geliyorsun? asks when.', 'تغيير مكان mI يغيّر السؤال: ‏Sen mi geliyorsun? تسأل عن الشخص، و Bugün mü geliyorsun? تسأل عن الوقت.']],
+  notes: [['Moving mI changes the question. Bu mu yeni? asks which one is new; Bu yeni mi? asks if it is new.', 'تغيير مكان mI يغيّر السؤال: ‏Bu mu yeni?‎ تسأل أيهما الجديد، و Bu yeni mi? تسأل هل هو جديد.']],
   mistakes: [['Bu kitapmı?', 'Bu kitap mı?', 'Write mI separately.', 'اكتب mI منفصلة.'], ['Bu ne mi?', 'Bu ne?', 'Do not use mI with ne, kim, nerede, kaç.', 'لا تستخدم mI مع ne, kim, nerede, kaç.']],
   items: [
     ['mc', 'Bu ördek ___?', ['mi', 'mı', 'mü'], 0, 'The last vowel is e.', 'آخر حركة e.'],
@@ -139,7 +139,7 @@ lessons: [
     title: 'Kursta tanışma', en: 'Meeting at the course', ar: 'تعارف في الدورة',
     prep: ['Hoş geldin.', 'öğretmen'],
     lines: [['Kadın', 'İyi günler, hoş geldiniz. Ben Zeynep. Türkçe öğretmeniyim.', 'Good day, welcome. I am Zeynep. I am the Turkish teacher.', 'نهاركم سعيد، أهلًا بكم. أنا زينب، معلمة التركية.'], ['Erkek', 'Hoş bulduk. Benim adım Tomás. İspanyolum.', 'Thank you. My name is Tomás. I am Spanish.', 'أهلًا بك. اسمي توماس. أنا إسباني.'], ['Kadın', 'Memnun oldum Tomás. Nasılsınız?', 'Nice to meet you, Tomás. How are you?', 'تشرفت يا توماس. كيف حالك؟'], ['Erkek', 'Teşekkür ederim, iyiyim. Siz nasılsınız?', 'Thank you, I am fine. How are you?', 'شكرًا، بخير. كيف حالك أنت؟'], ['Kadın', 'Ben de iyiyim. Ders saat onda. Görüşmek üzere!', 'I am fine too. The lesson is at ten. See you!', 'أنا بخير أيضًا. الدرس في العاشرة. إلى اللقاء!']],
-    q: [['mc', 'Zeynep kim?', ['Öğrenci', 'Öğretmen', 'Doktor'], 1, 'She says “Türkçe öğretmeniyim”.', 'تقول «Türkçe öğretmeniyim».'], ['mc', 'Tomás nereli?', ['İtalyan', 'Fransız', 'İspanyol'], 2, 'He says “İspanyolum”.', 'يقول «İspanyolum».'], ['mc', 'Ders saat kaçta?', ['Dokuzda', 'Onda', 'On birde'], 1, 'She says “saat onda”.', 'تقول «saat onda».'], ['tf', 'Onlar “siz” kullanıyor.', true, 'Both say “nasılsınız”.', 'كلاهما يقول «nasılsınız».']]
+    q: [['mc', 'Zeynep kim?', ['Öğrenci', 'Öğretmen', 'Doktor'], 1, 'She says “Türkçe öğretmeniyim”.', 'تقول «Türkçe öğretmeniyim».'], ['mc', 'Tomás nereli?', ['İtalyan', 'Fransız', 'İspanyol'], 2, 'He says “İspanyolum”.', 'يقول «İspanyolum».'], ['mc', 'Ders saat kaçta?', ['Dokuzda', 'Onda', 'On birde'], 1, 'She says “saat onda”.', 'تقول «saat onda».'], ['tf', 'Burada “siz” var, “sen” yok.', true, 'Both say “nasılsınız”.', 'كلاهما يقول «nasılsınız».']]
   },
   speaking: {
     scene: ['You are at a friend’s party in Kadıköy. You meet Deniz.', 'أنت في حفلة صديق في كاديكوي وتتعرف على دنيز.'],
@@ -200,7 +200,7 @@ lessons: [
       ['Yusuf: Bu halı çok güzel! Kırmızı ve lacivert.', 'Yusuf: This carpet is very beautiful! Red and navy blue.', 'يوسف: هذه السجادة جميلة جدًا! حمراء وكحلية.'],
       ['Selin: Teşekkürler, eski bir halı. Şunlar da benim kitaplar.', 'Selin: Thanks, it is an old carpet. And those are my books.', 'سيلين: شكرًا، إنها سجادة قديمة. وتلك كتبي.'],
       ['Yusuf: Bunlar roman mı? Selin: Hayır, roman değil. Sözlük!', 'Yusuf: Are these novels? Selin: No, not novels. Dictionaries!', 'يوسف: هل هذه روايات؟ سيلين: لا، ليست روايات. قواميس!'],
-      ['Yusuf: Balkondaki kim? Selin: O kim mi? O Pamuk. Bizim kedi!', 'Yusuf: Who is that on the balcony? Selin: Who? That is Pamuk. Our cat!', 'يوسف: من ذاك على الشرفة؟ سيلين: من؟ ذاك باموك، قطتنا!']
+      ['Yusuf: Şu kim? Selin: Şu mu? O Pamuk. Bizim kedi!', 'Yusuf: Who is that? Selin: That one? That is Pamuk. Our cat!', 'يوسف: من ذاك؟ سيلين: ذاك؟ إنه باموك، قطتنا!']
     ],
     notes: [['bizim ev', '“Our home”. In everyday speech the noun often stays without an ending here.', '«بيتنا». في الكلام اليومي يبقى الاسم غالبًا دون لاحقة هنا.'], ['Pamuk', 'It means “cotton” and is a common name for a white cat.', 'تعني «قطن» وهو اسم شائع لقطة بيضاء.']],
     q: [['mc', 'Şurası neresi?', ['Salon', 'Mutfak', 'Balkon'], 1, '“Şurası mutfak.”', '«Şurası mutfak.»'], ['mc', 'Halı ne renk?', ['Kırmızı ve lacivert', 'Mavi ve sarı', 'Kırmızı ve yeşil'], 0, 'Yusuf says “Kırmızı ve lacivert”.', 'يقول يوسف «Kırmızı ve lacivert».'], ['tf', 'Kitaplar roman.', false, 'They are dictionaries.', 'إنها قواميس.'], ['mc', 'Pamuk kim?', ['Bir çocuk', 'Bir komşu', 'Bir kedi'], 2, '“Bizim kedi!”', '«Bizim kedi!»'], ['tf', 'Halı yeni.', false, 'Selin says it is old.', 'تقول سيلين إنها قديمة.']]

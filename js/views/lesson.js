@@ -42,11 +42,11 @@
       const ws = TY.lessonWords(id), sets = Math.ceil(ws.length / 20);
       const cats = [...new Set(ws.map(w => w.cat))];
       box.innerHTML = `${P ? G.words(P) : ''}<div class="row between"><h2>${P ? u(`All ${ws.length} words of the lesson`, `كل كلمات الدرس: ${ws.length}`) : u(`${ws.length} words`, `${ws.length} كلمة`)}</h2><div class="row"><button type="button" class="btn sm" data-w="cards">${u('Flashcards', 'بطاقات')}</button><button type="button" class="btn ghost sm" data-w="quiz">${u('Quick quiz', 'اختبار سريع')}</button></div></div>
-        ${sets > 1 ? `<p class="mut">${u(`That is a lot for one day. Flashcards come in sets of 20, so take ${sets} short sittings.`, `هذا كثير ليوم واحد. البطاقات في مجموعات من 20، فقسّمها على ${sets} جلسات قصيرة.`)}</p>` : ''}
-        ${cats.map(c => `<h3>${TY.catName(c)}</h3><ul class="wl">${ws.filter(w => w.cat === c).map(TY.wordRow).join('')}</ul>`).join('')}`;
+        ${P && P.sets ? '' : sets > 1 ? `<p class="mut">${u(`That is a lot for one day. Flashcards come in sets of 20, so take ${sets} short sittings.`, `هذا كثير ليوم واحد. البطاقات في مجموعات من 20، فقسّمها على ${sets} جلسات قصيرة.`)}</p>` : ''}
+        ${P && P.sets ? G.sets(P, id).map((s, i) => `<section class="panel gap"><div class="row between"><h3 class="first">${i + 1}. ${u(s.h[0], s.h[1])} <span class="mut num">${s.words.length}</span></h3><button type="button" class="btn ghost sm" data-w="cards" data-set="${i}">${u('Flashcards', 'بطاقات')}</button></div>${TY.p(s.tip[0], s.tip[1])}${s.opt ? `<p class="mut">${u('Not part of the lesson test.', 'ليست ضمن اختبار الدرس.')}</p>` : ''}<details class="prep"><summary>${u('Show the words', 'أظهر الكلمات')}</summary><ul class="wl">${s.words.map(TY.wordRow).join('')}</ul></details></section>`).join('') : cats.map(c => `<h3>${TY.catName(c)}</h3><ul class="wl">${ws.filter(w => w.cat === c).map(TY.wordRow).join('')}</ul>`).join('')}`;
       box.onclick = e => {
         const b = e.target.closest('[data-w]'); if (!b) return;
-        const fresh = ws.filter(w => S.status(w.key) === 'new'), pool = (fresh.length ? fresh : ws);
+        const from = b.dataset.set ? G.sets(P, id)[b.dataset.set].words : ws, fresh = from.filter(w => S.status(w.key) === 'new'), pool = (fresh.length ? fresh : from);
         if (b.dataset.w === 'cards') TY.cards(box, pool.slice(0, 20), { done: () => TY.render() });
         else { const again = () => TY.quiz.run(box, { title: u('Words of this lesson', 'كلمات الدرس'), items: TY.quiz.vocabMix(TY.sample(ws, 12)), again, back: [`#lesson-${id}-grammar`, u('Go to grammar', 'إلى القواعد')] }); again(); }
       };

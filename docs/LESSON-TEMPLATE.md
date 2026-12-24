@@ -13,7 +13,9 @@ Reference: `data/a1/plus-2a.js` (A1 2A). A full lesson is added with `TY.enrich(
 | Test | `test` | 12 new questions, none repeated from practice, plus 6 words |
 | Review | `recall` | Say it first, then look |
 
-Also set `min` (minutes) and `sittings`.
+Also set `min` (minutes) and `sittings`. For a lesson with more than about 40 words, `sets` splits the list into sittings (`from` and `to` are the first and last word; `opt: true` keeps a set out of the test).
+
+`build` in a rule card is a list of words for -DA, or `{ ends, words: [[word, ending]], sep }` for any other ending with vowel harmony. The same reasons appear after a wrong `suf` answer.
 
 ## Question format
 `[rule id, [type, ...]]`. Types: `mc suf fill order match tr fix build do tf`. An optional last object may hold:

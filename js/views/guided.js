@@ -40,20 +40,21 @@
     });
   };
 
-  /* Choose an ending for a word and see at once why it fits or not. No score. */
-  function builder(host, words) {
-    let i = 0;
-    const right = w => { const s = Q.stem(w), v = [...s].reverse().find(c => 'aıoueiöü'.includes(c)); return ('fstkçşhp'.includes(s.slice(-1)) ? 't' : 'd') + ('aıou'.includes(v) ? 'a' : 'e'); };
+  /* Choose an ending for a word and see at once why it fits or not. No score. spec: a list of words (-DA), or { ends, words: [[word, ending]], sep } */
+  function builder(host, spec) {
+    let i = 0; const da = Array.isArray(spec), VO = 'aıoueiöü', last = w => [...Q.stem(w)].reverse().find(c => VO.includes(c)), sep = !da && spec.sep ? ' ' : '';
+    const words = da ? spec.map(w => [w, ('fstkçşhp'.includes(w.slice(-1)) ? 't' : 'd') + ('aıou'.includes(last(w)) ? 'a' : 'e')]) : spec.words, ends = da ? ['da', 'de', 'ta', 'te'] : spec.ends;
     const draw = () => {
-      const w = words[i];
-      host.innerHTML = `<div class="builder"><h3>${u('Build the word', 'ركّب الكلمة')}</h3><div class="row">${words.map((x, j) => `<button type="button" class="chip" lang="tr" data-w="${j}" aria-pressed="${j === i}">${x}</button>`).join('')}</div>
-        <p class="bw" dir="ltr" lang="tr"><b>${w}</b><span>…</span></p><div class="row">${['da', 'de', 'ta', 'te'].map(x => `<button type="button" class="btn ghost" lang="tr" dir="ltr" data-e="${x}">-${x}</button>`).join('')}</div><div class="fb" aria-live="polite" hidden></div></div>`;
+      host.innerHTML = `<div class="builder"><h3>${u('Build the word', 'ركّب الكلمة')}</h3><div class="row">${words.map((x, j) => `<button type="button" class="chip" lang="tr" data-w="${j}" aria-pressed="${j === i}">${x[0]}</button>`).join('')}</div>
+        <p class="bw" dir="ltr" lang="tr"><b>${words[i][0]}</b><span>${sep}…</span></p><div class="row">${ends.map(x => `<button type="button" class="btn ghost" lang="tr" dir="ltr" data-e="${x}">${sep ? '' : '-'}${x}</button>`).join('')}</div><div class="fb" aria-live="polite" hidden></div></div>`;
     };
     host.onclick = e => {
       const b = e.target.closest('[data-w],[data-e]'); if (!b) return; if (b.dataset.w) { i = +b.dataset.w; draw(); return host.querySelector(`[data-w="${i}"]`).focus(); }
-      const w = words[i], r = right(w), g = b.dataset.e, ok = r === g, fb = host.querySelector('.fb'); host.querySelector('.bw').innerHTML = `<b>${w}</b><span class="${ok ? 'ok' : 'no'}">${g}</span>`;
-      fb.hidden = false; fb.className = 'fb ' + (ok ? 'good' : 'hint'); const vow = 'ae'.includes(r[1]) && r[1], end = w.slice(-1), hard = r[0] === 't';
-      fb.innerHTML = ok ? `<strong>${TY.icon('check')}${TY.t(w + r)} ${TY.say(w + r)}</strong>${TY.p(`Vowel: the last one asks for ${vow}. Consonant: ${end} is ${hard ? 'hard, so t' : 'not hard, so d'}.`, `الحركة: الأخيرة تطلب ${vow}. الحرف: ${end} ${hard ? 'مهموس فنكتب t' : 'ليس مهموسًا فنكتب d'}.`)}` : (Q.ending(w, g, r) || []).map(x => TY.p(x[0], x[1])).join('');
+      const [w, r] = words[i], g = b.dataset.e, ok = r === g, fb = host.querySelector('.fb'), full = w + sep + r; host.querySelector('.bw').innerHTML = `<b>${w}</b><span class="${ok ? 'ok' : 'no'}">${sep}${g}</span>`;
+      const vow = [...r].find(c => VO.includes(c)), end = w.slice(-1), hard = r[0] === 't', v = last(w), odd = 'ae'.includes(vow) && 'aıou'.includes(v) !== (vow === 'a');
+      const why = odd ? [`${w} is an exception: learn it as one word.`, `\u200e${w}\u200e استثناء، فاحفظها كما هي.`] : da ? [`Vowel: the last one asks for ${vow}. Consonant: ${end} is ${hard ? 'hard, so t' : 'not hard, so d'}.`, `الحركة: الأخيرة تطلب ${vow}. الحرف: ${end} ${hard ? 'مهموس فنكتب t' : 'ليس مهموسًا فنكتب d'}.`] : [`The last vowel is ${v}, so the ending has ${vow}.`, `آخر حركة هي ${v}، لذلك تأخذ اللاحقة ${vow}.`];
+      fb.hidden = false; fb.className = 'fb ' + (ok ? 'good' : 'hint');
+      fb.innerHTML = ok ? `<strong>${TY.icon('check')}${TY.t(full)} ${TY.say(full)}</strong>${TY.p(why[0], why[1])}` : (Q.ending(w, g, r) || []).map(x => TY.p(x[0], x[1])).join('');
     };
     draw();
   }
@@ -61,10 +62,10 @@
   /* ---------- 1 Start ---------- */
   G.start = function (el, P) {
     el.innerHTML = `<section class="panel gap"><h2>${u('After this lesson you can', 'بعد هذا الدرس تستطيع')}</h2><ul class="goals">${P.can.map(c => `<li>${TY.m(c[0], c[1])}</li>`).join('')}</ul></section>
-      <section class="panel gap"><h2>${u('Do you remember?', 'هل تتذكر؟')}</h2><p class="mut">${u('Three questions from earlier lessons. You need them today.', 'ثلاثة أسئلة من دروس سابقة تحتاج إليها اليوم.')}</p><div class="warm qbox"><button type="button" class="btn">${u('Warm up', 'ابدأ الإحماء')}</button></div></section>
+      ${P.warm ? `<section class="panel gap"><h2>${u('Do you remember?', 'هل تتذكر؟')}</h2><p class="mut">${u('A few questions from earlier lessons. You need them today.', 'بضعة أسئلة من دروس سابقة تحتاج إليها اليوم.')}</p><div class="warm qbox"><button type="button" class="btn">${u('Warm up', 'ابدأ الإحماء')}</button></div></section>` : ''}
       <section class="panel gap"><h2>${TY.t(P.intro.title)}</h2><div class="mut two2">${TY.m(P.intro.en, P.intro.ar)}</div>${TY.original()}<div class="scene">${TY.m(P.intro.scene[0], P.intro.scene[1])}</div><div class="dl"></div><h3>${u('What did you notice?', 'ماذا لاحظت؟')}</h3><div class="nt"></div></section>`;
     TY.dialogue(el.querySelector('.dl'), P.intro.lines); G.check(el.querySelector('.nt'), P.intro.notice);
-    const w = el.querySelector('.warm'); w.firstChild.onclick = () => Q.run(w, { title: u('Warm-up', 'إحماء'), items: items(P.warm), test: true });
+    const w = el.querySelector('.warm'); if (w) w.firstChild.onclick = () => Q.run(w, { title: u('Warm-up', 'إحماء'), items: items(P.warm), test: true });
   };
 
   /* ---------- 2 The rule, one idea at a time ---------- */
@@ -81,7 +82,7 @@
       more.innerHTML = '';
       rest.innerHTML = `<section class="panel gap"><h2>${u('From short to long', 'من القصير إلى الطويل')}</h2><p class="mut">${u('Cover the translation, say what the sentence means, then check.', 'غطِّ الترجمة وقل معنى الجملة ثم تحقق.')}</p>${P.graded.map(g => `<h3>${u(g.h[0], g.h[1])}</h3>${exs(g.ex)}`).join('')}</section>
         ${P.later ? `<section class="panel gap"><h2>${u('One phrase from later', 'عبارة من درس لاحق')}</h2>${TY.p(P.later[0], P.later[1])}${TY.parts(P.later[2])}</section>` : ''}
-        <section class="panel gap"><h2>${u('Mistakes to watch for', 'أخطاء انتبه لها')}</h2><p class="mut">${u('Each sentence is wrong. Say the right one first, then look.', 'كل جملة فيها خطأ. قل الصحيح أولًا ثم انظر.')}</p><ul class="mist slips">${P.slips.map((s, i) => `<li><p><s lang="tr" dir="ltr">${TY.esc(s.bad)}</s> <span class="tag">${u({ ar: 'Arabic speakers', en: 'English speakers', all: 'Everybody', later: 'Look ahead: 3B' }[s.who], { ar: 'متحدثو العربية', en: 'متحدثو الإنجليزية', all: 'الجميع', later: 'نظرة إلى 3B' }[s.who])}</span></p><button type="button" class="lnk" data-s="${i}">${u('Show the right sentence', 'أظهر الجملة الصحيحة')}</button></li>`).join('')}</ul></section>
+        <section class="panel gap"><h2>${u('Mistakes to watch for', 'أخطاء انتبه لها')}</h2><p class="mut">${u('Each sentence is wrong. Say the right one first, then look.', 'كل جملة فيها خطأ. قل الصحيح أولًا ثم انظر.')}</p><ul class="mist slips">${P.slips.map((s, i) => `<li><p><s lang="tr" dir="ltr">${TY.esc(s.bad)}</s> <span class="tag">${u({ ar: 'Arabic speakers', en: 'English speakers', all: 'Everybody', later: 'Look ahead: ' + s.at }[s.who], { ar: 'متحدثو العربية', en: 'متحدثو الإنجليزية', all: 'الجميع', later: 'نظرة إلى ' + s.at }[s.who])}</span></p><button type="button" class="lnk" data-s="${i}">${u('Show the right sentence', 'أظهر الجملة الصحيحة')}</button></li>`).join('')}</ul></section>
         <details class="panel gap prep"><summary>${u('The rules on one page', 'القواعد في صفحة واحدة')}</summary>${TY.lessonGrammar(id).map(g => `<h2 class="sp">${TY.t(g.title)} ${TY.markBtn(g.id)}</h2>${TY.grammarBody(g)}`).join('')}</details>`;
       rest.onclick = e => { const b = e.target.closest('[data-s]'); if (!b) return; const s = P.slips[b.dataset.s]; b.outerHTML = `<p><b class="tr">${TY.t(s.good)}</b> ${TY.say(s.good)}</p>${TY.p(s.why[0], s.why[1])}`; };
     };
@@ -90,7 +91,7 @@
   };
 
   /* ---------- 3 Words in use ---------- */
-  G.words = P => `<h2>${u('Words you will use today', 'كلمات تستخدمها اليوم')}</h2><p class="mut">${u('Learn each word with its place form and one partner word.', 'تعلّم كل كلمة مع صيغة المكان ومع كلمة ترافقها.')}</p>
+  G.words = P => `<h2>${u('Words you will use today', 'كلمات تستخدمها اليوم')}</h2><p class="mut">${P.coreNote ? u(P.coreNote[0], P.coreNote[1]) : u('Learn each word with its place form and one partner word.', 'تعلّم كل كلمة مع صيغة المكان ومع كلمة ترافقها.')}</p>
     ${P.core.map(c => `<section class="panel gap"><h3 class="first">${u(c.h[0], c.h[1])}</h3><ul class="core">${c.w.map(x => { const w = TY.wordByKey['a1:' + x[0]] || TY.words.find(y => y.tr === x[0]); return w ? `<li><div class="row"><b class="tr big">${TY.t(w.tr)}</b>${TY.say(w.tr)}${TY.favBtn(w.key)}<span class="mut">${TY.posName(w.pos)}</span></div><div class="mean2">${TY.m(w.en, w.ar)}</div>${x[1].concat(x[2]).map(f => `<p class="tr">${TY.t(f[0])}</p>${TY.p(f[1], f[2])}`).join('')}<p class="tr exl">${TY.t(w.ex[0])} ${TY.say(w.ex[0])}</p>${TY.p(w.ex[1], w.ex[2])}</li>` : ''; }).join('')}</ul></section>`).join('')}
     ${P.extra ? `<section class="panel gap"><h3 class="first">${u('Small words you will also meet', 'كلمات صغيرة ستصادفها أيضًا')}</h3><ul class="exs two">${P.extra.map(w => `<li><p class="tr">${TY.t(w[0])} ${TY.say(w[0])}</p>${TY.p(w[1], w[2])}</li>`).join('')}</ul></section>` : ''}`;
 
@@ -108,7 +109,9 @@
       run();
     };
   };
-  G.testItems = (P, id) => [...items(P.test), ...Q.vocabMix(TY.sample(TY.lessonWords(id), 6))];
+  G.testItems = (P, id) => [...items(P.test), ...Q.vocabMix(TY.sample(G.sets(P, id).filter(s => !s.opt).flatMap(s => s.words), 6))];
+  /* A long word list in sittings: each set runs from one word to another. opt: not needed for the test. */
+  G.sets = (P, id) => { const ws = TY.lessonWords(id); return P.sets ? P.sets.map(s => { const a = ws.findIndex(w => w.tr === s.from), b = ws.findIndex(w => w.tr === s.to); return Object.assign({ words: ws.slice(a, b + 1) }, s); }) : [{ words: ws }]; };
 
   /* ---------- Listening: dictation. Reading: summary ---------- */
   G.dictation = function (el, P) {
@@ -156,11 +159,20 @@
 
   /* ---------- Writing: only what a rule can really decide ---------- */
   const NUM = 'iki üç dört beş altı yedi sekiz dokuz on yirmi otuz kırk elli yüz'.split(' ');
+  const LANDS = 'türkiye suriye ürdün mısır lübnan irak filistin kuveyt katar umman yemen libya tunus fas cezayir sudan bahreyn iran pakistan malezya somali kore çin istanbul ankara izmir bursa'.split(' ');
+  const HI = { a: 'ı', ı: 'ı', o: 'u', u: 'u', e: 'i', i: 'i', ö: 'ü', ü: 'ü' };
   TY.autoCheck = function (text, rule) {
-    const known = new Set(TY.words.map(w => TY.lower(w.tr))), T = text.split(/\s+/).filter(Boolean).map(t => t.replace(/^[^\p{L}\d]+|[^\p{L}\d]+$/gu, '')), low = T.map(TY.lower), out = { n: T.filter(Boolean).length, loc: [], bad: [] };
-    const first = i => i === 0 || /[.!?:]["”»]?$/.test(text.split(/\s+/).filter(Boolean)[i - 1]);
+    const known = new Set(TY.words.map(w => TY.lower(w.tr))), raw = text.split(/\s+/).filter(Boolean), T = raw.map(t => t.replace(/^[^\p{L}\d]+|[^\p{L}\d]+$/gu, '')), low = T.map(TY.lower), out = { n: T.filter(Boolean).length, loc: [], bad: [] };
+    const first = i => i === 0 || /[.!?:]["”»]?$/.test(raw[i - 1]), da = !rule || rule.need.some(n => n[0] === 'loc'), lastV = s => [...s].reverse().find(c => HI[c]);
     low.forEach((t, i) => {
-      const m = t.match(/^(.{2,}?)(’|')?([dt][ae])$/u); if (!m) { if (/l[ae]r$/.test(t) && known.has(t.replace(/l[ae]r$/, '')) && i && NUM.includes(low[i - 1])) out.bad.push([T[i - 1] + ' ' + T[i], 'After a number the noun has no -lAr.', 'بعد العدد يبقى الاسم مفردًا دون ‎-lAr.']); return; }
+      if (!t) return;
+      if (first(i) && /^\p{Ll}/u.test(T[i])) out.bad.push([T[i], `Start the sentence with a capital: ${T[i][0].toLocaleUpperCase('tr-TR')}.`, `ابدأ الجملة بحرف كبير: ${T[i][0].toLocaleUpperCase('tr-TR')}.`]);
+      if (/^I(stanbul|zmir|ran|spanya|talya|ngiliz|ngiltere|lkbahar|yi)/.test(T[i])) out.bad.push([T[i], 'The capital of i keeps its dot: İ.', 'يحتفظ حرف i الكبير بنقطته: ‏İ.']);
+      if (/l[ae]r$/.test(t) && i && NUM.includes(low[i - 1]) && known.has(t.replace(/l[ae]r$/, ''))) out.bad.push([T[i - 1] + ' ' + T[i], 'After a number the noun has no -lAr.', 'بعد العدد يبقى الاسم مفردًا دون ‎-lAr.']);
+      if (/^m[ıiuü]$/.test(t) && i && lastV(low[i - 1]) && low[i - 1] !== 'saat' && HI[lastV(low[i - 1])] !== t[1]) out.bad.push([T[i - 1] + ' ' + T[i], `The last vowel is ${lastV(low[i - 1])}, so write m${HI[lastV(low[i - 1])]}.`, `آخر حركة هي ${lastV(low[i - 1])}، فاكتب m${HI[lastV(low[i - 1])]}.`]);
+      let k = t.match(/^(.{2,}?)m[ıiuü]$/u); if (k && /\?/.test(raw[i]) && known.has(k[1]) && !known.has(t)) out.bad.push([T[i], 'Write the question word mI separately.', 'اكتب أداة السؤال mI منفصلة.']);
+      k = t.match(/^(.{2,}?)[’']?l([ıiuü])(y[ıiuü]m)?$/u); if (k && LANDS.includes(k[1]) && HI[lastV(k[1])] !== k[2]) out.bad.push([T[i], `The last vowel is ${lastV(k[1])}, so -l${HI[lastV(k[1])]}.`, `آخر حركة هي ${lastV(k[1])}، إذن ‎-l${HI[lastV(k[1])]}.`]);
+      const m = da && t.match(/^(.{2,}?)(’|')?([dt][ae])$/u); if (!m) return;
       const st = m[1], isName = !!m[2] || (/^\p{Lu}/u.test(T[i]) && !first(i) && !known.has(st)), adv = /^(bura|ora|şura|nere)$/.test(st);
       if (known.has(t) && !adv && !known.has(st)) return;
       if (!adv && !isName && !known.has(st)) return;
@@ -168,21 +180,22 @@
       const back = [...st].reverse().find(c => 'aıoueiöüâîû'.includes(c)), r = ('fstkçşhp'.includes(st.slice(-1)) ? 't' : 'd') + (st === 'saat' ? 'e' : 'aıouâû'.includes(back) ? 'a' : 'e');
       const e = m[3] === r ? null : Q.ending(st, m[3], r); if (e) e.forEach(x => out.bad.push([T[i], x[0], x[1]])); else out.loc.push(T[i]);
     });
-    out.var = low.filter(t => t === 'var').length; out.yok = low.filter(t => t === 'yok').length;
+    out.count = w => low.filter(t => w.includes(t)).length;
     return out;
   };
+  /* need: ['loc', n] counts places with -DA; ['any', n, 'word|word', English, Arabic] counts these words */
   G.auto = function (el, P, get) {
-    const N = { loc: ['places with -DA', 'أماكن مع ‎-DA'], var: ['var', 'var'], yok: ['yok', 'yok'] };
-    el.innerHTML = `<section class="panel gap"><h2>${u('What the site can check', 'ما يستطيع الموقع فحصه')}</h2><p class="mut">${u('It counts words and looks for five typical slips with simple rules. It does not understand your text and can miss mistakes or point at a correct word.', 'يعدّ الكلمات ويبحث عن خمسة أخطاء شائعة بقواعد بسيطة. لا يفهم نصك، وقد يفوته خطأ أو يشير إلى كلمة صحيحة.')}</p><button type="button" class="btn ghost">${u('Check my text', 'افحص نصي')}</button><div aria-live="polite" class="res"></div></section>`;
+    el.innerHTML = `<section class="panel gap"><h2>${u('What the site can check', 'ما يستطيع الموقع فحصه')}</h2><p class="mut">${u('It counts words and looks for a few typical slips with simple rules. It does not understand your text and can miss mistakes or point at a correct word.', 'يعدّ الكلمات ويبحث عن بعض الأخطاء الشائعة بقواعد بسيطة. لا يفهم نصك، وقد يفوته خطأ أو يشير إلى كلمة صحيحة.')}</p><button type="button" class="btn ghost">${u('Check my text', 'افحص نصي')}</button><div aria-live="polite" class="res"></div></section>`;
     el.querySelector('.btn').onclick = () => {
-      const r = TY.autoCheck(get(), P.auto), li = (ok, h) => `<li class="${ok ? 'ok' : ''}">${ok ? TY.icon('check') : '<span class="ic dot"></span>'}<span>${h}</span></li>`, c = { loc: r.loc.length, var: r.var, yok: r.yok };
-      el.querySelector('.res').innerHTML = `<ul class="auto">${li(r.n >= P.auto.min, u(`${r.n} words (at least ${P.auto.min})`, `${r.n} كلمة (${P.auto.min} على الأقل)`))}${P.auto.need.map(x => li(c[x[0]] >= x[1], `${u(N[x[0]][0], N[x[0]][1])}: ${c[x[0]]} / ${x[1]}`)).join('')}</ul>${r.bad.length ? `<h3>${u('Look at these again', 'انظر إلى هذه مرة أخرى')}</h3><ul class="notes">${r.bad.map(b => `<li><b class="tr">${TY.t(b[0])}</b>${TY.p(b[1], b[2])}</li>`).join('')}</ul>` : r.n ? `<p>${u('None of the five slips was found. Now read your text aloud once and use your own checklist.', 'لم يُعثر على أي من الأخطاء الخمسة. اقرأ نصك الآن بصوت عالٍ واستخدم قائمتك.')}</p>` : ''}`;
+      const r = TY.autoCheck(get(), P.auto), li = (ok, h) => `<li class="${ok ? 'ok' : ''}">${ok ? TY.icon('check') : '<span class="ic dot"></span>'}<span>${h}</span></li>`;
+      const row = x => { const c = x[0] === 'loc' ? r.loc.length : r.count(x[2].split('|')); return li(c >= x[1], `${x[0] === 'loc' ? u('places with -DA', 'أماكن مع ‎-DA') : u(x[3], x[4])}: ${c} / ${x[1]}`); };
+      el.querySelector('.res').innerHTML = `<ul class="auto">${li(r.n >= P.auto.min, u(`${r.n} words (at least ${P.auto.min})`, `${r.n} كلمة (${P.auto.min} على الأقل)`))}${P.auto.need.map(row).join('')}</ul>${r.bad.length ? `<h3>${u('Look at these again', 'انظر إلى هذه مرة أخرى')}</h3><ul class="notes">${r.bad.map(b => `<li><b class="tr">${TY.t(b[0])}</b>${TY.p(b[1], b[2])}</li>`).join('')}</ul>` : r.n ? `<p>${u('None of these slips was found. Now read your text aloud once and use your own checklist.', 'لم يُعثر على أي من هذه الأخطاء. اقرأ نصك الآن بصوت عالٍ واستخدم قائمتك.')}</p>` : ''}`;
     };
   };
 
   /* ---------- Review: recall first, then look ---------- */
   G.review = function (el, P, id) {
-    const m = S.mastery(id), N = { learn: ['Learn', 'تعلّم', 'Start, rule and words done', 'أنهيت البداية والقاعدة والكلمات'], understand: ['Understand', 'افهم', '70% in the set with help', '70% في التدريب مع مساعدة'], practise: ['Practise', 'تدرّب', '70% in the set on your own', '70% في التدريب وحدك'], apply: ['Apply', 'طبّق', 'Three of reading, listening, speaking, writing', 'ثلاث من القراءة والاستماع والتحدث والكتابة'], test: ['Test', 'اختبر', '75% in the lesson test', '75% في اختبار الدرس'], keep: ['Remember', 'تذكّر', 'Both rules right again on a later day', 'الإجابة الصحيحة عن القاعدتين في يوم لاحق'] };
+    const m = S.mastery(id), N = { learn: ['Learn', 'تعلّم', 'Start, rule and words done', 'أنهيت البداية والقاعدة والكلمات'], understand: ['Understand', 'افهم', '70% in the set with help', '70% في التدريب مع مساعدة'], practise: ['Practise', 'تدرّب', '70% in the set on your own', '70% في التدريب وحدك'], apply: ['Apply', 'طبّق', 'Three of reading, listening, speaking, writing', 'ثلاث من القراءة والاستماع والتحدث والكتابة'], test: ['Test', 'اختبر', '75% in the lesson test', '75% في اختبار الدرس'], keep: ['Remember', 'تذكّر', 'The rules right again on a later day', 'الإجابة الصحيحة عن القواعد في يوم لاحق'] };
     el.innerHTML = `<section class="panel gap"><h2>${m.mastered ? u('You have mastered this lesson', 'أتقنت هذا الدرس') : u('Your way to mastery', 'طريقك إلى الإتقان')}</h2><ol class="mast">${m.steps.map(s => `<li class="${s[1] ? 'on' : ''}"><span class="mk">${s[1] ? TY.icon('check') : ''}</span><b>${u(N[s[0]][0], N[s[0]][1])}</b><small>${u(N[s[0]][2], N[s[0]][3])}</small></li>`).join('')}</ol><p class="mut">${u('Reading alone is not mastery. The last step can only happen on another day.', 'القراءة وحدها ليست إتقانًا، والخطوة الأخيرة لا تتم إلا في يوم آخر.')}</p></section>
       <section class="panel gap rc"></section>
       <section class="panel gap"><h2>${u('What comes back, and when', 'ماذا يعود ومتى')}</h2>${TY.lessonGrammar(id).map(g => { const r = S.data.gram[g.id]; return `<p>${TY.t(g.title)}: <b>${r && r.due ? (r.due <= TY.day() ? u('today', 'اليوم') : u('on ', 'في ') + new Date(r.due + 'T12:00').toLocaleDateString(u('en-GB', 'ar-u-nu-latn'), { day: 'numeric', month: 'long' })) : u('after your first practice', 'بعد أول تدريب')}</b></p>`; }).join('')}<div class="row"><a class="btn" href="#mistakes">${u('Mistake notebook', 'دفتر الأخطاء')}</a><a class="btn ghost" href="#vocab-review">${u('Word review', 'مراجعة الكلمات')}</a></div></section>`;

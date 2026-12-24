@@ -178,7 +178,7 @@ mission: {
 },
 aloud: ['Kitap masada.', 'Yusuf evde değil, okulda.', 'Buzdolabında süt var mı?', 'Affedersiniz, öğrenci işleri nerede?'],
 /* Reliable pattern checks only. See TY.autoCheck in js/views/guided.js */
-auto: { min: 20, need: [['loc', 3], ['var', 1], ['yok', 1]] },
+auto: { min: 20, need: [['loc', 3], ['any', 1, 'var', 'var', 'var'], ['any', 1, 'yok', 'yok', 'yok']] },
 slips: [
   { who: 'ar', bad: 'da okul', good: 'okulda', why: ['“In” comes at the end in Turkish, joined to the word.', 'في العربية «في» قبل الاسم ومنفصلة، أما في التركية فتأتي في آخر الكلمة وملتصقة بها.'] },
   { who: 'ar', bad: 'Evde ekmek değil.', good: 'Evde ekmek yok.', why: ['“There is not” is yok. Değil means “is not”.', '«ليس في البيت خبز» في العربية تستعمل «ليس»، أما في التركية فـ «لا يوجد» هي yok دائمًا.'] },
@@ -186,7 +186,7 @@ slips: [
   { who: 'en', bad: 'Masada bir kitaplar var.', good: 'Masada kitaplar var.', why: ['bir goes with one thing only.', '‏bir مع المفرد فقط.'] },
   { who: 'all', bad: 'Kitap dolapda.', good: 'Kitap dolapta.', why: ['After a hard consonant, d becomes t.', 'بعد الحرف المهموس يتحول d إلى t.'] },
   { who: 'all', bad: 'Babam İstanbulda.', good: 'Babam İstanbul’da.', why: ['Names need an apostrophe before the ending.', 'أسماء العلم تحتاج فاصلة عليا قبل اللاحقة.'] },
-  { who: 'later', bad: 'Ben okulda gidiyorum.', good: 'Ben okula gidiyorum.', why: ['Okulda says you are there; okula says you are on the way. You will study this in lesson 3B, but many learners make this mistake for months, so look at it once now.', '‏okulda تعني أنك هناك، و okula تعني أنك في الطريق إليها. ستدرس هذا في الدرس 3B، لكن كثيرين يخطئون فيه أشهرًا، فانظر إليه مرة الآن.'] }
+  { who: 'later', at: '3B', bad: 'Ben okulda gidiyorum.', good: 'Ben okula gidiyorum.', why: ['Okulda says you are there; okula says you are on the way. You will study this in lesson 3B, but many learners make this mistake for months, so look at it once now.', '‏okulda تعني أنك هناك، و okula تعني أنك في الطريق إليها. ستدرس هذا في الدرس 3B، لكن كثيرين يخطئون فيه أشهرًا، فانظر إليه مرة الآن.'] }
 ],
 /* Questions that appear nowhere else in the lesson */
 test: [

@@ -6,7 +6,7 @@
   /* ---------- Making questions ---------- */
   Q.from = function (item, ref) {
     const k = item[0], x = item.find((v, i) => i > 0 && v && typeof v === 'object' && !Array.isArray(v)) || {}, q = { ref: ref || {}, raw: item, x };
-    if (k === 'suf') Object.assign(q, { type: 'choice', kind: 'suffix', task: ['Choose the ending', 'اختر اللاحقة'], prompt: TY.t(item[1]), options: item[3].map(o => TY.t('-' + o)), texts: item[3], fixed: true, ok: item[3].indexOf(item[2]), why: [item[4], item[5]], answer: item[1].replace('___', item[2]) });
+    if (k === 'suf') Object.assign(q, { type: 'choice', kind: 'suffix', task: x.sep ? ['Choose the right form', 'اختر الصيغة الصحيحة'] : ['Choose the ending', 'اختر اللاحقة'], prompt: TY.t(item[1]), options: item[3].map(o => TY.t(x.sep ? o : '-' + o)), texts: item[3], fixed: true, ok: item[3].indexOf(item[2]), why: [item[4], item[5]], answer: item[1].replace('___', item[2]) });
     if (k === 'pick') { const o = TY.shuffle([item[1], item[2]]); Object.assign(q, { type: 'choice', kind: 'fix', task: ['Which one is correct?', 'أيهما صحيح؟'], prompt: '', options: o.map(t => TY.t(t)), texts: o, fixed: true, ok: o.indexOf(item[2]), why: [item[3], item[4]], answer: item[2] }); }
     if (k === 'do') Object.assign(q, { type: 'text', kind: 'transform', task: [item[1], item[2]], prompt: TY.t(item[3]), answers: item[4].split('|'), why: [item[5], item[6]] });
     if (k === 'dict') Object.assign(q, { type: 'text', kind: 'dictation', task: ['Listen and write what you hear', 'استمع واكتب ما تسمعه'], prompt: `<button type="button" class="btn ghost" data-say="${esc(item[1])}">${TY.icon('say')}${TY.u('Play the sentence', 'شغّل الجملة')}</button>`, answers: [item[1]], why: [item[2], item[3]] });
@@ -60,12 +60,15 @@
   const HARD = 'fstkçşhp', BACK = 'aıouâû', VOW = 'aıoueiöüâîû';
   const lastVowel = s => [...s].reverse().find(c => VOW.includes(c));
   Q.stem = s => TY.lower(s).replace(/[’'?.!,]/g, '');
-  /* What is wrong with this -DA ending: the vowel, the consonant or both. Used for every ending of the type d/t + a/e. */
+  const HIGH = { a: 'ı', ı: 'ı', o: 'u', u: 'u', e: 'i', i: 'i', ö: 'ü', ü: 'ü', â: 'ı', î: 'i', û: 'u' }, PAIR = { ı: 'a, ı', u: 'o, u', i: 'e, i', ü: 'ö, ü' };
+  /* What is wrong with this ending: the vowel, the consonant or both. Works for endings with a/e and with ı/i/u/ü (-DA, -lAr, mI, -lI). */
   Q.ending = function (stem, given, right) {
-    const s = Q.stem(stem), g = TY.lower(given).replace(/^[-’']/, ''), r = TY.lower(right).replace(/^[-’']/, ''), v = lastVowel(s), end = s.slice(-1), out = [];
-    if (!/^[dt][ae]/.test(g) || !/^[dt][ae]/.test(r)) return null;
-    if (g[1] !== r[1]) out.push(BACK.includes(v) === (r[1] === 'a') ? [`The last vowel of “${s}” is ${v}. After ${BACK.includes(v) ? 'a, ı, o, u the ending has a' : 'e, i, ö, ü the ending has e'}.`, `آخر حركة في \u200e“${s}”\u200e هي ${v}. بعد ${BACK.includes(v) ? '\u200ea, ı, o, u\u200e تأخذ اللاحقة a' : '\u200ee, i, ö, ü\u200e تأخذ اللاحقة e'}.`] : [`“${s}” is an exception and takes ${r[1]}.`, `\u200e“${s}”\u200e استثناء ويأخذ ${r[1]}.`]);
-    if (g[0] !== r[0]) out.push(HARD.includes(end) ? [`“${s}” ends in ${end}, a hard consonant. After f, s, t, k, ç, ş, h, p the d becomes t.`, `تنتهي \u200e“${s}”\u200e بالحرف المهموس ${end}. بعد \u200ef, s, t, k, ç, ş, h, p\u200e يتحول d إلى t.`] : [`“${s}” ends in ${end}, which is not a hard consonant, so the d stays.`, `تنتهي \u200e“${s}”\u200e بـ ${end} وهو ليس حرفًا مهموسًا، فيبقى d.`]);
+    const s = Q.stem(stem), show = String(stem).replace(/[’'?.!,]/g, ''), cut = x => TY.lower(x).replace(/^[-’']/, ''), g = cut(given), r = cut(right), v = lastVowel(s), end = s.slice(-1), out = [];
+    const vow = x => [...x].find(c => VOW.includes(c)), gv = vow(g), rv = vow(r), dt = /^[dt]/.test(r), bare = x => x.replace(new RegExp('[' + VOW + ']', 'g'), '*').replace(/^t/, 'd');
+    if (!v || !gv || !rv || bare(g) !== bare(r)) return null;
+    const low = 'ae'.includes(rv), regular = low ? BACK.includes(v) === (rv === 'a') : HIGH[v] === rv, grp = low ? (BACK.includes(v) ? 'a, ı, o, u' : 'e, i, ö, ü') : PAIR[rv];
+    if (gv !== rv) out.push(regular ? [`The last vowel of “${show}” is ${v}. After ${grp} the ending has ${rv}.`, `آخر حركة في \u200e“${show}”\u200e هي ${v}. بعد \u200e${grp}\u200e تأخذ اللاحقة ${rv}.`] : [`“${show}” is an exception and takes ${rv}.`, `\u200e“${show}”\u200e استثناء ويأخذ ${rv}.`]);
+    if (dt && g[0] !== r[0]) out.push(HARD.includes(end) ? [`“${show}” ends in ${end}, a hard consonant. After f, s, t, k, ç, ş, h, p the d becomes t.`, `تنتهي \u200e“${show}”\u200e بالحرف المهموس ${end}. بعد \u200ef, s, t, k, ç, ş, h, p\u200e يتحول d إلى t.`] : [`“${show}” ends in ${end}, which is not a hard consonant, so the d stays.`, `تنتهي \u200e“${show}”\u200e بـ ${end} وهو ليس حرفًا مهموسًا، فيبقى d.`]);
     return out.length ? out : null;
   };
   /* Reasons that belong to the answer the learner gave, not only to the right one. */

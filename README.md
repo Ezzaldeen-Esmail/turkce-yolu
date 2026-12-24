@@ -52,7 +52,7 @@ assets/               logo and the Rubik font
 - **A new level:** put its files in a new folder in `data/`, list them under `files` in `data/curriculum.js` and set `ready: true`. Add `upTo: 6` to open only units 1 to 6.
 
 ## Full lessons, real life, mistakes
-- `data/a1/plus-2a.js` is the first full lesson. How to write the next one: `docs/LESSON-TEMPLATE.md`.
+- `data/a1/plus-1a.js`, `plus-1b.js`, `plus-1c.js` and `plus-2a.js` are the full lessons so far. How to write the next one: `docs/LESSON-TEMPLATE.md`.
 - `data/life/` holds the real-life situations. How reviews and the mistake notebook work: `docs/REVIEW-SYSTEM.md`.
 - `node tools/check-lesson.js` checks full lessons and situations. `node tools/audit.js` measures all lessons and writes `docs/lesson-audit.csv`.
 

@@ -139,3 +139,4 @@ main { flex: 1; width: 100%; max-width: 1120px; margin: 0 auto; padding: clamp(1
 .two2 { display: flex; flex-wrap: wrap; gap: 0 1.1rem; }
 @media (max-width: 560px) { .partset { grid-template-columns: 1fr 1fr; gap: .6rem; } .parts { padding: .6rem; } .pt b { font-size: 1.1rem; padding: .1rem .3rem; } .partset .parts:last-child:nth-child(odd) { grid-column: 1 / -1; } .tseg > span { flex-basis: 100%; } }
 .panel p + .btn, .panel p + .row { margin-top: .8rem; } .panel .btn + .mut { margin-top: .8rem; }
+.row + .panel.gap { margin-top: 1rem; }
