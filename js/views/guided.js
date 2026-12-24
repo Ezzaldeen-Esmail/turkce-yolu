@@ -163,7 +163,7 @@
   const HI = { a: 'ı', ı: 'ı', o: 'u', u: 'u', e: 'i', i: 'i', ö: 'ü', ü: 'ü' };
   TY.autoCheck = function (text, rule) {
     const known = new Set(TY.words.map(w => TY.lower(w.tr))), raw = text.split(/\s+/).filter(Boolean), T = raw.map(t => t.replace(/^[^\p{L}\d]+|[^\p{L}\d]+$/gu, '')), low = T.map(TY.lower), out = { n: T.filter(Boolean).length, loc: [], bad: [] };
-    const first = i => i === 0 || /[.!?]$/.test(raw[i - 1]), da = !rule || rule.need.some(n => n[0] === 'loc'), lastV = s => [...s].reverse().find(c => HI[c]);
+    const first = i => i === 0 || (/[.!?]$/.test(raw[i - 1]) && !/^\p{Lu}\.$/u.test(raw[i - 1])), da = !rule || rule.need.some(n => n[0] === 'loc'), lastV = s => [...s].reverse().find(c => HI[c]);
     low.forEach((t, i) => {
       if (!t) return;
       if (first(i) && /^\p{Ll}/u.test(T[i])) out.bad.push([T[i], `Start the sentence with a capital: ${T[i][0].toLocaleUpperCase('tr-TR')}.`, `ابدأ الجملة بحرف كبير: ${T[i][0].toLocaleUpperCase('tr-TR')}.`]);
