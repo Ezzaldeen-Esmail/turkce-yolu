@@ -11,9 +11,9 @@ can: [
 ],
 /* Retrieval from earlier lessons, before anything new */
 warm: [
-  ['a1-1b', ['mc', 'Which vowels are in the same group as “a”?', ['ı, o, u', 'e, i, ö', 'ü, i, e'], 0, 'a, ı, o, u are the back vowels. You need this group today.', 'الحركات a, ı, o, u مجموعة واحدة، وستحتاج إليها اليوم.', { pr: 'أي حركات في مجموعة a نفسها؟', ask: ['From lesson 1B', 'من الدرس 1B'] }]],
-  ['a1-1c', ['order', 'Burası kütüphane mi?', 'Is this place a library?', 'هل هذا المكان مكتبة؟']],
-  ['a1-1c', ['fill', 'Üç sandalye, beş masa, iki pencere. Bu sandalye___ yeni.', 'ler', 'plural', 'sandalye ends in e, so -ler: these chairs.', 'تنتهي sandalye بـ e لذلك ‎-ler.', { hint: ['More than one chair. What is the last vowel of sandalye?', 'أكثر من كرسي. ما آخر حركة في sandalye؟'] }]]
+  ['a1-harmony', ['mc', 'Which vowels are in the same group as “a”?', ['ı, o, u', 'e, i, ö', 'ü, i, e'], 0, 'a, ı, o, u are the back vowels. You need this group today.', 'الحركات a, ı, o, u مجموعة واحدة، وستحتاج إليها اليوم.', { pr: 'أي حركات في مجموعة a نفسها؟', ask: ['From lesson 1B', 'من الدرس 1B'] }]],
+  ['a1-mi', ['order', 'Burası kütüphane mi?', 'Is this place a library?', 'هل هذا المكان مكتبة؟']],
+  ['a1-plural', ['fill', 'Üç sandalye, beş masa, iki pencere. Bu sandalye___ yeni.', 'ler', 'plural', 'sandalye ends in e, so -ler: these chairs.', 'تنتهي sandalye بـ e لذلك ‎-ler.', { hint: ['More than one chair. What is the last vowel of sandalye?', 'أكثر من كرسي. ما آخر حركة في sandalye؟'] }]]
 ],
 intro: {
   title: 'İlk gün', en: 'The first day', ar: 'اليوم الأول',

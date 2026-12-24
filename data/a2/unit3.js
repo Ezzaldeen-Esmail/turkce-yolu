@@ -19,7 +19,7 @@ grammar: [
     ['mc', 'Söz, bir daha yalan ___.', ['söylemeyeceğim', 'söylemiyeceğim', 'söylemeceğim'], 0, 'Write -meyeceğim in full.', 'اكتب ‎-meyeceğim‎ كاملة.'],
     ['fill', 'Biz akşam makarna yi___.', 'yeceğiz', 'future, biz', 'ye- becomes yiyeceğiz.', '‏ye- تصبح yiyeceğiz.'],
     ['fill', 'Onlar bu evi almaya___.', 'cak|caklar', 'future, onlar', 'almayacak(lar).', '‏almayacak(lar).'],
-    ['order', 'Mezun olduktan sonra Almanya’da çalışacağım.', 'After I graduate I will work in Germany.', 'سأعمل في ألمانيا بعد أن أتخرج.'],
+    ['order', 'Gelecek yıl Almanya’da çalışacağım.', 'Next year I will work in Germany.', 'سأعمل العام القادم في ألمانيا.'],
     ['tr', 'What will you do tomorrow? (informal)', 'ماذا ستفعل غدًا؟', 'Yarın ne yapacaksın?|Sen yarın ne yapacaksın?'],
     ['fix', 'Ben yarın gelecekim.', 'Ben yarın geleceğim.', 'K becomes ğ.', 'تتحول k إلى ğ.'],
     ['build', 'biz / gelecek ay / yeni ev / taşın-', 'Biz gelecek ay yeni eve taşınacağız.|Gelecek ay yeni eve taşınacağız.', 'Say you are moving next month.', 'قل إنكم ستنتقلون الشهر القادم.']
@@ -54,7 +54,7 @@ grammar: [
     ['Pronouns take the genitive: benim gibi, senin kadar, onun gibi.', 'الضمائر تأخذ صيغة الإضافة: ‏benim gibi, senin kadar, onun gibi.']
   ],
   tables: [{ head: ['', 'gibi', 'kadar'], rows: [['noun', 'çocuk gibi', 'ev kadar büyük'], ['ben', 'benim gibi', 'benim kadar'], ['o', 'onun gibi', 'onun kadar'], ['this', 'bunun gibi', 'bu kadar (this much)']] }],
-  ex: [['Çay buz gibi olmuş!', 'The tea has gone ice cold!', 'صار الشاي باردًا كالثلج!'], ['Hiçbir şehir İstanbul kadar kalabalık değil.', 'No city is as crowded as İstanbul.', 'لا مدينة مزدحمة مثل إسطنبول.'], ['Annem gibi yemek yapmak istiyorum.', 'I want to cook like my mother.', 'أريد أن أطبخ مثل أمي.']],
+  ex: [['Çay buz gibi oldu!', 'The tea has gone ice cold!', 'صار الشاي باردًا كالثلج!'], ['Hiçbir şehir İstanbul kadar kalabalık değil.', 'No city is as crowded as İstanbul.', 'لا مدينة مزدحمة مثل إسطنبول.'], ['Annem gibi yemek yapmak istiyorum.', 'I want to cook like my mother.', 'أريد أن أطبخ مثل أمي.']],
   notes: [['Set phrases: tilki gibi kurnaz, aslan gibi güçlü, melek gibi, su gibi (fluently).', 'عبارات ثابتة: ‏tilki gibi kurnaz‎ (ماكر كالثعلب)، ‏aslan gibi güçlü، ‏melek gibi‎ (كالملاك)، ‏su gibi‎ (بطلاقة).'], ['With numbers kadar means “about”: on kişi kadar. With -(y)A it means “until”: akşama kadar.', 'مع الأعداد تعني kadar «حوالي»: ‏on kişi kadar، ومع ‎-(y)A‎ تعني «حتى»: ‏akşama kadar.']],
   mistakes: [['sen gibi', 'senin gibi', 'Pronouns take -in.', 'الضمائر تأخذ ‎-in.'], ['Ali gibi uzunum. (same height)', 'Ali kadar uzunum.', 'For an equal amount use kadar.', 'للمقدار المتساوي استخدم kadar.']],
   items: [

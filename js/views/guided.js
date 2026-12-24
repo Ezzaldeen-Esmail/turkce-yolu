@@ -163,7 +163,7 @@
   const HI = { a: 'ı', ı: 'ı', o: 'u', u: 'u', e: 'i', i: 'i', ö: 'ü', ü: 'ü' };
   TY.autoCheck = function (text, rule) {
     const known = new Set(TY.words.map(w => TY.lower(w.tr))), raw = text.split(/\s+/).filter(Boolean), T = raw.map(t => t.replace(/^[^\p{L}\d]+|[^\p{L}\d]+$/gu, '')), low = T.map(TY.lower), out = { n: T.filter(Boolean).length, loc: [], bad: [] };
-    const first = i => i === 0 || /[.!?:]["”»]?$/.test(raw[i - 1]), da = !rule || rule.need.some(n => n[0] === 'loc'), lastV = s => [...s].reverse().find(c => HI[c]);
+    const first = i => i === 0 || /[.!?]["”»]?$/.test(raw[i - 1]), da = !rule || rule.need.some(n => n[0] === 'loc'), lastV = s => [...s].reverse().find(c => HI[c]);
     low.forEach((t, i) => {
       if (!t) return;
       if (first(i) && /^\p{Ll}/u.test(T[i])) out.bad.push([T[i], `Start the sentence with a capital: ${T[i][0].toLocaleUpperCase('tr-TR')}.`, `ابدأ الجملة بحرف كبير: ${T[i][0].toLocaleUpperCase('tr-TR')}.`]);
@@ -173,7 +173,7 @@
       let k = t.match(/^(.{2,}?)m[ıiuü]$/u); if (k && /\?/.test(raw[i]) && known.has(k[1]) && !known.has(t)) out.bad.push([T[i], 'Write the question word mI separately.', 'اكتب أداة السؤال mI منفصلة.']);
       k = t.match(/^(.{2,}?)[’']?l([ıiuü])(y[ıiuü]m)?$/u); if (k && LANDS.includes(k[1]) && HI[lastV(k[1])] !== k[2]) out.bad.push([T[i], `The last vowel is ${lastV(k[1])}, so -l${HI[lastV(k[1])]}.`, `آخر حركة هي ${lastV(k[1])}، إذن ‎-l${HI[lastV(k[1])]}.`]);
       const m = da && t.match(/^(.{2,}?)(’|')?([dt][ae])$/u); if (!m) return;
-      const st = m[1], isName = !!m[2] || (/^\p{Lu}/u.test(T[i]) && !first(i) && !known.has(st)), adv = /^(bura|ora|şura|nere)$/.test(st);
+      if (!m[2] && /[’']/.test(m[1])) return; const st = m[1], isName = !!m[2] || (/^\p{Lu}/u.test(T[i]) && !first(i) && !known.has(st)), adv = /^(bura|ora|şura|nere)$/.test(st);
       if (known.has(t) && !adv && !known.has(st)) return;
       if (!adv && !isName && !known.has(st)) return;
       if (isName && !m[2]) out.bad.push([T[i], 'If this is a name, write an apostrophe before the ending.', 'إن كان هذا اسم علم فاكتب فاصلة عليا قبل اللاحقة.']);

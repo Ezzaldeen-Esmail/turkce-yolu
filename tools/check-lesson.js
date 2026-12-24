@@ -1,25 +1,25 @@
 /* Checks the full lessons and the real-life scenarios: every -DA ending, answer keys, hints that give the answer away, test questions repeated from practice, role-play paths, both languages.
    Run: node tools/check-lesson.js   (a language check by a teacher is still needed: a script cannot judge naturalness) */
 const fs = require('fs'), path = require('path'), D = path.join(__dirname, '..', 'data');
-const W = [], V = {}, P = {}, C = {}; global.window = global;
+const IDS = new Set(), W = [], V = {}, P = {}, C = {}; global.window = global;
 require('../js/core/registry.js'); const REAL = global.TY.enrich;
-global.TY = Object.assign(global.TY, { add() {}, exam() {}, vocab: (l, r) => r.forEach(x => { W.push(x[0]); (V[x[5]] = V[x[5]] || []).push(x[0]); }), enrich: (i, o) => { REAL(i, o); P[i] = o; }, scenario: (i, o) => { C[i] = o; } });
+global.TY = Object.assign(global.TY, { add(l, o) { (o.grammar || []).forEach(g => IDS.add(g.id)); }, exam() {}, vocab: (l, r) => r.forEach(x => { W.push(x[0]); (V[x[5]] = V[x[5]] || []).push(x[0]); }), enrich: (i, o) => { REAL(i, o); P[i] = o; }, scenario: (i, o) => { C[i] = o; } });
 for (const l of ['a1', 'a2', 'b1', 'b2', 'c1']) for (const f of fs.readdirSync(path.join(D, l))) require(path.join(D, l, f));
 require(path.join(D, 'life', 'index.js')); TY.life.filter(x => x.ready).forEach(x => require(path.join(D, 'life', x.id + '.js')));
 const low = s => s.toLocaleLowerCase('tr-TR'), bad = []; let n = 0, ends = 0;
 const say = (w, m) => bad.push(w + ': ' + m), known = new Set(W.map(low));
-const right = st => { const s = low(st).replace(/[’']/g, ''), v = [...s].reverse().find(c => 'aıoueiöüâîû'.includes(c)); return ('fstkçşhp'.includes(s.slice(-1)) ? 't' : 'd') + (s === 'saat' ? 'e' : 'aıouâû'.includes(v) ? 'a' : 'e'); };
-const HI = { a: 'ı', ı: 'ı', o: 'u', u: 'u', e: 'i', i: 'i', ö: 'ü', ü: 'ü' }, ODD = { saat: 'e', rol: 'e' };
+const right = st => { const s = low(st).replace(/[’']/g, ''), v = [...s].reverse().find(c => 'aıoueiöüâîû'.includes(c)); return ('fstkçşhp'.includes(s.slice(-1)) ? 't' : 'd') + (/(saat|rol|dikkat|festival|hayal|ihtimal|^hal|metal)$/.test(s) ? 'e' : 'aıouâû'.includes(v) ? 'a' : 'e'); };
+const HI = { a: 'ı', ı: 'ı', o: 'u', u: 'u', e: 'i', i: 'i', ö: 'ü', ü: 'ü' };
 /* The regular form of an ending like the given one: -DA, -lAr, mI, -lI, -(y)Im */
-const want = (st, a) => { const s = low(st).replace(/[’']/g, ''), v = [...s].reverse().find(c => HI[c]); a = low(a).replace(/^[-’']/, ''); if (/.ki$/.test(a)) return want(st, a.slice(0, -2)) + 'ki'; let p = ODD[s] === 'e' ? 'e' : v, out = '';
+const want = (st, a) => { const s = low(st).replace(/[’']/g, ''), v = [...s].reverse().find(c => HI[c]); a = low(a).replace(/^[-’']/, ''); if (/.ki$/.test(a)) return want(st, a.slice(0, -2)) + 'ki'; let p = /(saat|rol|dikkat|festival|hayal|ihtimal|^hal|metal)$/.test(s) ? 'e' : v, out = '';
   if (/^[dt]/.test(a)) a = ('fstkçşhp'.includes(s.slice(-1)) ? 't' : 'd') + a.slice(1);
-  if (/^[yns][aeıiuü]/.test(a) && !'aeıioöuü'.includes(s.slice(-1)) && !/^s[ıiuü]n/.test(a)) a = a.slice(1);
+  if (/^[yns][aeıiuü]/.test(a) && !'aeıioöuü'.includes(s.slice(-1)) && !/^s([ıiuü][nz]|[ae]n)/.test(a)) a = a.slice(1);
   for (const c of a) { let x = c; if ('ae'.includes(c)) x = 'aıou'.includes(p) ? 'a' : 'e'; else if ('ıiuü'.includes(c)) x = HI[p]; if ('aeıioöuü'.includes(x)) p = x; out += x; } return out; };
 const skip = /^(ada|oda|orada|sade|hata|pasta|orta|harita|usta|hafta|da|de|adet|bir de)$/;
 const turkish = (w, s) => { (s.match(/[\p{L}’]+/gu) || []).forEach(t => { const m = low(t).match(/^(.{2,}?)(’)?([dt][ae])$/u); if (!m || skip.test(low(t))) return; if (!known.has(m[1]) && !m[2] && !/^(bura|ora|şura|nere|kim|katt?|buzdolabın|cumartesi|beş|iki)$/.test(m[1])) return; ends++; if (m[3] !== right(m[1])) say(w, `ending in “${t}” should be -${right(m[1])}`); }); };
 const both = (w, a, b) => { if (!a || !b) say(w, 'one language is missing'); if (/[\u0600-\u06ff]/.test(a || '')) say(w, 'Arabic in the English text'); if (b && !/[\u0600-\u06ff]/.test(b)) say(w, 'no Arabic: ' + b); };
 const item = (w, x) => {
-  n++; const i = x[1], k = i[0], o = i.find((v, j) => j && v && typeof v === 'object' && !Array.isArray(v)) || {};
+  n++; if (!IDS.has(x[0])) say(w, 'no such rule: ' + x[0]); const i = x[1], k = i[0], o = i.find((v, j) => j && v && typeof v === 'object' && !Array.isArray(v)) || {};
   const ans = { mc: () => i[2][i[3]], suf: () => i[2], fill: () => i[2].split('|')[0], fix: () => i[2], do: () => i[4], tr: () => i[3], build: () => i[2], order: () => i[1] }[k]; const a = ans ? ans() : '';
   if (ans && !a) say(w, 'no answer in ' + JSON.stringify(i).slice(0, 80));
   if (k === 'suf') { const st = i[1].split(' ').find(t => t.includes('___')).split('___')[0]; const s2 = o.stem || st; ends++; if (!s2) say(w, 'no stem: ' + i[1]); else if (want(s2, i[2]) !== i[2]) say(w, `${s2} takes ${want(s2, i[2])}, not ${i[2]}`); if (!i[3].includes(i[2])) say(w, 'answer is not an option'); }
@@ -38,6 +38,8 @@ for (const id in P) {
   [...p.can, ...p.rules.flatMap(r => [r.h, ...r.p]), p.mission.title, p.mission.task, ...p.mission.steps, p.summary.task].forEach(x => both(id, x[0], x[1]));
   p.graded.flatMap(g => g.ex).forEach(e => { turkish(id, e[0]); both(id, e[1], e[2]); }); p.intro.lines.forEach(l => { turkish(id, l[1]); both(id, l[2], l[3]); }); p.recall.forEach(r => { turkish(id, r[2]); both(id, r[0], r[1]); });
   p.slips.forEach(s => { turkish(id, s.good); both(id, s.why[0], s.why[1]); if (s.bad === s.good) say(id, 'slip without a mistake'); }); turkish(id, p.mission.model); turkish(id, p.summary.model); p.dictation.concat(p.aloud.map(a => [a])).forEach(d => turkish(id, d[0]));
+  const okParts = (w, a) => { if (!Array.isArray(a) || !a.every(z => Array.isArray(z) && z.length === 4 && 'sponcqetx'.includes(z[1]) && z.every(y => typeof y === 'string'))) say(id, 'word parts have the wrong shape: ' + w); };
+  p.rules.forEach(x => (x.parts || []).forEach(z => { okParts(x.h[0], z[0]); both(id, z[1], z[2]); })); if (p.later) okParts('later', p.later[2]); if (p.later) both(id, p.later[0], p.later[1]);
   p.rules.forEach(x => { if (x.build && !Array.isArray(x.build)) x.build.words.forEach(b => { ends++; if (want(b[0], b[1]) !== b[1] || !x.build.ends.includes(b[1])) say(id, `builder: ${b[0]} takes ${want(b[0], b[1])}`); }); (x.table ? x.table.rows : []).forEach(row => { if (row.length !== x.table.head.length) say(id, 'table row of the wrong length in ' + x.h[0]); }); });
   (p.sets || []).forEach(s => { both(id, s.tip[0], s.tip[1]); [s.from, s.to].forEach(x => { if (!V[id].includes(x)) say(id, 'set word not in this lesson: ' + x); }); });
   if (p.sets) { const at = x => V[id].indexOf(x); p.sets.forEach((s, j) => { const next = j + 1 < p.sets.length ? at(p.sets[j + 1].from) : V[id].length; if (at(s.to) + 1 !== next) say(id, 'words missing after the set ' + s.h[0]); }); if (at(p.sets[0].from)) say(id, 'words missing before the first set'); }

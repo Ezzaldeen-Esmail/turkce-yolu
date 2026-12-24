@@ -23,7 +23,7 @@ TY.curriculum = [
     {"id": "a1-6c", "code": "6C", "tr": "Vücudumuz", "en": "Our body and health", "ar": "جسمنا وصحتنا", "grammar": "Comparison: daha, en", "pages": "115–119"}
   ] },
 { id: 'a2', name: 'A2', en: "Elementary", ar: "أساسي", goal: ["Tell what happened, make plans, order and ask", "رواية ما حدث ووضع الخطط والطلب والسؤال"], ready: true,
-  files: ["unit1", "unit2", "unit3", "unit4", "unit5", "unit6", "review", "vocab", "exam"],
+  files: ["unit1", "plus-1a", "plus-1b", "plus-1c", "unit2", "plus-2a", "plus-2b", "plus-2c", "unit3", "plus-3a", "plus-3b", "plus-3c", "unit4", "unit5", "unit6", "review", "vocab", "exam"],
   lessons: [
     {"id": "a2-1a", "code": "1A", "tr": "Mutfakta", "en": "In the kitchen", "ar": "في المطبخ", "grammar": "Imperative", "pages": "8–12"},
     {"id": "a2-1b", "code": "1B", "tr": "Lokantada", "en": "At the restaurant", "ar": "في المطعم", "grammar": "Optative -(y)AyIm, -(y)AlIm", "pages": "13–16"},
