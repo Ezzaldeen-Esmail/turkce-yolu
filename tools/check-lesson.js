@@ -11,7 +11,7 @@ const say = (w, m) => bad.push(w + ': ' + m), known = new Set(W.map(low));
 const right = st => { const s = low(st).replace(/[’']/g, ''), v = [...s].reverse().find(c => 'aıoueiöüâîû'.includes(c)); return ('fstkçşhp'.includes(s.slice(-1)) ? 't' : 'd') + (/(saat|rol|dikkat|festival|hayal|ihtimal|^hal|metal)$/.test(s) ? 'e' : 'aıouâû'.includes(v) ? 'a' : 'e'); };
 const HI = { a: 'ı', ı: 'ı', o: 'u', u: 'u', e: 'i', i: 'i', ö: 'ü', ü: 'ü' };
 /* The regular form of an ending like the given one: -DA, -lAr, mI, -lI, -(y)Im */
-const want = (st, a) => { const s = low(st).replace(/[’']/g, ''), v = [...s].reverse().find(c => HI[c]); a = low(a).replace(/^[-’']/, ''); if (/.ki$/.test(a)) return want(st, a.slice(0, -2)) + 'ki'; let p = /(saat|rol|dikkat|festival|hayal|ihtimal|^hal|metal)$/.test(s) ? 'e' : v, out = '';
+const want = (st, a) => { const s = low(st).replace(/[’']/g, ''), v = [...s].reverse().find(c => HI[c]); a = low(a).replace(/^[-’']/, ''); const ab = a.match(/^(y?)[ae](bil.*)$/); if (ab) return ('aeıioöuü'.includes(s.slice(-1)) ? 'y' : '') + ('aıou'.includes(v) ? 'a' : 'e') + ab[2]; if (/.ki$/.test(a)) return want(st, a.slice(0, -2)) + 'ki'; let p = /(saat|rol|dikkat|festival|hayal|ihtimal|^hal|metal)$/.test(s) ? 'e' : v, out = '';
   if (/^[dt]/.test(a)) a = ('fstkçşhp'.includes(s.slice(-1)) ? 't' : 'd') + a.slice(1);
   if (/^[yns][aeıiuü]/.test(a) && !'aeıioöuü'.includes(s.slice(-1)) && !/^s([ıiuü][nz]|[ae]n)/.test(a)) a = a.slice(1);
   for (const c of a) { let x = c; if ('ae'.includes(c)) x = 'aıou'.includes(p) ? 'a' : 'e'; else if ('ıiuü'.includes(c)) x = HI[p]; if ('aeıioöuü'.includes(x)) p = x; out += x; } return out; };
