@@ -1,7 +1,7 @@
 /* Progress. Everything lives in this browser (localStorage); nothing is sent anywhere. */
 (function () {
   const TY = window.TY, KEY = 'turkceyolu.v1';
-  const fresh = () => ({ v: 1, lessons: {}, words: {}, gram: {}, texts: {}, exams: [], days: {}, log: [], marks: {}, writing: {}, set: { theme: 'auto', meaning: 'both', goal: 20, rate: 0.85, level: 'a1' } });
+  const fresh = () => ({ v: 1, lessons: {}, words: {}, gram: {}, texts: {}, exams: [], days: {}, log: [], marks: {}, writing: {}, miss: {}, solved: 0, set: { theme: 'auto', meaning: 'both', tr: 'show', goal: 20, rate: 0.85, level: 'a1' } });
   const S = TY.store = { data: fresh(), saved: true };
 
   S.load = function () {
@@ -17,6 +17,7 @@
     const s = f.set, one = (v, list, def) => (list.includes(v) ? v : def);
     s.theme = one(s.theme, ['auto', 'light', 'dark'], 'auto');
     s.meaning = one(s.meaning, ['both', 'en', 'ar'], 'both');
+    s.tr = one(s.tr, ['show', 'tap', 'hide'], 'show');
     s.goal = one(s.goal, [10, 20, 40, 60], 20);
     s.rate = one(s.rate, [0.6, 0.85, 1], 0.85);
     return f;
@@ -40,8 +41,18 @@
     return n;
   };
 
-  /* Words: spaced repetition with fixed steps. A step only counts when the word is new or due. */
-  const STEPS = [0, 1, 3, 7, 14, 30, 60];
+  /* Spaced repetition (docs/REVIEW-SYSTEM.md). Each word and each grammar point has its own interval (iv, days) and ease.
+     Right on the due day: 1 day, then 3, then interval x ease. Wrong: back to 1 day, and the ease drops, so hard items return more often.
+     Answers before the due day do not lengthen the interval. */
+  const STEPS = [0, 1, 3, 7, 14, 30, 60], MAX = 180;
+  const start = r => { if (r.ease === undefined) r.ease = r.bad > r.ok ? 2 : 2.3; if (r.iv === undefined) r.iv = r.box ? STEPS[r.box] : 0; return r; };
+  function plan(r, ok) {
+    start(r);
+    if (ok) { r.iv = r.iv < 1 ? 1 : r.iv < 3 ? 3 : Math.min(MAX, Math.round(r.iv * r.ease)); r.ease = Math.min(2.8, +(r.ease + 0.05).toFixed(2)); }
+    else { r.iv = 1; r.ease = Math.max(1.3, +(r.ease - 0.2).toFixed(2)); }
+    r.due = TY.addDays(r.iv); return r;
+  }
+  S.plan = plan;
   S.word = k => S.data.words[k];
   S.gradeWord = function (key, ok) {
     const isNew = !(S.data.words[key] && S.data.words[key].box);
@@ -49,10 +60,10 @@
     if (isNew) today().w++;
     if (ok) {
       w.ok++;
-      if (isNew || w.due <= TY.day()) { w.box = Math.min(6, w.box + 1); w.due = TY.addDays(STEPS[w.box]); }
+      if (isNew || w.due <= TY.day()) { plan(w, true); w.box = Math.min(6, w.box + 1); }
       if (w.box >= 3) w.hard = false;
     } else {
-      w.bad++; w.box = 1; w.known = false; w.due = TY.addDays(1);
+      w.bad++; plan(w, false); w.box = 1; w.known = false;
       if (w.bad >= 2) w.hard = true;
     }
     S.save();
@@ -60,9 +71,9 @@
   S.setWord = function (key, status) {
     const w = S.data.words[key] = Object.assign({ box: 0, ok: 0, bad: 0 }, S.data.words[key]);
     w.hard = status === 'hard'; w.known = status === 'learned';
-    if (status === 'learned') { w.box = Math.max(4, w.box); w.due = TY.addDays(STEPS[w.box]); }
+    if (status === 'learned') { w.box = Math.max(4, w.box); w.iv = Math.max(w.iv || 0, STEPS[w.box]); w.due = TY.addDays(w.iv); }
     else if (status === 'new') { delete S.data.words[key]; if (w.fav) S.data.words[key] = { box: 0, ok: 0, bad: 0, fav: true }; }
-    else { w.box = 1; w.due = TY.day(); }
+    else { w.box = 1; w.iv = 1; w.due = TY.day(); }
     S.save();
   };
   S.status = function (key) {
@@ -80,6 +91,28 @@
   S.gradeGrammar = (tag, ok) => { const g = S.data.gram[tag] = S.data.gram[tag] || { last: '', n: 0 }; g.n++; g.last = (g.last + (ok ? '1' : '0')).slice(-20); S.save(); };
   S.grammarScore = tag => { const g = S.data.gram[tag]; return g && g.last.length ? { n: g.last.length, pct: TY.pct(g.last.split('1').length - 1, g.last.length) } : null; };
   S.weak = () => TY.grammar.map(g => ({ g, s: S.grammarScore(g.id) })).filter(x => x.s && x.s.n >= 5 && x.s.pct < 70).sort((a, b) => a.s.pct - b.s.pct);
+
+  /* Grammar comes back too. A set with at least three answers on one point counts as a review: 80% keeps it moving forward. */
+  S.reviewGrammar = (tag, ok, n) => {
+    const g = S.data.gram[tag]; if (!g || n < 3) return; const pass = ok / n >= 0.8;
+    if (!g.due || !pass || g.due <= TY.day()) plan(g, pass); S.save();
+  };
+  S.dueGrammar = () => TY.grammar.filter(g => { const r = S.data.gram[g.id]; return r && r.due && r.due <= TY.day(); });
+
+  /* Mistake notebook: the question itself, what was answered, and when to try again. Leaves the book after three right answers on three due days. */
+  const AGAIN = [1, 3, 7], CAP = 300;
+  S.missed = (key, info) => {
+    if (!key) return; const m = S.data.miss, o = m[key] || { n: 0 };
+    m[key] = Object.assign(o, info, { n: o.n + 1, ok: 0, due: TY.addDays(1), ts: Date.now() });
+    const k = Object.keys(m); if (k.length > CAP) k.sort((a, b) => m[a].ts - m[b].ts).slice(0, k.length - CAP).forEach(x => delete m[x]);
+    S.save();
+  };
+  S.gotRight = key => {
+    const o = key && S.data.miss[key]; if (!o || o.due > TY.day()) return;
+    if (++o.ok >= 3) { delete S.data.miss[key]; S.data.solved++; } else o.due = TY.addDays(AGAIN[o.ok]);
+    S.save();
+  };
+  S.dueMiss = () => Object.keys(S.data.miss).filter(k => S.data.miss[k].due <= TY.day());
 
   S.answer = function (ref, ok) {
     const d = today(); d.a++; if (ok) d.c++;
@@ -99,6 +132,14 @@
     if (!on) delete l.done;
     S.save();
   };
+  /* Scores of the practice sets and the test of a full lesson, and what they add up to. */
+  S.score = (id, part, pct) => { S.touchLesson(id); const l = S.data.lessons[id], s = l.sc = l.sc || {}; s[part] = { last: pct, best: Math.max(pct, s[part] ? s[part].best : 0) }; S.save(); };
+  S.best = (id, part) => { const s = S.lesson(id).sc; return s && s[part] ? s[part].best : null; };
+  S.mastery = id => {
+    const p = S.lesson(id).parts || {}, tags = TY.lessonGrammar(id).map(g => g.id), b = k => S.best(id, k) || 0, used = ['reading', 'listening', 'speaking', 'writing'].filter(k => p[k]).length;
+    const steps = [['learn', !!(p.start && p.grammar && p.words)], ['understand', b('guided') >= 70], ['practise', b('practice') >= 70], ['apply', used >= 3], ['test', b('test') >= 75], ['keep', tags.length > 0 && tags.every(t => (S.data.gram[t] || {}).iv >= 3)]];
+    return { steps, n: steps.filter(s => s[1]).length, mastered: steps.every(s => s[1]), used };
+  };
   S.levelDone = lv => lv.lessons.filter(l => S.isDone(l.id)).length;
   /* The level being studied comes first, then later levels, then anything skipped. */
   S.nextLesson = () => { const all = TY.readyLessons(), open = l => !S.isDone(l.id), i = all.findIndex(l => l.id.startsWith(S.data.set.level + '-')); return all.slice(Math.max(0, i)).find(open) || all.find(open); };
@@ -115,8 +156,10 @@
 
   /* What to do next: due words, then weak grammar, then the open or next lesson */
   S.advice = function () {
-    const out = [], due = S.due(), weak = S.weak(), next = S.nextLesson(), t = TY.u;
+    const out = [], due = S.due(), weak = S.weak(), next = S.nextLesson(), t = TY.u, slips = S.dueMiss(), old = S.dueGrammar();
     if (due.length) out.push({ icon: 'cards', title: t(`Review ${due.length} word${due.length > 1 ? 's' : ''}`, `راجع ${due.length} كلمة`), why: t('They are due today. Reviewing now keeps them in memory.', 'حان وقتها اليوم، والمراجعة الآن تثبّتها.'), href: '#vocab-review' });
+    if (slips.length) out.push({ icon: 'again', title: t(`Repair ${slips.length} mistake${slips.length > 1 ? 's' : ''}`, `أصلح ${slips.length} من أخطائك`), why: t('Questions you missed before. Try them again today.', 'أسئلة أخطأت فيها سابقًا. جرّبها اليوم من جديد.'), href: '#mistakes' });
+    if (old.length) out.push({ icon: 'grammar', title: t('Refresh ', 'أنعش ') + old[0].title, why: t('You learned it some days ago. A few questions keep it alive.', 'تعلمتها قبل أيام، وبضعة أسئلة تثبّتها.'), href: '#mistakes-grammar' });
     if (weak.length) out.push({ icon: 'grammar', title: t('Practise ', 'تدرّب على ') + weak[0].g.title, why: t(`${weak[0].s.pct}% correct in your last ${weak[0].s.n} answers.`, `${weak[0].s.pct}% صحيح في آخر ${weak[0].s.n} إجابات.`), href: '#grammar-' + weak[0].g.id });
     if (next) {
       const started = S.lesson(next.id).ts;
@@ -127,6 +170,6 @@
       if (TY.openLessons(lv).every(l => S.isDone(l.id)) && !passed) out.push({ icon: 'exam', title: t(`Take the ${lv.name} mixed exam`, `قدّم امتحان ${lv.name} الشامل`), why: lv.upTo ? t(`You have finished every ${lv.name} lesson that is ready.`, `أنهيت كل دروس ${lv.name} الجاهزة.`) : t('You have finished every lesson of this level.', 'أنهيت كل دروس هذا المستوى.'), href: '#exams-' + lv.id + '-mixed' });
     });
     if (out.length < 3 && S.data.log.length) out.push({ icon: 'practice', title: t('Do a mixed revision', 'مراجعة شاملة'), why: t('Questions from everything you have studied so far.', 'أسئلة من كل ما درسته حتى الآن.'), href: '#practice-revision' });
-    return out.slice(0, 3);
+    return out.slice(0, 4);
   };
 })();

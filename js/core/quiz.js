@@ -5,8 +5,15 @@
 
   /* ---------- Making questions ---------- */
   Q.from = function (item, ref) {
-    const k = item[0], q = { ref: ref || {} };
-    if (k === 'mc') Object.assign(q, { type: 'choice', kind: 'mc', prompt: TY.t(item[1]), speak: item[1], options: item[2].map(o => TY.t(o)), ok: item[3], why: [item[4], item[5]], answer: item[2][item[3]] });
+    const k = item[0], x = item.find((v, i) => i > 0 && v && typeof v === 'object' && !Array.isArray(v)) || {}, q = { ref: ref || {}, raw: item, x };
+    if (k === 'suf') Object.assign(q, { type: 'choice', kind: 'suffix', task: ['Choose the ending', 'اختر اللاحقة'], prompt: TY.t(item[1]), options: item[3].map(o => TY.t('-' + o)), texts: item[3], fixed: true, ok: item[3].indexOf(item[2]), why: [item[4], item[5]], answer: item[1].replace('___', item[2]) });
+    if (k === 'pick') { const o = TY.shuffle([item[1], item[2]]); Object.assign(q, { type: 'choice', kind: 'fix', task: ['Which one is correct?', 'أيهما صحيح؟'], prompt: '', options: o.map(t => TY.t(t)), texts: o, fixed: true, ok: o.indexOf(item[2]), why: [item[3], item[4]], answer: item[2] }); }
+    if (k === 'do') Object.assign(q, { type: 'text', kind: 'transform', task: [item[1], item[2]], prompt: TY.t(item[3]), answers: item[4].split('|'), why: [item[5], item[6]] });
+    if (k === 'dict') Object.assign(q, { type: 'text', kind: 'dictation', task: ['Listen and write what you hear', 'استمع واكتب ما تسمعه'], prompt: `<button type="button" class="btn ghost" data-say="${esc(item[1])}">${TY.icon('say')}${TY.u('Play the sentence', 'شغّل الجملة')}</button>`, answers: [item[1]], why: [item[2], item[3]] });
+    if (k === 'mc') Object.assign(q, { type: 'choice', kind: 'mc', prompt: TY.t(item[1]), speak: item[1], options: item[2].map(o => (x.plain ? TY.m(o[0], o[1]) : TY.t(o))), texts: item[2].map(o => (x.plain ? TY.u(o[0], o[1]) : o)), ok: item[3], why: [item[4], item[5]], answer: item[2][item[3]] });
+    if (k === 'mc' && x.ask) q.task = x.ask;
+    /* A prompt that is not Turkish carries its Arabic here. */
+    if (k === 'mc' && x.pr) { q.prompt = TY.m(item[1], x.pr); q.speak = null; }
     if (k === 'tf') Object.assign(q, { type: 'choice', kind: 'tf', prompt: TY.t(item[1]), options: [TY.t('Doğru') + ' ' + TY.m('true', 'صحيح'), TY.t('Yanlış') + ' ' + TY.m('false', 'خطأ')], fixed: true, ok: item[2] ? 0 : 1, why: [item[3], item[4]], answer: item[2] ? 'Doğru' : 'Yanlış' });
     if (k === 'fill') Object.assign(q, { type: 'text', kind: 'fill', task: ['Fill in the gap', 'املأ الفراغ'], prompt: TY.t(item[1]), answers: item[2].split('|'), hint: item[3], why: [item[4], item[5]], gap: item[1] });
     if (k === 'tr') Object.assign(q, { type: 'text', kind: 'translate', task: ['Write this in Turkish', 'اكتبها بالتركية'], prompt: TY.m(item[1], item[2]), answers: item[3].split('|') });
@@ -43,10 +50,44 @@
     const out = [];
     TY.grammar.filter(filter).forEach(g => {
       g.items.forEach(it => out.push({ k: it[0], q: () => Q.from(it, { grammar: g.id }) }));
-      g.mistakes.forEach(m => out.push({ k: 'pick', q: () => { const o = TY.shuffle([m[0], m[1]]); return { type: 'choice', kind: 'fix', task: ['Which one is correct?', 'أيهما صحيح؟'], prompt: '', options: o.map(x => TY.t(x)), fixed: true, ok: o.indexOf(m[1]), why: [m[2], m[3]], ref: { grammar: g.id }, answer: m[1] }; } }));
+      g.mistakes.forEach(m => out.push({ k: 'pick', q: () => Q.from(['pick', m[0], m[1], m[2], m[3]], { grammar: g.id }) }));
     });
     TY.build.filter(b => filter(TY.grammarById[b.tag])).forEach(b => out.push({ k: 'build', q: () => Q.from(b.item, { grammar: b.tag }) }));
     return out;
+  };
+
+  /* ---------- Explaining a wrong answer ---------- */
+  const HARD = 'fstkçşhp', BACK = 'aıouâû', VOW = 'aıoueiöüâîû';
+  const lastVowel = s => [...s].reverse().find(c => VOW.includes(c));
+  Q.stem = s => TY.lower(s).replace(/[’'?.!,]/g, '');
+  /* What is wrong with this -DA ending: the vowel, the consonant or both. Used for every ending of the type d/t + a/e. */
+  Q.ending = function (stem, given, right) {
+    const s = Q.stem(stem), g = TY.lower(given).replace(/^[-’']/, ''), r = TY.lower(right).replace(/^[-’']/, ''), v = lastVowel(s), end = s.slice(-1), out = [];
+    if (!/^[dt][ae]/.test(g) || !/^[dt][ae]/.test(r)) return null;
+    if (g[1] !== r[1]) out.push(BACK.includes(v) === (r[1] === 'a') ? [`The last vowel of “${s}” is ${v}. After ${BACK.includes(v) ? 'a, ı, o, u the ending has a' : 'e, i, ö, ü the ending has e'}.`, `آخر حركة في \u200e“${s}”\u200e هي ${v}. بعد ${BACK.includes(v) ? '\u200ea, ı, o, u\u200e تأخذ اللاحقة a' : '\u200ee, i, ö, ü\u200e تأخذ اللاحقة e'}.`] : [`“${s}” is an exception and takes ${r[1]}.`, `\u200e“${s}”\u200e استثناء ويأخذ ${r[1]}.`]);
+    if (g[0] !== r[0]) out.push(HARD.includes(end) ? [`“${s}” ends in ${end}, a hard consonant. After f, s, t, k, ç, ş, h, p the d becomes t.`, `تنتهي \u200e“${s}”\u200e بالحرف المهموس ${end}. بعد \u200ef, s, t, k, ç, ş, h, p\u200e يتحول d إلى t.`] : [`“${s}” ends in ${end}, which is not a hard consonant, so the d stays.`, `تنتهي \u200e“${s}”\u200e بـ ${end} وهو ليس حرفًا مهموسًا، فيبقى d.`]);
+    return out.length ? out : null;
+  };
+  /* Reasons that belong to the answer the learner gave, not only to the right one. */
+  Q.reasons = function (q, state) {
+    const x = q.x || {}, out = [];
+    const said = q.type === 'choice' ? (state === null || state === undefined ? null : q.texts ? q.texts[q.orig ? q.orig[state] : state] : null) : q.type === 'text' ? String(state || '').trim() : null;
+    if (!said) return out;
+    if (x.no) Object.keys(x.no).forEach(k => { if (TY.norm(k) === TY.norm(said)) out.push(x.no[k]); });
+    if (q.kind === 'suffix' || (q.kind === 'fill' && x.stem)) {
+      const stem = x.stem || (q.raw[1].split(' ').find(t => t.includes('___')) || '').replace(/___.*/, ''), right = q.kind === 'suffix' ? q.raw[2] : q.answers[0];
+      const g = TY.lower(said).startsWith(Q.stem(stem)) ? Q.stem(said).slice(Q.stem(stem).length) : said; (Q.ending(stem, g, right) || []).forEach(r => out.push(r));
+    }
+    return out;
+  };
+  Q.key = q => (q.ref && q.ref.word ? 'w:' + q.ref.word : q.raw && q.ref && q.ref.grammar ? 'g:' + q.ref.grammar + ':' + q.raw[0] + ':' + String(q.raw[1]).slice(0, 60) : null);
+  /* One more question on the same thing: first the same skill, then the same kind, then the same rule. */
+  Q.twin = function (q, used, pool) {
+    if (q.ref && q.ref.word) { const w = TY.wordByKey[q.ref.word]; return w ? (q.type === 'text' ? Q.meaning(w) : Q.type(w)) : null; }
+    const tag = q.ref && q.ref.grammar; if (!tag || !q.raw) return null;
+    const seen = new Set(used.map(Q.key)), all = (pool || []).filter(p => p[0] === tag).map(p => Q.from(p[1], { grammar: tag })).concat(Q.grammarItems(g => g.id === tag).map(o => o.q())).filter(c => c && !seen.has(Q.key(c)));
+    const sk = q.x && q.x.skill;
+    return TY.shuffle(all.filter(c => sk && c.x && c.x.skill === sk))[0] || TY.shuffle(all.filter(c => c.kind === q.kind))[0] || TY.shuffle(all)[0] || null;
   };
 
   /* ---------- Checking ---------- */
@@ -64,34 +105,36 @@
   /* cfg: { title, items, exam, back, done(result), sections } */
   Q.run = function (host, cfg) {
     const qs = cfg.items.filter(Boolean).slice(), n = qs.length;
-    const res = qs.map(() => null); let i = 0, tries = 0, locked = false, state = null;
+    const res = qs.map(() => null); let i = 0, tries = 0, locked = false, state = null, hints = 0;
     if (!n) { host.innerHTML = `<p class="empty">${u('There are no questions here yet. Choose a wider selection.', 'لا توجد أسئلة هنا بعد. وسّع الاختيار.')}</p>`; return; }
 
     function show() {
-      const q = qs[i]; tries = 0; locked = false; TY.speech.stop();
+      const q = qs[i], pos = qs.slice(0, i + 1).filter(y => !y.bonus).length; tries = 0; hints = 0; locked = false; TY.speech.stop();
       const task = q.task || (q.type === 'order' ? ['Put the words in order', 'رتّب الكلمات'] : q.type === 'match' ? null : q.kind === 'tf' ? ['True or false?', 'صحيح أم خطأ؟'] : ['Choose the right answer', 'اختر الإجابة الصحيحة']);
       host.innerHTML = `<section class="quiz" aria-live="polite">
-        <header class="qhead"><span>${esc(cfg.title)}</span><span class="num">${i + 1} / ${n}</span></header>${TY.bar(TY.pct(i, n), u('Progress', 'التقدم'))}
+        <header class="qhead"><span>${esc(cfg.title)}</span><span class="num">${q.bonus ? u('Extra question', 'سؤال إضافي') : `${pos} / ${n}`}</span></header>${TY.bar(TY.pct(q.bonus ? pos : pos - 1, n), u('Progress', 'التقدم'))}
         ${q.context || ''}
         <div class="qbody">${task ? `<div class="task">${TY.m(task[0], task[1])}</div>` : ''}
           ${q.prompt ? `<div class="prompt">${q.prompt}${q.speak && !cfg.exam && q.kind !== 'mc' ? TY.say(q.speak) : ''}</div>` : ''}
           ${q.sub ? `<div class="sub">${TY.m(q.sub[0], q.sub[1])}</div>` : ''}
           <div class="ansarea"></div></div>
         <div class="fb" hidden></div>
-        <div class="row end qact"><button type="button" class="btn ghost" data-a="skip">${cfg.exam ? u('Leave empty', 'اتركه فارغًا') : u('Show the answer', 'أظهر الإجابة')}</button><button type="button" class="btn" data-a="check" disabled>${cfg.exam ? u('Next', 'التالي') : u('Check', 'تحقّق')}</button></div></section>`;
+        <div class="row end qact">${cfg.coach && hintsOf(q).length ? `<button type="button" class="btn ghost hintb" data-a="hint">${u('Hint', 'تلميح')}</button>` : ''}<button type="button" class="btn ghost" data-a="skip">${cfg.exam ? u('Leave empty', 'اتركه فارغًا') : u('Show the answer', 'أظهر الإجابة')}</button><button type="button" class="btn" data-a="check" disabled>${cfg.exam ? u('Next', 'التالي') : u('Check', 'تحقّق')}</button></div></section>`;
       ({ choice, text, order, match })[q.type](q, host.querySelector('.ansarea'));
       const f = host.querySelector('.ansarea input'); if (f && matchMedia('(hover:hover)').matches) f.focus();
     }
+    /* Hints ask a question back; they never contain the answer. */
+    function hintsOf(q) { return (q.x && q.x.hint ? (Array.isArray(q.x.hint[0]) ? q.x.hint : [q.x.hint]) : []); }
     const enable = on => { const b = host.querySelector('[data-a=check]'); if (b && !locked) b.disabled = !on; };
 
     function choice(q, el) {
-      if (!q.fixed && !q.mixed) { const o = TY.shuffle(q.options.map((x, j) => j)); q.options = o.map(j => q.options[j]); q.ok = o.indexOf(q.ok); q.mixed = true; }
+      if (!q.fixed && !q.mixed) { const o = TY.shuffle(q.options.map((x, j) => j)); q.options = o.map(j => q.options[j]); q.ok = o.indexOf(q.ok); q.orig = o; q.mixed = true; }
       el.innerHTML = `<div class="opts" role="radiogroup">${q.options.map((o, j) => `<button type="button" role="radio" aria-checked="false" class="opt" data-o="${j}">${o}</button>`).join('')}</div>`;
       state = null;
       el.onclick = e => { const b = e.target.closest('.opt'); if (!b || locked || b.disabled) return; el.querySelectorAll('.opt').forEach(x => x.setAttribute('aria-checked', x === b)); state = +b.dataset.o; enable(true); };
     }
     function text(q, el) {
-      const long = q.kind === 'fix' || q.kind === 'build' || q.kind === 'translate';
+      const long = ['fix', 'build', 'translate', 'transform', 'dictation'].includes(q.kind);
       el.innerHTML = `<div class="typing"><input type="text" class="${long ? 'wide' : ''}" autocomplete="off" autocapitalize="off" spellcheck="false" lang="tr" dir="ltr" aria-label="${u('Your answer', 'إجابتك')}">${TY.letters()}</div>`;
       const f = el.querySelector('input'); state = '';
       f.oninput = () => { state = f.value; enable(!!state.trim()); };
@@ -127,7 +170,7 @@
     }
 
     const given = q => (q.type === 'choice' ? (state === null ? '' : q.options[state]) : q.type === 'match' ? '' : esc(state || ''));
-    const right = q => (q.type === 'choice' ? q.options[q.ok] : q.type === 'text' ? TY.t(q.gap ? q.gap.replace('___', q.answers[0]) : q.answers[0]) : q.type === 'order' ? TY.t(q.answer) : '');
+    const right = q => (q.kind === 'suffix' ? TY.t(q.answer) : q.type === 'choice' ? q.options[q.ok] : q.type === 'text' ? TY.t(q.gap ? q.gap.replace('___', q.answers[0]) : q.answers[0]) : q.type === 'order' ? TY.t(q.answer) : '');
     function judge(q) {
       if (q.type === 'choice') return state === q.ok ? 'ok' : 'no';
       if (q.type === 'text') return checkText(q, state);
@@ -139,10 +182,18 @@
       res[i] = { ok, given: given(q), q };
       if (q.type === 'match' && q.pairs[0][2]) q.pairs.forEach((p, j) => TY.store.gradeWord(p[2], ok || !(state && state.wrong && state.wrong.has(j)) && !!state));
       TY.store.answer(q.ref, ok);
+      if (ok) TY.store.gotRight(Q.key(q)); else note(q);
     }
-    function explain(q) {
+    function note(q) {
+      if (q.type === 'match' || !Q.key(q)) return; const said = q.type === 'choice' ? (state === null ? '' : q.texts ? q.texts[q.orig ? q.orig[state] : state] : '') : String(state || '');
+      TY.store.missed(Q.key(q), { t: (q.ref || {}).grammar, w: (q.ref || {}).word, it: (q.ref || {}).word ? undefined : q.raw, g: said });
+    }
+    function explain(q, ok) {
       let h = '';
-      if (q.why) h += `<div class="why">${TY.p(q.why[0], q.why[1])}</div>`;
+      const g = q.ref && TY.grammarById[q.ref.grammar], rs = q.said || [];
+      if (!ok && rs.length) h += `<div class="why mine"><h4>${u('Your answer', 'إجابتك')}</h4>${rs.map(r => TY.p(r[0], r[1])).join('')}</div>`;
+      if (q.why && q.why[0]) h += `<div class="why">${TY.p(q.why[0], q.why[1])}</div>`;
+      if (!ok && g && !cfg.exam) { const e = (q.x && q.x.see) || g.ex[0]; h += `<div class="why see"><h4>${u('A simpler example', 'مثال أبسط')}</h4><p class="tr">${TY.t(e[0])} ${TY.say(e[0])}</p>${TY.p(e[1], e[2])}</div>`; }
       if (q.note) h += `<div class="why"><p class="tr">${TY.t(q.note.ex[0])} ${TY.say(q.note.ex[0])}</p>${TY.p(q.note.ex[1], q.note.ex[2])}</div>`;
       if (q.type === 'order') h += `<div class="why">${TY.p('Turkish word order can change for emphasis. This is the neutral order.', 'قد يتغير ترتيب الكلمات في التركية للتأكيد، وهذا هو الترتيب المعتاد.')}</div>`;
       if (q.ref && q.ref.grammar && !cfg.noLink) h += `<p><a href="#grammar-${q.ref.grammar}">${u('Read the rule: ', 'اقرأ القاعدة: ')}${TY.t(TY.grammarById[q.ref.grammar].title)}</a></p>`;
@@ -153,14 +204,17 @@
       locked = true;
       host.querySelectorAll('.ansarea button, .ansarea input').forEach(x => { x.disabled = true; });
       if (q.type === 'choice') host.querySelectorAll('.opt').forEach((x, j) => { if (j === q.ok) x.classList.add('good'); else if (j === state) x.classList.add('bad'); });
-      feedback(ok ? 'good' : 'bad', `<strong>${ok ? TY.icon('check') + (tries ? u('Correct on the second try', 'صحيح في المحاولة الثانية') : u('Correct', 'صحيح')) : shown ? u('The answer', 'الإجابة') : u('Not correct', 'غير صحيح')}</strong>${!ok && right(q) ? `<p class="tr big">${right(q)}</p>` : q.type === 'text' && q.answers.length > 1 && !q.gap && !q.note ? `<p>${u('Also possible: ', 'ممكن أيضًا: ')}${q.answers.filter(a => TY.norm(a) !== TY.norm(state)).slice(0, 2).map(TY.t).join(', ')}</p>` : ''}${explain(q)}`);
-      const a = host.querySelector('.qact'); a.innerHTML = `<button type="button" class="btn" data-a="next">${i + 1 < n ? u('Next question', 'السؤال التالي') : u('See the result', 'عرض النتيجة')}</button>`; a.firstChild.focus({ preventScroll: true });
+      feedback(ok ? 'good' : 'bad', `<strong>${ok ? TY.icon('check') + (tries ? u('Correct on the second try', 'صحيح في المحاولة الثانية') : u('Correct', 'صحيح')) : shown ? u('The answer', 'الإجابة') : u('Not correct', 'غير صحيح')}</strong>${!ok && right(q) ? `<p class="tr big">${right(q)}</p>` : q.type === 'text' && q.answers.length > 1 && !q.gap && !q.note ? `<p>${u('Also possible: ', 'ممكن أيضًا: ')}${q.answers.filter(a => TY.norm(a) !== TY.norm(state)).slice(0, 2).map(TY.t).join(', ')}</p>` : ''}${explain(q, ok)}`);
+      const a = host.querySelector('.qact'), more = !ok && !q.bonus && !cfg.exam && !cfg.test ? Q.twin(q, qs, cfg.pool) : null; q.next = more;
+      a.innerHTML = `${more ? `<button type="button" class="btn ghost" data-a="twin">${u('Try one like this', 'جرّب سؤالًا مشابهًا')}</button>` : ''}<button type="button" class="btn" data-a="next">${i + 1 < qs.length ? u('Next question', 'السؤال التالي') : u('See the result', 'عرض النتيجة')}</button>`; a.lastChild.focus({ preventScroll: true });
     }
-    function next() { if (++i < n) { show(); host.scrollIntoView({ block: 'start' }); } else end(); }
+    function next() { if (++i < qs.length) { show(); host.scrollIntoView({ block: 'start' }); } else end(); }
 
     host.onclick = e => {
       const b = e.target.closest('[data-a]'); if (!b) return; const q = qs[i], a = b.dataset.a;
       if (a === 'next') return next();
+      if (a === 'twin') { q.next.bonus = true; qs.splice(i + 1, 0, q.next); res.splice(i + 1, 0, null); return next(); }
+      if (a === 'hint') { const hs = hintsOf(q), x = hs[Math.min(hints++, hs.length - 1)]; q.helped = true; feedback('hint', `<strong>${u('Think about this', 'فكّر في هذا')}</strong>${TY.p(x[0], x[1])}`); if (hints >= hs.length) b.disabled = true; return; }
       if (a === 'retry') { cfg = Object.assign({}, cfg, { items: res.filter(r => !r.ok).map(r => r.q), exam: false, retry: true }); return Q.run(host, cfg); }
       if (a === 'again') return cfg.again();
       if (cfg.exam) { if (a === 'skip') state = q.type === 'choice' ? null : q.type === 'match' ? { wrong: new Set(q.pairs.map((p, j) => j)) } : ''; res[i] = { ok: a === 'check' && judge(q) === 'ok', given: given(q), q }; return next(); }
@@ -168,18 +222,21 @@
       if (a === 'check') {
         const r = judge(q);
         if (r === 'ok') { record(q, tries === 0); return finish(q, true); }
-        record(q, false);
+        q.said = Q.reasons(q, state); record(q, false);
         if (q.type === 'match') return finish(q, false, false);
         if (tries++ || (q.type === 'choice' && q.options.length < 3)) return finish(q, false);
         /* First miss: a hint and a second try, not the answer. */
         if (q.type === 'choice') { const x = host.querySelector(`.opt[data-o="${state}"]`); x.disabled = true; x.classList.add('bad'); x.setAttribute('aria-checked', false); state = null; enable(false); }
-        feedback('hint', r === 'letters' ? `<strong>${u('Almost', 'قريب جدًا')}</strong>${TY.p('Only the Turkish letters are different. Check i and ı, s and ş, g and ğ, o and ö, u and ü, c and ç.', 'الفرق في الحروف التركية فقط. راجع i و ı، ‏s و ş، ‏g و ğ، ‏o و ö، ‏u و ü، ‏c و ç.')}` : `<strong>${u('Not yet. Try once more', 'ليس بعد. حاول مرة أخرى')}</strong>${q.hint ? `<p>${u('Hint: ', 'تلميح: ')}${esc(q.hint)}</p>` : q.type === 'order' ? TY.p('The verb usually comes last.', 'الفعل يأتي في الآخر عادةً.') : ''}`);
+        feedback('hint', r === 'letters' ? `<strong>${u('Almost', 'قريب جدًا')}</strong>${TY.p('Only the Turkish letters are different. Check i and ı, s and ş, g and ğ, o and ö, u and ü, c and ç.', 'الفرق في الحروف التركية فقط. راجع i و ı، ‏s و ş، ‏g و ğ، ‏o و ö، ‏u و ü، ‏c و ç.')}` : `<strong>${u('Not yet. Try once more', 'ليس بعد. حاول مرة أخرى')}</strong>${q.said.length ? q.said.map(r => TY.p(r[0], r[1])).join('') : hintsOf(q).length ? TY.p(hintsOf(q)[0][0], hintsOf(q)[0][1]) : q.hint ? `<p>${u('Hint: ', 'تلميح: ')}${esc(q.hint)}</p>` : q.type === 'order' ? TY.p('The verb usually comes last.', 'الفعل يأتي في الآخر عادةً.') : ''}`);
       }
     };
     host.onkeydown = e => { if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); const b = host.querySelector('[data-a=check]'); if (b && !b.disabled) b.click(); } };
 
     function end() {
-      TY.speech.stop(); if (cfg.exam) res.forEach(r => { if (r.q.type === 'match' && r.q.pairs[0][2]) r.q.pairs.forEach(p => TY.store.gradeWord(p[2], r.ok)); TY.store.answer(r.q.ref, r.ok); });
+      TY.speech.stop(); const extra = res.filter((r, j) => qs[j].bonus && r && r.ok).length, asked = qs.filter(y => y.bonus).length;
+      for (let j = qs.length - 1; j >= 0; j--) if (qs[j].bonus) { qs.splice(j, 1); res.splice(j, 1); }
+      if (cfg.exam) res.forEach(r => { if (r.q.type === 'match' && r.q.pairs[0][2]) r.q.pairs.forEach(p => TY.store.gradeWord(p[2], r.ok)); TY.store.answer(r.q.ref, r.ok); if (r.ok) TY.store.gotRight(Q.key(r.q)); else if (r.q.type !== 'match') TY.store.missed(Q.key(r.q), { t: (r.q.ref || {}).grammar, w: (r.q.ref || {}).word, it: (r.q.ref || {}).word ? undefined : r.q.raw, g: '' }); });
+      if (!cfg.retry) { const by = {}; res.forEach(r => { const t = r.q.ref && r.q.ref.grammar; if (t) { by[t] = by[t] || [0, 0]; by[t][1]++; if (r.ok) by[t][0]++; } }); Object.keys(by).forEach(t => TY.store.reviewGrammar(t, by[t][0], by[t][1])); }
       const ok = res.filter(r => r.ok).length, pct = TY.pct(ok, n), result = { ok, n, pct, res }, bad = res.filter(r => !r.ok);
       if (!cfg.retry && cfg.done) cfg.done(result);
       const tags = {}; bad.forEach(r => { if (r.q.ref && r.q.ref.grammar) tags[r.q.ref.grammar] = (tags[r.q.ref.grammar] || 0) + 1; });
@@ -189,8 +246,9 @@
       host.innerHTML = `<section class="quiz result"><h2>${esc(cfg.title)}</h2>
         <p class="score"><b class="num">${pct}%</b> <span>${u(`${ok} of ${n} correct${cfg.exam ? '' : ' on the first try'}`, `${ok} من ${n} صحيحة${cfg.exam ? '' : ' من المحاولة الأولى'}`)}</span></p>
         ${cfg.exam ? `<p class="${pct >= 60 ? 'pass' : 'fail'}">${pct >= 60 ? u('Passed. The pass mark is 60%.', 'ناجح. علامة النجاح 60%.') : u('Not passed yet. The pass mark is 60%.', 'لم تنجح بعد. علامة النجاح 60%.')}</p>` : ''}${sec}
+        ${asked ? `<p>${u(`Extra questions after mistakes: ${extra} of ${asked} right.`, `الأسئلة الإضافية بعد الأخطاء: ${extra} من ${asked} صحيحة.`)}</p>` : ''}${cfg.verdict ? cfg.verdict(result) : ''}
         ${weak.length ? `<h3>${u('Study these next', 'ادرس هذه النقاط')}</h3><ul class="links">${weak.map(t => `<li><a href="#grammar-${t}">${TY.t(TY.grammarById[t].title)}</a> <span class="mut">${u(TY.grammarById[t].en, TY.grammarById[t].ar)}</span></li>`).join('')}</ul>` : ''}
-        ${bad.length ? `<h3>${u('Answers to review', 'إجابات للمراجعة')}</h3><ol class="review">${bad.map(r => `<li><div class="prompt sm">${r.q.prompt || r.q.options.join(' / ')}</div>${r.given ? `<p class="was"><span class="mut">${u('You wrote: ', 'كتبت: ')}</span>${r.given}</p>` : ''}${right(r.q) ? `<p class="tr"><span class="mut">${u('Answer: ', 'الإجابة: ')}</span>${right(r.q)}</p>` : `<ul>${r.q.pairs.map(p => `<li>${p[0]} = ${p[1]}</li>`).join('')}</ul>`}${r.q.why ? TY.p(r.q.why[0], r.q.why[1]) : ''}</li>`).join('')}</ol>` : `<p>${u('Everything was right.', 'كل الإجابات صحيحة.')}</p>`}
+        ${bad.length ? `<h3>${u('Answers to review', 'إجابات للمراجعة')}</h3><ol class="review">${bad.map(r => `<li><div class="prompt sm">${r.q.prompt || r.q.options.join(' / ')}</div>${r.given ? `<p class="was"><span class="mut">${u('You wrote: ', 'كتبت: ')}</span>${r.given}</p>` : ''}${right(r.q) ? `<p class="tr"><span class="mut">${u('Answer: ', 'الإجابة: ')}</span>${right(r.q)}</p>` : `<ul>${r.q.pairs.map(p => `<li>${p[0]} = ${p[1]}</li>`).join('')}</ul>`}${(r.q.said || []).map(s => TY.p(s[0], s[1])).join('') || (r.q.why && r.q.why[0] ? TY.p(r.q.why[0], r.q.why[1]) : '')}</li>`).join('')}</ol>${cfg.exam ? '' : `<p class="mut">${u('These are now in your mistake notebook. They come back tomorrow.', 'هذه الآن في دفتر أخطائك، وستعود غدًا.')} <a href="#mistakes">${u('Open the notebook', 'افتح الدفتر')}</a></p>`}` : `<p>${u('Everything was right.', 'كل الإجابات صحيحة.')}</p>`}
         <div class="row">${bad.length ? `<button type="button" class="btn" data-a="retry">${u('Practise the mistakes', 'تدرّب على الأخطاء')}</button>` : ''}${cfg.again ? `<button type="button" class="btn ${bad.length ? 'ghost' : ''}" data-a="again">${u('New questions', 'أسئلة جديدة')}</button>` : ''}${cfg.back ? `<a class="btn ghost" href="${cfg.back[0]}">${cfg.back[1]}</a>` : ''}</div></section>`;
       host.scrollIntoView({ block: 'start' });
     }

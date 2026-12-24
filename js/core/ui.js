@@ -13,6 +13,7 @@
     practice: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/>',
     exam: '<path d="M6 3h9l4 4v14H6zM9 12l2 2 4-4M9 18h6"/>',
     options: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+    life: '<path d="M4 20V9l6-4v15M10 20V11h10v9M14 14.5h2M14 17.5h2M3 20h18"/>',
     say: '<path d="M4 10v4h3.5L12 18V6L7.5 10zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>',
     star: '<path d="M12 4l2.4 5 5.6.7-4.1 3.8 1.1 5.5-5-2.7L7 19l1.1-5.5L4 9.7 9.6 9z"/>',
     mark: '<path d="M7 4h10v16l-5-4-5 4z"/>',

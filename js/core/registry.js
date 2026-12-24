@@ -1,6 +1,6 @@
 /* Türkçe Yolu · registry: one namespace, and the functions that data files call. */
 window.TY = (function () {
-  const TY = { curriculum: [], words: [], wordByKey: {}, grammar: [], grammarById: {}, lessons: {}, exams: {}, build: [], views: {} };
+  const TY = { curriculum: [], words: [], wordByKey: {}, grammar: [], grammarById: {}, lessons: {}, exams: {}, build: [], views: {}, plus: {}, scenes: {}, life: [] };
 
   TY.add = function (level, pack) {
     pack.grammar.forEach(g => { g.level = level; TY.grammar.push(g); TY.grammarById[g.id] = g; });
@@ -16,6 +16,10 @@ window.TY = (function () {
     });
   };
   TY.exam = function (level, pack) { TY.exams[level] = pack; };
+  /* The full teaching sequence of one lesson (see docs/LESSON-TEMPLATE.md). It is added to a lesson; it never replaces it. */
+  TY.enrich = function (id, pack) { TY.plus[id] = pack; };
+  /* One conversation of “Turkish in real life”. */
+  TY.scenario = function (id, pack) { TY.scenes[id] = pack; };
 
   /* Lookups */
   TY.level = id => TY.curriculum.find(l => l.id === id);
@@ -40,6 +44,7 @@ window.TY = (function () {
     });
     one('data/curriculum.js')
       .then(() => Promise.all(TY.ready().flatMap(l => l.files.map(f => one('data/' + l.id + '/' + f + '.js')))))
+      .then(() => one('data/life/index.js')).then(() => Promise.all(TY.life.filter(s => s.ready).map(s => one('data/life/' + s.id + '.js'))))
       .then(() => {
         /* Load order must not matter for display order. */
         const pos = {}; TY.allLessons().forEach((l, i) => { pos[l.id] = i; });

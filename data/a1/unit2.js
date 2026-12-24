@@ -12,7 +12,7 @@ grammar: [
   tables: [{ head: ['Last vowel', 'after soft sounds', 'after f s t k ç ş h p'], rows: [['a, ı, o, u', '-da: masada', '-ta: sınıfta'], ['e, i, ö, ü', '-de: evde', '-te: ofiste']] }],
   ex: [['Öğretmen sınıfta.', 'The teacher is in the classroom.', 'المعلم في الصف.'], ['Çay masada.', 'The tea is on the table.', 'الشاي على الطاولة.'], ['Telefon kimde?', 'Who has the phone?', 'مع من الهاتف؟']],
   notes: [['With proper names, write an apostrophe: İstanbul’da, Ahmet’te, Merve’de.', 'مع أسماء العلم نكتب فاصلة عليا: ‏İstanbul’da, Ahmet’te, Merve’de.'], ['For memory: the hard consonants are the letters of “Fıstıkçı Şahap”.', 'للحفظ: الحروف المهموسة مجموعة في عبارة «Fıstıkçı Şahap».']],
-  mistakes: [['Ben okulde.', 'Ben okuldayım.', 'The last vowel is u, so -da; and “I am” needs -yım.', 'آخر حركة u لذلك ‎-da، و«أنا» تحتاج ‎-yım.'], ['Kitap dolapda.', 'Kitap dolapta.', 'P is a hard consonant.', '‏p حرف مهموس.']],
+  mistakes: [['Çocuklar okulde.', 'Çocuklar okulda.', 'The last vowel is u, so -da.', 'آخر حركة u لذلك ‎-da.'], ['Kitap dolapda.', 'Kitap dolapta.', 'P is a hard consonant.', '‏p حرف مهموس.']],
   items: [
     ['mc', 'Kitap çanta___.', ['da', 'de', 'ta'], 0, 'Last vowel a, last sound a vowel.', 'آخر حركة a وآخر صوت حركة.'],
     ['mc', 'Sekreter ofis___.', ['de', 'te', 'ta'], 1, 'S is hard, and the last vowel is i.', '‏s مهموس وآخر حركة i.'],

@@ -51,6 +51,11 @@ assets/               logo and the Rubik font
 - **A translation or sentence:** edit the text in the folder of its level, for example `data/b1/`. Words are in `vocab.js`, lessons in `unit1.js`, `unit2.js` and so on.
 - **A new level:** put its files in a new folder in `data/`, list them under `files` in `data/curriculum.js` and set `ready: true`. Add `upTo: 6` to open only units 1 to 6.
 
+## Full lessons, real life, mistakes
+- `data/a1/plus-2a.js` is the first full lesson. How to write the next one: `docs/LESSON-TEMPLATE.md`.
+- `data/life/` holds the real-life situations. How reviews and the mistake notebook work: `docs/REVIEW-SYSTEM.md`.
+- `node tools/check-lesson.js` checks full lessons and situations. `node tools/audit.js` measures all lessons and writes `docs/lesson-audit.csv`.
+
 ## Progress
 
 Progress is saved in the visitor's own browser. Clearing browser data deletes it. **Options** has a button to save a copy and load it on another device.

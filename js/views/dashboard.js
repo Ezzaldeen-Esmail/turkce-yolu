@@ -14,6 +14,11 @@
       <details><summary>${u('Show as a table', 'عرض كجدول')}</summary><table><tr><th>${u('Day', 'اليوم')}</th><th>${u('Answered', 'الإجابات')}</th><th>${u('Correct', 'الصحيحة')}</th><th>${u('Minutes', 'الدقائق')}</th></tr>${days.slice().reverse().map(d => { const x = S.data.days[d] || { a: 0, c: 0, s: 0 }; return `<tr><td>${name(d)}</td><td class="num">${x.a}</td><td class="num">${x.c}</td><td class="num">${Math.round(x.s / 60)}</td></tr>`; }).join('')}</table></details></figure>`;
   }
 
+  /* One line about the week: what was done, and what to look at. */
+  function week() {
+    const d = Array.from({ length: 7 }, (_, i) => S.data.days[TY.addDays(-i)]).filter(Boolean), a = d.reduce((x, y) => x + y.a, 0), c = d.reduce((x, y) => x + y.c, 0), l = d.reduce((x, y) => x + (y.l || 0), 0), g = S.weak()[0]; if (!a) return '';
+    return `<p class="week">${u(`Last 7 days: ${d.length} study days, ${a} questions, ${TY.pct(c, a)}% correct, ${l} lessons finished.`, `آخر 7 أيام: ${d.length} أيام دراسة، ${a} سؤالًا، ${TY.pct(c, a)}% صحيحة، ${l} دروس مكتملة.`)}${g ? ` ${u('Weakest rule: ', 'أضعف قاعدة: ')}<a href="#grammar-${g.g.id}">${TY.t(g.g.title)}</a>` : ''}</p>`;
+  }
   const HOW = [['Learn the words with flashcards. They come back for review on the right day.', 'تعلّم الكلمات بالبطاقات، وستعود للمراجعة في يومها المناسب.'], ['Read the grammar in English or Arabic and practise it.', 'اقرأ القواعد بالإنجليزية أو العربية وتدرّب عليها.'], ['Read, listen, speak and write on the topic of the lesson.', 'اقرأ واستمع وتحدث واكتب حول موضوع الدرس.'], ['Pass the lesson test and the tile gets its colours.', 'انجح في اختبار الدرس فتأخذ البلاطة ألوانها.']];
   const LOG = {
     lesson: r => [`${u('Finished lesson', 'أنهيت الدرس')} ${TY.outline(r).code}, `, TY.outline(r).tr, '#lesson-' + r],
@@ -21,6 +26,7 @@
     listen: r => [u('Listening: ', 'استماع: '), TY.lessons[r].listening.title, '#listening-' + r],
     test: r => [u('Lesson test ', 'اختبار الدرس ') + TY.outline(r).code, '', '#lesson-' + r],
     practice: r => [u('Practice: ', 'تدريب: ') + r, '', '#practice'],
+    life: r => [u('Real life: ', 'مواقف واقعية: ') + ((TY.life.find(x => x.id === r.split('-')[0]) || {}).tr || ''), '', '#life-' + r.split('-')[0]],
     exam: r => { const [l, t] = r.split('-'); return [`${l.toUpperCase()} ${u('exam: ', 'امتحان: ')}${TY.examName(t)}`, '', '#exams-' + l]; }
   };
 
@@ -38,7 +44,7 @@
         <div class="panel today"><h2>${u('Today', 'اليوم')}</h2>${TY.bar(goalPct, u('Daily goal', 'الهدف اليومي'))}
           <p><b class="num">${t.a} / ${S.data.set.goal}</b> ${u('questions towards your goal', 'سؤالًا نحو هدفك')}</p>
           <dl class="kv"><div><dt>${u('New words', 'كلمات جديدة')}</dt><dd class="num">${t.w}</dd></div><div><dt>${u('Lessons', 'دروس')}</dt><dd class="num">${t.l}</dd></div><div><dt>${u('Minutes', 'دقائق')}</dt><dd class="num">${Math.round(t.s / 60)}</dd></div><div><dt>${u('Day streak', 'أيام متتالية')}</dt><dd class="num">${S.streak()}</dd></div></dl></div></section>
-      <section class="cols"><div class="panel wide">${chart()}</div>
+      <section class="cols"><div class="panel wide">${chart()}${week()}</div>
         <div class="panel"><h2>${u('Your progress', 'تقدمك')}</h2>
           <div class="lvls">${TY.curriculum.map(l => `<a href="#path-${l.id}"><span>${l.name}</span>${TY.bar(TY.pct(S.levelDone(l), l.lessons.length), l.name)}<span class="num">${S.levelDone(l)} / ${l.lessons.length}</span></a>`).join('')}</div>
           <dl class="kv"><div><dt>${u('Whole route', 'المسار كله')}</dt><dd class="num">${TY.pct(done, all.length)}%</dd></div><div><dt>${lv.name} ${u('units done', 'وحدات مكتملة')}</dt><dd class="num">${unitsDone} / ${units.length}</dd></div><div><dt>${u('Words learned', 'كلمات محفوظة')}</dt><dd class="num">${c.learned}</dd></div><div><dt>${u('Words in progress', 'كلمات قيد التعلم')}</dt><dd class="num">${c.learning + c.hard}</dd></div><div><dt>${u('Correct answers', 'إجابات صحيحة')}</dt><dd class="num">${totA ? TY.pct(totC, totA) + '%' : '–'}</dd></div><div><dt>${u('Study time', 'وقت الدراسة')}</dt><dd class="num">${mins} ${u('min', 'د')}</dd></div></dl></div></section>

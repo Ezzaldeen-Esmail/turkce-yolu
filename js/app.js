@@ -5,7 +5,7 @@
   TY.site = {
     links: [['YouTube', 'https://www.youtube.com/@Python-ezz'], ['GitHub', 'https://github.com/Ezzaldeen-Esmail'], ['LinkedIn', 'https://www.linkedin.com/in/ezzaldeen-esmail-3836b0258/'], ['ResearchGate', 'https://www.researchgate.net/profile/Ezzaldeen-Esmail-3'], ['Instagram', 'https://www.instagram.com/python_reference']]
   };
-  const NAV = [['home', 'home', 'Dashboard', 'الرئيسية'], ['path', 'path', 'Learning path', 'مسار التعلم'], null, ['vocab', 'cards', 'Vocabulary', 'المفردات'], ['grammar', 'grammar', 'Grammar', 'القواعد'], ['reading', 'book', 'Reading', 'القراءة'], ['listening', 'ear', 'Listening', 'الاستماع'], ['speaking', 'talk', 'Speaking', 'التحدث'], ['writing', 'pen', 'Writing', 'الكتابة'], null, ['practice', 'practice', 'Practice', 'التدريب'], ['exams', 'exam', 'Exams', 'الامتحانات'], ['options', 'options', 'Options', 'الخيارات']];
+  const NAV = [['home', 'home', 'Dashboard', 'الرئيسية'], ['path', 'path', 'Learning path', 'مسار التعلم'], null, ['vocab', 'cards', 'Vocabulary', 'المفردات'], ['grammar', 'grammar', 'Grammar', 'القواعد'], ['reading', 'book', 'Reading', 'القراءة'], ['listening', 'ear', 'Listening', 'الاستماع'], ['speaking', 'talk', 'Speaking', 'التحدث'], ['writing', 'pen', 'Writing', 'الكتابة'], null, ['life', 'life', 'Real life', 'مواقف واقعية'], ['practice', 'practice', 'Practice', 'التدريب'], ['mistakes', 'again', 'Mistake notebook', 'دفتر الأخطاء'], ['exams', 'exam', 'Exams', 'الامتحانات'], ['options', 'options', 'Options', 'الخيارات']];
 
   const dark = () => { const t = S.data.set.theme; return t === 'dark' || (t === 'auto' && (document.documentElement.dataset.theme0 ? document.documentElement.dataset.theme0 === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches)); };
   TY.applySettings = function () { const r = document.documentElement; r.dataset.theme = dark() ? 'dark' : 'light'; r.dataset.meaning = S.data.set.meaning; r.lang = S.data.set.meaning === 'ar' ? 'ar' : 'en'; r.dir = S.data.set.meaning === 'ar' ? 'rtl' : 'ltr'; const b = $('#theme'); if (b) b.innerHTML = TY.icon(dark() ? 'sun' : 'moon'); };
@@ -45,7 +45,9 @@
   TY.load(() => {
     TY.shell(); TY.applySettings(); TY.render();
     window.addEventListener('hashchange', () => { drawer(false); TY.render(); window.scrollTo(0, 0); });
-    document.addEventListener('ty-voices', () => { if (/^#(listening|options|exams)|listening$/.test(location.hash) && !document.querySelector('.quiz')) TY.render(); });
+    /* A link to the page that is already open draws it again, for example after an exercise. */
+    document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href') === location.hash && !a.classList.contains('skip')) { e.preventDefault(); TY.render(); window.scrollTo(0, 0); } });
+    document.addEventListener('ty-voices', () => { if (/^#(listening|options|exams|life)|listening$/.test(location.hash) && !document.querySelector('.quiz')) TY.render(); });
     $('#menu').onclick = () => drawer(!document.body.classList.contains('open')); $('#shade').onclick = () => drawer(false);
     document.addEventListener('keydown', e => { if (e.key === 'Escape') drawer(false); });
     $('#side').addEventListener('click', e => { if (e.target.closest('a')) drawer(false); });

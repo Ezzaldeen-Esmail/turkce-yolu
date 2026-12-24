@@ -1,0 +1,109 @@
+﻿id,level,points,examples,per,negative,question,mistakes,items,production,words,reused,readWords,early,flags,n,plus
+a1-1a,a1,1,3,3,false,true,2,8,50,90,19,47,"-Iyor: geliyorum uyuyor oynuyor içiyor bakıyor; to be endings: ürdünlüyüm yabancıyım öğrenciyim öğretmeniyim liyim; -DI past: kaldım martin oldum ürdün; possessive -Im: arkadaşım babam kardeşim","few examples, no negative example, heavy word list, words not reused, unexplained grammar",5,false
+a1-1b,a1,1,3,3,false,false,2,8,38,81,15,47,"-Iyor: gidiyoruz kalkıyorum yağıyor bitiyor başlıyor; to be endings: evdeyim; possessive -Im: annem","few examples, no negative example, no question example, heavy word list, words not reused, unexplained grammar",6,false
+a1-1c,a1,3,9,3,true,true,6,23,61,106,22,57,"-Iyor: oturuyor çalıyor yaşıyor geçiyor dinliyor; possessive -Im: babam telefonum annem evim odam","few examples, heavy word list, words not reused, unexplained grammar",4,false
+a1-2a,a1,2,6,3,true,true,4,16,63,36,31,66,possessive -Im: gözlüğüm odam annem,"words not reused, unexplained grammar",2,true
+a1-2b,a1,1,3,3,false,true,2,8,50,25,36,54,"-Iyor: kalıyorum; to be endings: yaşındasın yaşındayım işteyim evdeyiz buradayım; possessive -Im: evim adresim","few examples, no negative example, words not reused, unexplained grammar",4,false
+a1-2c,a1,1,3,3,false,true,2,9,67,95,18,58,"-Iyor: oturuyorsun seviyor arıyor çalışıyorum; -DI past: marketin kedim; possessive -Im: annem kardeşim odam arkadaşım babam","few examples, no negative example, heavy word list, words not reused, unexplained grammar",5,false
+a1-3a,a1,1,3,3,true,true,3,10,60,68,46,74,possessive -Im: annem babam,"few examples, heavy word list, unexplained grammar",3,false
+a1-3b,a1,1,3,3,false,true,3,11,55,65,37,64,possessive -Im: kardeşim annem,"few examples, no negative example, heavy word list, words not reused, unexplained grammar",5,false
+a1-3c,a1,2,6,3,true,true,3,14,71,23,26,68,,"few examples, words not reused",2,false
+a1-4a,a1,1,3,3,false,true,3,10,50,28,46,80,-DI past: çiftin,"few examples, no negative example, unexplained grammar",3,false
+a1-4b,a1,1,3,3,false,true,2,8,50,19,47,73,,"few examples, no negative example",2,false
+a1-4c,a1,2,6,3,false,true,4,16,56,13,15,67,-DI past: istedim,"few examples, no negative example, words not reused, unexplained grammar",4,false
+a1-5a,a1,1,3,3,false,false,2,10,50,22,27,83,-DI past: vaktim,"few examples, no negative example, no question example, words not reused, unexplained grammar",5,false
+a1-5b,a1,1,3,3,true,true,3,10,60,53,19,88,,"few examples, heavy word list, words not reused",3,false
+a1-5c,a1,3,9,3,true,true,6,22,64,42,29,77,,"few examples, heavy word list, words not reused",3,false
+a1-6a,a1,1,3,3,false,true,2,10,60,22,32,89,,"few examples, no negative example, words not reused",3,false
+a1-6b,a1,2,6,3,false,true,4,16,56,33,42,83,,"few examples, no negative example",2,false
+a1-6c,a1,1,3,3,false,false,2,9,67,35,31,82,,"few examples, no negative example, no question example, words not reused",4,false
+a2-1a,a2,1,3,3,false,false,2,9,67,64,38,92,,"few examples, no negative example, no question example, heavy word list, words not reused",5,false
+a2-1b,a2,2,6,3,false,true,3,14,64,43,42,100,,"few examples, no negative example, heavy word list",3,false
+a2-1c,a2,2,6,3,false,true,3,15,53,77,17,111,,"few examples, no negative example, heavy word list, words not reused",4,false
+a2-2a,a2,1,3,3,true,true,2,9,67,52,29,125,,"few examples, heavy word list, words not reused",3,false
+a2-2b,a2,3,9,3,true,true,5,22,64,23,9,90,,"few examples, words not reused",2,false
+a2-2c,a2,1,3,3,false,true,2,9,67,35,6,102,,"few examples, no negative example, words not reused",3,false
+a2-3a,a2,1,3,3,false,true,2,9,67,40,28,113,,"few examples, no negative example, words not reused",3,false
+a2-3b,a2,1,3,3,false,true,2,8,63,29,28,127,,"few examples, no negative example, words not reused",3,false
+a2-3c,a2,1,3,3,true,false,2,8,50,24,54,112,,"few examples, no question example",2,false
+a2-4a,a2,1,3,3,false,false,2,9,67,17,24,126,,"few examples, no negative example, no question example, words not reused",4,false
+a2-4b,a2,2,6,3,false,false,3,15,53,20,20,144,,"few examples, no negative example, no question example, words not reused",4,false
+a2-4c,a2,2,6,3,false,true,3,13,54,7,43,147,,"few examples, no negative example",2,false
+a2-5a,a2,1,3,3,true,false,2,10,60,43,40,137,,"few examples, no question example, heavy word list, words not reused",4,false
+a2-5b,a2,2,6,3,false,true,2,13,69,27,11,129,,"few examples, no negative example, words not reused",3,false
+a2-5c,a2,1,3,3,true,false,1,7,57,14,36,140,,"few examples, no question example, words not reused",3,false
+a2-6a,a2,1,3,3,true,true,2,9,67,28,25,113,,"few examples, words not reused",2,false
+a2-6b,a2,1,3,3,false,false,1,9,56,40,8,122,,"few examples, no negative example, no question example, words not reused",4,false
+a2-6c,a2,2,6,3,false,false,3,13,69,31,26,131,,"few examples, no negative example, no question example, words not reused",4,false
+b1-1a,b1,2,6,3,false,false,3,15,67,32,41,136,,"few examples, no negative example, no question example",3,false
+b1-1b,b1,1,3,3,false,true,2,9,67,31,32,147,,"few examples, no negative example, words not reused",3,false
+b1-1c,b1,1,3,3,false,false,2,8,63,32,19,147,,"few examples, no negative example, no question example, words not reused",4,false
+b1-2a,b1,1,3,3,true,false,2,10,60,47,11,139,,"few examples, no question example, heavy word list, words not reused",4,false
+b1-2b,b1,1,3,3,true,false,1,7,57,47,23,156,,"few examples, no question example, heavy word list, words not reused",4,false
+b1-2c,b1,1,3,3,true,false,2,8,63,36,8,150,,"few examples, no question example, words not reused",3,false
+b1-3a,b1,1,3,3,true,true,2,9,67,25,16,158,,"few examples, words not reused",2,false
+b1-3b,b1,2,6,3,true,false,3,15,60,40,15,145,,"few examples, no question example, words not reused",3,false
+b1-3c,b1,1,3,3,true,true,1,7,71,52,10,163,,"few examples, heavy word list, words not reused",3,false
+b1-4a,b1,2,6,3,true,false,2,14,71,32,6,161,,"few examples, no question example, words not reused",3,false
+b1-4b,b1,2,6,3,true,false,3,14,64,11,0,142,,"few examples, no question example, words not reused",3,false
+b1-4c,b1,1,3,3,true,false,1,6,67,7,29,180,,"few examples, no question example, words not reused",3,false
+b1-5a,b1,1,3,3,false,true,2,9,67,8,38,156,,"few examples, no negative example, words not reused",3,false
+b1-5b,b1,1,3,3,true,false,2,8,63,11,27,134,,"few examples, no question example, words not reused",3,false
+b1-5c,b1,1,3,3,true,false,2,9,67,10,0,146,,"few examples, no question example, words not reused",3,false
+b1-6a,b1,1,3,3,false,false,2,9,56,27,11,147,,"few examples, no negative example, no question example, words not reused",4,false
+b1-6b,b1,2,6,3,true,false,2,14,64,31,6,184,,"few examples, no question example, words not reused",3,false
+b1-6c,b1,1,3,3,true,false,2,8,63,16,25,206,,"few examples, no question example, words not reused",3,false
+b2-1a,b2,1,3,3,false,false,2,10,60,16,31,199,,"few examples, no negative example, no question example, words not reused",4,false
+b2-1b,b2,2,6,3,true,false,2,14,64,15,20,207,,"few examples, no question example, words not reused",3,false
+b2-1c,b2,1,3,3,false,false,2,9,67,11,18,183,,"few examples, no negative example, no question example, words not reused",4,false
+b2-2a,b2,1,3,3,true,false,2,10,60,21,29,201,,"few examples, no question example, words not reused",3,false
+b2-2b,b2,1,3,3,false,true,2,8,63,21,29,188,,"few examples, no negative example, words not reused",3,false
+b2-2c,b2,1,3,3,true,false,2,9,67,13,0,185,,"few examples, no question example, words not reused",3,false
+b2-3a,b2,1,3,3,false,false,2,10,60,17,29,194,,"few examples, no negative example, no question example, words not reused",4,false
+b2-3b,b2,1,3,3,false,false,2,9,67,15,13,190,,"few examples, no negative example, no question example, words not reused",4,false
+b2-3c,b2,2,6,3,true,false,2,12,67,16,13,188,,"few examples, no question example, words not reused",3,false
+b2-4a,b2,1,3,3,false,true,2,9,67,15,40,198,,"few examples, no negative example",2,false
+b2-4b,b2,1,3,3,true,false,2,9,67,14,29,184,,"few examples, no question example, words not reused",3,false
+b2-4c,b2,1,3,3,true,false,2,8,50,13,46,207,,"few examples, no question example",2,false
+b2-5a,b2,1,3,3,false,false,2,9,67,17,59,224,,"few examples, no negative example, no question example",3,false
+b2-5b,b2,1,3,3,true,false,2,9,67,16,19,227,,"few examples, no question example, words not reused",3,false
+b2-5c,b2,1,3,3,true,false,2,8,63,11,18,200,,"few examples, no question example, words not reused",3,false
+b2-6a,b2,2,6,3,true,true,3,15,53,20,15,202,,"few examples, words not reused",2,false
+b2-6b,b2,1,3,3,false,false,2,9,67,39,23,255,,"few examples, no negative example, no question example, words not reused",4,false
+b2-6c,b2,1,3,3,true,false,1,8,50,19,32,228,,"few examples, no question example, words not reused",3,false
+c1-1a,c1,1,3,3,true,true,2,9,67,28,39,258,,"few examples, words not reused",2,false
+c1-1b,c1,1,3,3,false,true,2,9,67,17,29,249,,"few examples, no negative example, words not reused",3,false
+c1-1c,c1,1,3,3,true,true,1,9,67,25,24,259,,"few examples, words not reused",2,false
+c1-10a,c1,1,3,3,true,false,1,9,67,7,57,264,,"few examples, no question example",2,false
+c1-10b,c1,1,3,3,true,false,1,9,67,11,9,266,,"few examples, no question example, words not reused",3,false
+c1-10c,c1,1,3,3,false,false,1,8,63,7,29,242,,"few examples, no negative example, no question example, words not reused",4,false
+c1-11a,c1,1,3,3,false,false,2,9,56,19,32,248,,"few examples, no negative example, no question example, words not reused",4,false
+c1-11b,c1,1,3,3,false,false,1,9,56,24,0,262,,"few examples, no negative example, no question example, words not reused",4,false
+c1-11c,c1,1,3,3,true,true,0,9,44,12,42,254,,few examples,1,false
+c1-12a,c1,1,3,3,true,false,1,9,67,24,21,251,,"few examples, no question example, words not reused",3,false
+c1-12b,c1,1,3,3,false,false,1,10,50,19,32,274,,"few examples, no negative example, no question example, words not reused",4,false
+c1-12c,c1,1,3,3,true,false,0,8,13,18,28,262,,"few examples, no question example, words not reused",3,false
+c1-2a,c1,1,3,3,false,false,1,9,67,30,17,224,,"few examples, no negative example, no question example, words not reused",4,false
+c1-2b,c1,1,3,3,false,true,1,9,67,31,13,234,,"few examples, no negative example, words not reused",3,false
+c1-2c,c1,1,3,3,false,false,1,8,63,43,9,222,,"few examples, no negative example, no question example, heavy word list, words not reused",5,false
+c1-3a,c1,2,6,3,true,false,2,15,67,19,16,232,,"few examples, no question example, words not reused",3,false
+c1-3b,c1,1,3,3,true,false,1,9,67,19,16,246,,"few examples, no question example, words not reused",3,false
+c1-3c,c1,1,3,3,false,false,1,8,63,13,15,240,,"few examples, no negative example, no question example, words not reused",4,false
+c1-4a,c1,1,3,3,false,false,2,9,56,17,41,241,,"few examples, no negative example, no question example",3,false
+c1-4b,c1,2,6,3,true,false,2,15,67,18,11,242,,"few examples, no question example, words not reused",3,false
+c1-4c,c1,1,3,3,true,false,1,8,38,15,27,247,,"few examples, no question example, words not reused",3,false
+c1-5a,c1,1,3,3,true,false,2,9,56,17,29,291,,"few examples, no question example, words not reused",3,false
+c1-5b,c1,1,3,3,false,false,1,9,44,19,37,258,,"few examples, no negative example, no question example, words not reused",4,false
+c1-5c,c1,2,6,3,false,false,2,17,59,11,55,262,,"few examples, no negative example, no question example",3,false
+c1-6a,c1,1,3,3,false,false,1,9,67,14,29,244,,"few examples, no negative example, no question example, words not reused",4,false
+c1-6b,c1,1,3,3,true,false,1,8,63,10,50,248,,"few examples, no question example",2,false
+c1-6c,c1,1,3,3,true,false,1,9,56,11,27,278,,"few examples, no question example, words not reused",3,false
+c1-7a,c1,1,3,3,false,false,1,9,56,6,17,230,,"few examples, no negative example, no question example, words not reused",4,false
+c1-7b,c1,1,3,3,true,false,1,8,63,8,50,243,,"few examples, no question example",2,false
+c1-7c,c1,2,6,3,true,true,2,16,63,6,33,249,,"few examples, words not reused",2,false
+c1-8a,c1,1,3,3,false,false,2,9,56,18,39,246,,"few examples, no negative example, no question example, words not reused",4,false
+c1-8b,c1,1,3,3,false,false,1,9,56,13,23,247,,"few examples, no negative example, no question example, words not reused",4,false
+c1-8c,c1,1,3,3,false,false,1,8,63,9,67,256,,"few examples, no negative example, no question example",3,false
+c1-9a,c1,1,3,3,false,false,2,10,50,19,32,241,,"few examples, no negative example, no question example, words not reused",4,false
+c1-9b,c1,1,3,3,false,false,1,9,44,21,24,240,,"few examples, no negative example, no question example, words not reused",4,false
+c1-9c,c1,1,3,3,false,true,0,8,38,18,22,262,,"few examples, no negative example, words not reused",3,false
