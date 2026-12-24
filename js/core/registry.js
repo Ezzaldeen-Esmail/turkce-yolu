@@ -17,7 +17,14 @@ window.TY = (function () {
   };
   TY.exam = function (level, pack) { TY.exams[level] = pack; };
   /* The full teaching sequence of one lesson (see docs/LESSON-TEMPLATE.md). It is added to a lesson; it never replaces it. */
-  TY.enrich = function (id, pack) { TY.plus[id] = pack; };
+  TY.enrich = function (id, pack) {
+    /* A question may leave out its rule: then it belongs to pack.tag. */
+    const own = x => (Array.isArray(x[1]) && /^[abc]\d-/.test(x[0]) ? x : [pack.tag, x]);
+    ['warm', 'guided', 'practice', 'test'].forEach(k => { if (pack[k]) pack[k] = pack[k].map(own); });
+    if (pack.intro.notice) pack.intro.notice = pack.intro.notice.map(own);
+    pack.rules.forEach(r => { if (r.check) r.check = r.check.map(own); });
+    TY.plus[id] = pack;
+  };
   /* One conversation of “Turkish in real life”. */
   TY.scenario = function (id, pack) { TY.scenes[id] = pack; };
 

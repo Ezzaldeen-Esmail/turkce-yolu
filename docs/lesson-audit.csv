@@ -3,8 +3,8 @@ a1-1a,a1,1,3,3,false,true,2,8,50,90,19,47,"to be endings: ürdünlüyüm yabanc�
 a1-1b,a1,1,3,3,false,false,2,8,38,81,15,47,,"no negative example, no question example, heavy word list, words not reused",4,true
 a1-1c,a1,3,9,3,true,true,6,23,61,106,22,56,possessive -Im: evim odam,"heavy word list, words not reused, unexplained grammar",3,true
 a1-2a,a1,2,6,3,true,true,4,16,63,36,31,66,possessive -Im: gözlüğüm odam annem,"words not reused, unexplained grammar",2,true
-a1-2b,a1,1,3,3,false,true,2,8,50,25,36,54,"-Iyor: kalıyorum; to be endings: yaşındasın yaşındayım işteyim evdeyiz buradayım; possessive -Im: evim adresim","few examples, no negative example, words not reused, unexplained grammar",4,false
-a1-2c,a1,1,3,3,false,true,2,9,67,95,18,58,"-Iyor: oturuyorsun seviyor arıyor çalışıyorum; -DI past: marketin kedim; possessive -Im: annem kardeşim odam arkadaşım babam","few examples, no negative example, heavy word list, words not reused, unexplained grammar",5,false
+a1-2b,a1,1,3,3,false,true,2,8,50,25,36,54,"to be endings: yaşındasın yaşındayım buradayım pazardayım kişiyiz; possessive -Im: evim adresim","few examples, no negative example, words not reused, unexplained grammar",4,false
+a1-2c,a1,1,3,3,false,true,2,9,67,95,18,58,"-Iyor: çalışıyorum; possessive -Im: arkadaşım","few examples, no negative example, heavy word list, words not reused, unexplained grammar",5,false
 a1-3a,a1,1,3,3,true,true,3,10,60,68,46,74,possessive -Im: annem babam,"few examples, heavy word list, unexplained grammar",3,false
 a1-3b,a1,1,3,3,false,true,3,11,55,65,37,64,possessive -Im: kardeşim annem,"few examples, no negative example, heavy word list, words not reused, unexplained grammar",5,false
 a1-3c,a1,2,6,3,true,true,3,14,71,23,26,68,,"few examples, words not reused",2,false

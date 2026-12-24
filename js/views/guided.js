@@ -1,7 +1,7 @@
 /* The full teaching sequence of a lesson: start, rule cards, words in use, practice, read aloud, writing checks, review. Content: TY.enrich(). */
 (function () {
   const TY = window.TY, u = TY.u, S = TY.store, Q = TY.quiz, G = TY.guided = {};
-  const ROLE = { s: ['word', 'الكلمة'], p: ['plural', 'جمع'], o: ['owner', 'ملكية'], n: ['link', 'وصل'], c: ['place', 'مكان'], e: ['person', 'شخص'], q: ['question', 'سؤال'] };
+  const ROLE = { s: ['word', 'الكلمة'], p: ['plural', 'جمع'], o: ['owner', 'ملكية'], n: ['link', 'وصل'], c: ['place', 'مكان'], e: ['person', 'شخص'], q: ['question', 'سؤال'], t: ['time', 'زمن'], x: ['not', 'نفي'] };
   const items = list => list.map(x => Q.from(x[1], TY.grammarById[x[0]] ? { grammar: x[0] } : {}));
 
   /* ---------- Small shared pieces ---------- */

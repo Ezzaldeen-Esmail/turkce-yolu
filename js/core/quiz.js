@@ -64,8 +64,11 @@
   /* What is wrong with this ending: the vowel, the consonant or both. Works for endings with a/e and with ı/i/u/ü (-DA, -lAr, mI, -lI). */
   Q.ending = function (stem, given, right) {
     const s = Q.stem(stem), show = String(stem).replace(/[’'?.!,]/g, ''), cut = x => TY.lower(x).replace(/^[-’']/, ''), g = cut(given), r = cut(right), v = lastVowel(s), end = s.slice(-1), out = [];
+    /* a linking letter too many or too few: okulya, araba-a */
+    const buf = x => (/^[yns](?=[aeıiuü])/.test(x) ? x[0] : ''), bg = buf(g), br = buf(r); let g1 = g, r1 = r;
+    if (bg !== br && g.slice(bg.length).length === r.slice(br.length).length) { out.push(br ? [`“${show}” ends in a vowel. Two vowels cannot meet, so ${br} stands between them.`, `تنتهي \u200e“${show}”\u200e بحركة. لا تلتقي حركتان، لذلك نضع ${br} بينهما.`] : [`“${show}” ends in a consonant, so no ${bg} is needed.`, `تنتهي \u200e“${show}”\u200e بحرف ساكن، فلا حاجة إلى ${bg}.`]); g1 = g.slice(bg.length); r1 = r.slice(br.length); }
     const vow = x => [...x].find(c => VOW.includes(c)), gv = vow(g), rv = vow(r), dt = /^[dt]/.test(r), bare = x => x.replace(new RegExp('[' + VOW + ']', 'g'), '*').replace(/^t/, 'd');
-    if (!v || !gv || !rv || bare(g) !== bare(r)) return null;
+    if (!v || !gv || !rv || bare(g1) !== bare(r1)) return out.length ? out : null;
     const low = 'ae'.includes(rv), regular = low ? BACK.includes(v) === (rv === 'a') : HIGH[v] === rv, grp = low ? (BACK.includes(v) ? 'a, ı, o, u' : 'e, i, ö, ü') : PAIR[rv];
     if (gv !== rv) out.push(regular ? [`The last vowel of “${show}” is ${v}. After ${grp} the ending has ${rv}.`, `آخر حركة في \u200e“${show}”\u200e هي ${v}. بعد \u200e${grp}\u200e تأخذ اللاحقة ${rv}.`] : [`“${show}” is an exception and takes ${rv}.`, `\u200e“${show}”\u200e استثناء ويأخذ ${rv}.`]);
     if (dt && g[0] !== r[0]) out.push(HARD.includes(end) ? [`“${show}” ends in ${end}, a hard consonant. After f, s, t, k, ç, ş, h, p the d becomes t.`, `تنتهي \u200e“${show}”\u200e بالحرف المهموس ${end}. بعد \u200ef, s, t, k, ç, ş, h, p\u200e يتحول d إلى t.`] : [`“${show}” ends in ${end}, which is not a hard consonant, so the d stays.`, `تنتهي \u200e“${show}”\u200e بـ ${end} وهو ليس حرفًا مهموسًا، فيبقى d.`]);

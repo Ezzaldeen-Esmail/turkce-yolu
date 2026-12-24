@@ -2,7 +2,8 @@
    Run: node tools/check-lesson.js   (a language check by a teacher is still needed: a script cannot judge naturalness) */
 const fs = require('fs'), path = require('path'), D = path.join(__dirname, '..', 'data');
 const W = [], V = {}, P = {}, C = {}; global.window = global;
-global.TY = { add() {}, exam() {}, vocab: (l, r) => r.forEach(x => { W.push(x[0]); (V[x[5]] = V[x[5]] || []).push(x[0]); }), enrich: (i, o) => { P[i] = o; }, scenario: (i, o) => { C[i] = o; } };
+require('../js/core/registry.js'); const REAL = global.TY.enrich;
+global.TY = Object.assign(global.TY, { add() {}, exam() {}, vocab: (l, r) => r.forEach(x => { W.push(x[0]); (V[x[5]] = V[x[5]] || []).push(x[0]); }), enrich: (i, o) => { REAL(i, o); P[i] = o; }, scenario: (i, o) => { C[i] = o; } });
 for (const l of ['a1', 'a2', 'b1', 'b2', 'c1']) for (const f of fs.readdirSync(path.join(D, l))) require(path.join(D, l, f));
 require(path.join(D, 'life', 'index.js')); TY.life.filter(x => x.ready).forEach(x => require(path.join(D, 'life', x.id + '.js')));
 const low = s => s.toLocaleLowerCase('tr-TR'), bad = []; let n = 0, ends = 0;
@@ -10,7 +11,10 @@ const say = (w, m) => bad.push(w + ': ' + m), known = new Set(W.map(low));
 const right = st => { const s = low(st).replace(/[’']/g, ''), v = [...s].reverse().find(c => 'aıoueiöüâîû'.includes(c)); return ('fstkçşhp'.includes(s.slice(-1)) ? 't' : 'd') + (s === 'saat' ? 'e' : 'aıouâû'.includes(v) ? 'a' : 'e'); };
 const HI = { a: 'ı', ı: 'ı', o: 'u', u: 'u', e: 'i', i: 'i', ö: 'ü', ü: 'ü' }, ODD = { saat: 'e', rol: 'e' };
 /* The regular form of an ending like the given one: -DA, -lAr, mI, -lI, -(y)Im */
-const want = (st, a) => { const s = low(st).replace(/[’']/g, ''), v = [...s].reverse().find(c => HI[c]); a = low(a).replace(/^[-’']/, ''); if (/^[dt][ae]$/.test(a)) return right(st); return a.replace(/[ae]/g, ODD[s] || ('aıou'.includes(v) ? 'a' : 'e')).replace(/[ıiuü]/g, HI[v]); };
+const want = (st, a) => { const s = low(st).replace(/[’']/g, ''), v = [...s].reverse().find(c => HI[c]); a = low(a).replace(/^[-’']/, ''); let p = ODD[s] === 'e' ? 'e' : v, out = '';
+  if (/^[dt]/.test(a)) a = ('fstkçşhp'.includes(s.slice(-1)) ? 't' : 'd') + a.slice(1);
+  if (/^[yns][aeıiuü]/.test(a) && !'aeıioöuü'.includes(s.slice(-1)) && !/^s[ıiuü]n/.test(a)) a = a.slice(1);
+  for (const c of a) { let x = c; if ('ae'.includes(c)) x = 'aıou'.includes(p) ? 'a' : 'e'; else if ('ıiuü'.includes(c)) x = HI[p]; if ('aeıioöuü'.includes(x)) p = x; out += x; } return out; };
 const skip = /^(ada|oda|orada|sade|hata|pasta|orta|harita|usta|hafta|da|de|adet|bir de)$/;
 const turkish = (w, s) => { (s.match(/[\p{L}’]+/gu) || []).forEach(t => { const m = low(t).match(/^(.{2,}?)(’)?([dt][ae])$/u); if (!m || skip.test(low(t))) return; if (!known.has(m[1]) && !m[2] && !/^(bura|ora|şura|nere|kim|katt?|buzdolabın|cumartesi|beş|iki)$/.test(m[1])) return; ends++; if (m[3] !== right(m[1])) say(w, `ending in “${t}” should be -${right(m[1])}`); }); };
 const both = (w, a, b) => { if (!a || !b) say(w, 'one language is missing'); if (/[\u0600-\u06ff]/.test(a || '')) say(w, 'Arabic in the English text'); if (b && !/[\u0600-\u06ff]/.test(b)) say(w, 'no Arabic: ' + b); };
