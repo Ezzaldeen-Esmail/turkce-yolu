@@ -64,6 +64,9 @@
   /* What is wrong with this ending: the vowel, the consonant or both. Works for endings with a/e and with ı/i/u/ü (-DA, -lAr, mI, -lI). */
   Q.ending = function (stem, given, right) {
     const s = Q.stem(stem), show = String(stem).replace(/[’'?.!,]/g, ''), cut = x => TY.lower(x).replace(/^[-’']/, ''), g = cut(given), r = cut(right), v = lastVowel(s), end = s.slice(-1), out = [];
+    /* a vowel too many or too few at the start of the ending: arabaım, evm */
+    const sv = y => VOW.includes(y[0]), core = y => (sv(y) ? y.slice(1) : y).replace(new RegExp('[' + VOW + ']', 'g'), '*');
+    if (g && r && sv(g) !== sv(r) && core(g) === core(r)) return [sv(r) ? [`“${show}” ends in a consonant, so the ending needs its first vowel: ${r[0]}.`, `تنتهي \u200e“${show}”\u200e بحرف ساكن، فتحتاج اللاحقة إلى حركتها الأولى: ${r[0]}.`] : [`“${show}” already ends in a vowel, so the first vowel of the ending falls away.`, `تنتهي \u200e“${show}”\u200e بحركة أصلًا، فتسقط الحركة الأولى من اللاحقة.`]];
     /* a linking letter too many or too few: okulya, araba-a */
     const buf = x => (/^[yns](?=[aeıiuü])/.test(x) ? x[0] : ''), bg = buf(g), br = buf(r); let g1 = g, r1 = r;
     if (bg !== br && g.slice(bg.length).length === r.slice(br.length).length) { out.push(br ? [`“${show}” ends in a vowel. Two vowels cannot meet, so ${br} stands between them.`, `تنتهي \u200e“${show}”\u200e بحركة. لا تلتقي حركتان، لذلك نضع ${br} بينهما.`] : [`“${show}” ends in a consonant, so no ${bg} is needed.`, `تنتهي \u200e“${show}”\u200e بحرف ساكن، فلا حاجة إلى ${bg}.`]); g1 = g.slice(bg.length); r1 = r.slice(br.length); }
