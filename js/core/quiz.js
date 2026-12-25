@@ -114,14 +114,14 @@
   /* cfg: { title, items, exam, back, done(result), sections } */
   Q.run = function (host, cfg) {
     const qs = cfg.items.filter(Boolean).slice(), n = qs.length;
-    const res = qs.map(() => null); let i = 0, tries = 0, locked = false, state = null, hints = 0;
+    const res = qs.map(() => null), rate = cfg.dry ? 0 : TY.game.round(cfg.title); let i = 0, tries = 0, locked = false, state = null, hints = 0;
     if (!n) { host.innerHTML = `<p class="empty">${u('There are no questions here yet. Choose a wider selection.', 'لا توجد أسئلة هنا بعد. وسّع الاختيار.')}</p>`; return; }
 
     function show() {
-      const q = qs[i], pos = qs.slice(0, i + 1).filter(y => !y.bonus).length; tries = 0; hints = 0; locked = false; TY.speech.stop();
+      const q = qs[i], pos = qs.slice(0, i + 1).filter(y => !y.bonus).length; tries = 0; hints = 0; locked = false; TY.speech.stop(); q.t0 = Date.now(); q.f = rate;
       const task = q.task || (q.type === 'order' ? ['Put the words in order', 'رتّب الكلمات'] : q.type === 'match' ? null : q.kind === 'tf' ? ['True or false?', 'صحيح أم خطأ؟'] : ['Choose the right answer', 'اختر الإجابة الصحيحة']);
       host.innerHTML = `<section class="quiz" aria-live="polite">
-        <header class="qhead"><span>${esc(cfg.title)}</span><span class="num">${q.bonus ? u('Extra question', 'سؤال إضافي') : `${pos} / ${n}`}</span></header>${TY.bar(TY.pct(q.bonus ? pos : pos - 1, n), u('Progress', 'التقدم'))}
+        <header class="qhead"><span>${esc(cfg.title)}</span><span class="num">${q.bonus ? u('Extra question', 'سؤال إضافي') : `${pos + (cfg.from || 0)} / ${cfg.of || n}`}</span></header>${TY.bar(TY.pct((q.bonus ? pos : pos - 1) + (cfg.from || 0), cfg.of || n), u('Progress', 'التقدم'))}
         ${q.context || ''}
         <div class="qbody">${task ? `<div class="task">${TY.m(task[0], task[1])}</div>` : ''}
           ${q.prompt ? `<div class="prompt">${q.prompt}${q.speak && !cfg.exam && q.kind !== 'mc' ? TY.say(q.speak) : ''}</div>` : ''}
@@ -130,6 +130,7 @@
         <div class="fb" hidden></div>
         <div class="row end qact">${cfg.coach && hintsOf(q).length ? `<button type="button" class="btn ghost hintb" data-a="hint">${u('Hint', 'تلميح')}</button>` : ''}<button type="button" class="btn ghost" data-a="skip">${cfg.exam ? u('Leave empty', 'اتركه فارغًا') : u('Show the answer', 'أظهر الإجابة')}</button><button type="button" class="btn" data-a="check" disabled>${cfg.exam ? u('Next', 'التالي') : u('Check', 'تحقّق')}</button></div></section>`;
       ({ choice, text, order, match })[q.type](q, host.querySelector('.ansarea'));
+      if (cfg.onShow) cfg.onShow(host, q);
       const f = host.querySelector('.ansarea input'); if (f && matchMedia('(hover:hover)').matches) f.focus();
     }
     /* Hints ask a question back; they never contain the answer. */
@@ -190,7 +191,7 @@
       if (res[i]) return;
       res[i] = { ok, given: given(q), q };
       if (q.type === 'match' && q.pairs[0][2]) q.pairs.forEach((p, j) => TY.store.gradeWord(p[2], ok || !(state && state.wrong && state.wrong.has(j)) && !!state));
-      TY.store.answer(q.ref, ok);
+      TY.store.answer(q.ref, ok, q);
       if (ok) TY.store.gotRight(Q.key(q)); else note(q);
     }
     function note(q) {
@@ -226,7 +227,7 @@
       if (a === 'hint') { const hs = hintsOf(q), x = hs[Math.min(hints++, hs.length - 1)]; q.helped = true; feedback('hint', `<strong>${u('Think about this', 'فكّر في هذا')}</strong>${TY.p(x[0], x[1])}`); if (hints >= hs.length) b.disabled = true; return; }
       if (a === 'retry') { cfg = Object.assign({}, cfg, { items: res.filter(r => !r.ok).map(r => r.q), exam: false, retry: true }); return Q.run(host, cfg); }
       if (a === 'again') return cfg.again();
-      if (cfg.exam) { if (a === 'skip') state = q.type === 'choice' ? null : q.type === 'match' ? { wrong: new Set(q.pairs.map((p, j) => j)) } : ''; res[i] = { ok: a === 'check' && judge(q) === 'ok', given: given(q), q }; return next(); }
+      if (cfg.exam) { if (a === 'skip') state = q.type === 'choice' ? null : q.type === 'match' ? { wrong: new Set(q.pairs.map((p, j) => j)) } : ''; res[i] = { ok: a === 'check' && judge(q) === 'ok', given: given(q), q }; q.ms = Date.now() - q.t0; return next(); }
       if (a === 'skip') { if (q.type === 'match') state = null; else if (q.type === 'choice') state = null; record(q, false); return finish(q, false, true); }
       if (a === 'check') {
         const r = judge(q);
@@ -244,7 +245,8 @@
     function end() {
       TY.speech.stop(); const extra = res.filter((r, j) => qs[j].bonus && r && r.ok).length, asked = qs.filter(y => y.bonus).length;
       for (let j = qs.length - 1; j >= 0; j--) if (qs[j].bonus) { qs.splice(j, 1); res.splice(j, 1); }
-      if (cfg.exam) res.forEach(r => { if (r.q.type === 'match' && r.q.pairs[0][2]) r.q.pairs.forEach(p => TY.store.gradeWord(p[2], r.ok)); TY.store.answer(r.q.ref, r.ok); if (r.ok) TY.store.gotRight(Q.key(r.q)); else if (r.q.type !== 'match') TY.store.missed(Q.key(r.q), { t: (r.q.ref || {}).grammar, w: (r.q.ref || {}).word, it: (r.q.ref || {}).word ? undefined : r.q.raw, g: '' }); });
+      if (cfg.dry) return cfg.done({ n, ok: res.filter(r => r.ok).length, res });
+      if (cfg.exam) res.forEach(r => { if (r.q.type === 'match' && r.q.pairs[0][2]) r.q.pairs.forEach(p => TY.store.gradeWord(p[2], r.ok)); TY.store.answer(r.q.ref, r.ok, r.q); if (r.ok) TY.store.gotRight(Q.key(r.q)); else if (r.q.type !== 'match') TY.store.missed(Q.key(r.q), { t: (r.q.ref || {}).grammar, w: (r.q.ref || {}).word, it: (r.q.ref || {}).word ? undefined : r.q.raw, g: '' }); });
       if (!cfg.retry) { const by = {}; res.forEach(r => { const t = r.q.ref && r.q.ref.grammar; if (t) { by[t] = by[t] || [0, 0]; by[t][1]++; if (r.ok) by[t][0]++; } }); Object.keys(by).forEach(t => TY.store.reviewGrammar(t, by[t][0], by[t][1])); }
       const ok = res.filter(r => r.ok).length, pct = TY.pct(ok, n), result = { ok, n, pct, res }, bad = res.filter(r => !r.ok);
       if (!cfg.retry && cfg.done) cfg.done(result);
@@ -254,12 +256,12 @@
       if (cfg.exam) { const g = {}; res.forEach(r => { const s = r.q.section; if (s) { g[s] = g[s] || [0, 0]; g[s][1]++; if (r.ok) g[s][0]++; } }); if (Object.keys(g).length > 1) sec = `<div class="secs">${Object.keys(g).map(s => `<div><span>${esc(s)}</span>${TY.bar(TY.pct(g[s][0], g[s][1]), s)}<span class="num">${g[s][0]} / ${g[s][1]}</span></div>`).join('')}</div>`; }
       host.innerHTML = `<section class="quiz result"><h2>${esc(cfg.title)}</h2>
         <p class="score"><b class="num">${pct}%</b> <span>${u(`${ok} of ${n} correct${cfg.exam ? '' : ' on the first try'}`, `${ok} من ${n} صحيحة${cfg.exam ? '' : ' من المحاولة الأولى'}`)}</span></p>
-        ${cfg.exam ? `<p class="${pct >= 60 ? 'pass' : 'fail'}">${pct >= 60 ? u('Passed. The pass mark is 60%.', 'ناجح. علامة النجاح 60%.') : u('Not passed yet. The pass mark is 60%.', 'لم تنجح بعد. علامة النجاح 60%.')}</p>` : ''}${sec}
+        ${cfg.exam ? `<p class="${pct >= (cfg.pass || 60) ? 'pass' : 'fail'}">${pct >= (cfg.pass || 60) ? u(`Passed. The pass mark is ${cfg.pass || 60}%.`, `ناجح. علامة النجاح ${cfg.pass || 60}%.`) : u(`Not passed yet. The pass mark is ${cfg.pass || 60}%.`, `لم تنجح بعد. علامة النجاح ${cfg.pass || 60}%.`)}</p>` : ''}${sec}
         ${asked ? `<p>${u(`Extra questions after mistakes: ${extra} of ${asked} right.`, `الأسئلة الإضافية بعد الأخطاء: ${extra} من ${asked} صحيحة.`)}</p>` : ''}${cfg.verdict ? cfg.verdict(result) : ''}
         ${weak.length ? `<h3>${u('Study these next', 'ادرس هذه النقاط')}</h3><ul class="links">${weak.map(t => `<li><a href="#grammar-${t}">${TY.t(TY.grammarById[t].title)}</a> <span class="mut">${u(TY.grammarById[t].en, TY.grammarById[t].ar)}</span></li>`).join('')}</ul>` : ''}
         ${bad.length ? `<h3>${u('Answers to review', 'إجابات للمراجعة')}</h3><ol class="review">${bad.map(r => `<li><div class="prompt sm">${r.q.prompt || r.q.options.join(' / ')}</div>${r.given ? `<p class="was"><span class="mut">${u('You wrote: ', 'كتبت: ')}</span>${r.given}</p>` : ''}${right(r.q) ? `<p class="tr"><span class="mut">${u('Answer: ', 'الإجابة: ')}</span>${right(r.q)}</p>` : `<ul>${r.q.pairs.map(p => `<li>${p[0]} = ${p[1]}</li>`).join('')}</ul>`}${(r.q.said || []).map(s => TY.p(s[0], s[1])).join('') || (r.q.why && r.q.why[0] ? TY.p(r.q.why[0], r.q.why[1]) : '')}</li>`).join('')}</ol>${cfg.exam ? '' : `<p class="mut">${u('These are now in your mistake notebook. They come back tomorrow.', 'هذه الآن في دفتر أخطائك، وستعود غدًا.')} <a href="#mistakes">${u('Open the notebook', 'افتح الدفتر')}</a></p>`}` : `<p>${u('Everything was right.', 'كل الإجابات صحيحة.')}</p>`}
         <div class="row">${bad.length ? `<button type="button" class="btn" data-a="retry">${u('Practise the mistakes', 'تدرّب على الأخطاء')}</button>` : ''}${cfg.again ? `<button type="button" class="btn ${bad.length ? 'ghost' : ''}" data-a="again">${u('New questions', 'أسئلة جديدة')}</button>` : ''}${cfg.back ? `<a class="btn ghost" href="${cfg.back[0]}">${cfg.back[1]}</a>` : ''}</div></section>`;
-      host.scrollIntoView({ block: 'start' });
+      host.scrollIntoView({ block: 'start' }); if (!cfg.retry) TY.game.check();
     }
     show();
   };

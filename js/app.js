@@ -5,7 +5,7 @@
   TY.site = {
     links: [['YouTube', 'https://www.youtube.com/@Python-ezz'], ['GitHub', 'https://github.com/Ezzaldeen-Esmail'], ['LinkedIn', 'https://www.linkedin.com/in/ezzaldeen-esmail-3836b0258/'], ['ResearchGate', 'https://www.researchgate.net/profile/Ezzaldeen-Esmail-3'], ['Instagram', 'https://www.instagram.com/python_reference']]
   };
-  const NAV = [['home', 'home', 'Dashboard', 'الرئيسية'], ['path', 'path', 'Learning path', 'مسار التعلم'], null, ['vocab', 'cards', 'Vocabulary', 'المفردات'], ['grammar', 'grammar', 'Grammar', 'القواعد'], ['reading', 'book', 'Reading', 'القراءة'], ['listening', 'ear', 'Listening', 'الاستماع'], ['speaking', 'talk', 'Speaking', 'التحدث'], ['writing', 'pen', 'Writing', 'الكتابة'], null, ['life', 'life', 'Real life', 'مواقف واقعية'], ['practice', 'practice', 'Practice', 'التدريب'], ['mistakes', 'again', 'Mistake notebook', 'دفتر الأخطاء'], ['exams', 'exam', 'Exams', 'الامتحانات'], ['options', 'options', 'Options', 'الخيارات']];
+  const NAV = [['home', 'home', 'Dashboard', 'الرئيسية'], ['path', 'path', 'Learning path', 'مسار التعلم'], null, ['vocab', 'cards', 'Vocabulary', 'المفردات'], ['grammar', 'grammar', 'Grammar', 'القواعد'], ['reading', 'book', 'Reading', 'القراءة'], ['listening', 'ear', 'Listening', 'الاستماع'], ['speaking', 'talk', 'Speaking', 'التحدث'], ['writing', 'pen', 'Writing', 'الكتابة'], null, ['life', 'life', 'Real life', 'مواقف واقعية'], ['play', 'play2', 'Games', 'الألعاب'], ['practice', 'practice', 'Practice', 'التدريب'], ['mistakes', 'again', 'Mistake notebook', 'دفتر الأخطاء'], ['exams', 'exam', 'Exams', 'الامتحانات'], ['options', 'options', 'Options', 'الخيارات']];
 
   const dark = () => { const t = S.data.set.theme; return t === 'dark' || (t === 'auto' && (document.documentElement.dataset.theme0 ? document.documentElement.dataset.theme0 === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches)); };
   TY.applySettings = function () { const r = document.documentElement; r.dataset.theme = dark() ? 'dark' : 'light'; r.dataset.meaning = S.data.set.meaning; r.lang = S.data.set.meaning === 'ar' ? 'ar' : 'en'; r.dir = S.data.set.meaning === 'ar' ? 'rtl' : 'ltr'; const b = $('#theme'); if (b) b.innerHTML = TY.icon(dark() ? 'sun' : 'moon'); };
@@ -23,9 +23,9 @@
   };
   let name = '';
   function mark() {
-    document.querySelectorAll('#side [data-n]').forEach(a => { if (a.dataset.n === (name === 'lesson' ? 'path' : name)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    document.querySelectorAll('#side [data-n]').forEach(a => { if (a.dataset.n === (name === 'lesson' || name === 'check' ? 'path' : name === 'daily' ? 'home' : name === 'place' ? 'exams' : name)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     const d = S.due().length, e = $('#due'); if (e) { e.textContent = d || ''; e.title = u('words due today', 'كلمات للمراجعة اليوم'); }
-    const s = S.streak(); $('#streak').innerHTML = s ? TY.icon('flame') + `<b class="num">${s}</b><span>${u(s === 1 ? 'day' : 'days', 'يوم')}</span>` : ''; $('#streak').title = u('Days in a row with practice', 'أيام متتالية من التدريب');
+    const s = S.streak(); $('#streak').innerHTML = s ? TY.icon('flame') + `<b class="num">${s}</b><span>${u(s === 1 ? 'day' : 'days', 'يوم')}</span>` : ''; $('#streak').title = u('Study days in a row. One rest day a week does not break it', 'أيام دراسة متتالية. يوم راحة واحد في الأسبوع لا يقطعها');
   }
 
   /* Routes are plain hashes: #lesson-a1-2b-words, #grammar-a1-loc */
@@ -35,7 +35,7 @@
     const old = $('#view'), el = document.createElement('div'); el.id = 'view'; el.className = 'v-' + name; old.replaceWith(el);
     try { TY.views[name](el, name === p[0] ? p.slice(1).map(decodeURIComponent) : []); }
     catch (e) { console.error(e); el.innerHTML = `<p class="empty">${u('This page could not be opened.', 'تعذّر فتح هذه الصفحة.')} <a href="#home">${u('Go to the dashboard', 'إلى الرئيسية')}</a></p>`; }
-    mark();
+    mark(); TY.game.check();
     const h = el.querySelector('h1,h2'); document.title = (h && name !== 'home' ? h.textContent.trim().slice(0, 50) + ' | ' : '') + 'Türkçe Yolu';
   };
   const drawer = on => { document.body.classList.toggle('open', on); $('#menu').setAttribute('aria-expanded', on); };

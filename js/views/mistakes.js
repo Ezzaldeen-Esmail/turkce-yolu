@@ -2,6 +2,7 @@
 (function () {
   const TY = window.TY, u = TY.u, S = TY.store, Q = TY.quiz, V = TY.views;
   const make = k => { const o = S.data.miss[k]; if (o.w) { const w = TY.wordByKey[o.w]; return w ? TY.sample([Q.meaning(w), Q.type(w)], 1)[0] : null; } return o.it ? Q.from(o.it, { grammar: o.t }) : null; };
+  Q.fromMiss = make;
   const text = o => { if (o.w) { const w = TY.wordByKey[o.w]; return w ? [w.tr, w.en, w.ar] : null; } const i = o.it; if (!i) return null; return { pick: [i[2]], tr: [i[3], i[1], i[2]], fix: [i[2]], do: [i[4]], order: [i[1], i[2], i[3]], build: [i[2]], suf: [String(i[1]).replace('___', i[2])], fill: [String(i[1]).replace('___', String(i[2]).split('|')[0])], mc: [Array.isArray(i[2] && i[2][i[3]]) ? i[1] : String(i[1]).includes('___') ? i[1].replace('___', i[2][i[3]]) : i[1] + ' ' + i[2][i[3]]] }[i[0]] || [String(i[1])]; };
 
   V.mistakes = function (el, args) {

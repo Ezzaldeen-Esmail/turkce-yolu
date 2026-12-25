@@ -54,6 +54,7 @@ assets/               logo and the Rubik font
 ## Full lessons, real life, mistakes
 - `data/<level>/plus-*.js` hold the full lessons: all 108, 18 in each of A1, A2, B1 and B2 and 36 in C1. Check your work with `node tools/check-lesson.js` and `node tools/check-models.js`. How to change or add one: `docs/LESSON-TEMPLATE.md`.
 - `data/life/` holds the 18 real-life situations: twelve for everyday life, three harder ones for B2 and three formal ones for C1. How reviews and the mistake notebook work: `docs/REVIEW-SYSTEM.md`.
+- `data/play/` and `js/games/` hold the games; points, stars, tests and the city story: `docs/GAMES.md`. Check them with `node tools/check-games.js`.
 - `node tools/check-lesson.js` checks full lessons and situations. `node tools/audit.js` measures all lessons and writes `docs/lesson-audit.csv`.
 
 ## Progress

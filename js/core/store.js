@@ -1,7 +1,7 @@
 /* Progress. Everything lives in this browser (localStorage); nothing is sent anywhere. */
 (function () {
   const TY = window.TY, KEY = 'turkceyolu.v1';
-  const fresh = () => ({ v: 1, lessons: {}, words: {}, gram: {}, texts: {}, exams: [], days: {}, log: [], marks: {}, writing: {}, miss: {}, solved: 0, set: { theme: 'auto', meaning: 'both', tr: 'show', goal: 20, rate: 0.85, level: 'a1' } });
+  const fresh = () => ({ v: 1, lessons: {}, words: {}, gram: {}, texts: {}, exams: [], days: {}, log: [], marks: {}, writing: {}, miss: {}, solved: 0, play: { pts: 0, day: '', seen: {}, rounds: {}, daily: '', best: {}, n: {}, badges: {}, check: {}, rate: {}, story: {}, text: 0, onDue: 0, from: '' }, set: { theme: 'auto', meaning: 'both', tr: 'show', goal: 20, rate: 0.85, level: 'a1', game: true, week: 5, sound: false, timer: false } });
   const S = TY.store = { data: fresh(), saved: true };
 
   S.load = function () {
@@ -12,13 +12,16 @@
     if (!d || typeof d !== 'object' || d.v !== 1) throw new Error('format');
     Object.keys(f).forEach(k => {
       if (d[k] === undefined || typeof d[k] !== typeof f[k] || Array.isArray(d[k]) !== Array.isArray(f[k])) return;
-      f[k] = k === 'set' ? Object.assign(f.set, d.set) : d[k];
+      f[k] = k === 'set' || k === 'play' ? Object.assign(f[k], d[k]) : d[k];
     });
+    /* Progress from before the games: one point for every right answer so far. */
+    if (!d.play) f.play.pts = Object.values(f.days).reduce((a, x) => a + (x.c || 0), 0);
     const s = f.set, one = (v, list, def) => (list.includes(v) ? v : def);
     s.theme = one(s.theme, ['auto', 'light', 'dark'], 'auto');
     s.meaning = one(s.meaning, ['both', 'en', 'ar'], 'both');
     s.tr = one(s.tr, ['show', 'tap', 'hide'], 'show');
     s.goal = one(s.goal, [10, 20, 40, 60], 20);
+    s.week = one(s.week, [3, 5, 7], 5);
     s.rate = one(s.rate, [0.6, 0.85, 1], 0.85);
     return f;
   }
@@ -34,12 +37,18 @@
   S.today = () => S.data.days[TY.day()] || { a: 0, c: 0, s: 0, w: 0, l: 0 };
   S.tick = sec => { today().s += sec; S.save(); };
   S.log = (type, ref, extra) => { S.data.log.unshift({ type, ref, extra, ts: Date.now() }); S.data.log.length = Math.min(S.data.log.length, 60); S.save(); };
+  /* Days of study in a row. One missed day in any seven is a rest day: it does not count, and it does not break the row. */
+  const active = d => !!(S.data.days[d] && S.data.days[d].a > 0);
   S.streak = () => {
-    const active = d => S.data.days[d] && S.data.days[d].a > 0;
-    let n = 0, i = active(TY.day()) ? 0 : 1;
-    while (active(TY.addDays(-i))) { n++; i++; }
-    return n;
+    let n = 0, i = active(TY.day()) ? 0 : 1, rest = -99;
+    for (;; i++) {
+      if (active(TY.addDays(-i))) n++;
+      else if (i - rest >= 7 && active(TY.addDays(-i - 1))) rest = i;
+      else return n;
+    }
   };
+  /* Study days in this week, Monday to Sunday. */
+  S.week = () => { const w = (new Date().getDay() + 6) % 7; return Array.from({ length: 7 }, (_, i) => (i > w ? null : active(TY.addDays(i - w)))); };
 
   /* Spaced repetition (docs/REVIEW-SYSTEM.md). Each word and each grammar point has its own interval (iv, days) and ease.
      Right on the due day: 1 day, then 3, then interval x ease. Wrong: back to 1 day, and the ease drops, so hard items return more often.
@@ -110,12 +119,14 @@
   S.gotRight = key => {
     const o = key && S.data.miss[key]; if (!o || o.due > TY.day()) return;
     if (++o.ok >= 3) { delete S.data.miss[key]; S.data.solved++; } else o.due = TY.addDays(AGAIN[o.ok]);
-    S.save();
+    S.save(); TY.game.bonus(4);
   };
   S.dueMiss = () => Object.keys(S.data.miss).filter(k => S.data.miss[k].due <= TY.day());
 
-  S.answer = function (ref, ok) {
-    const d = today(); d.a++; if (ok) d.c++;
+  /* q (optional): the question, so that points can follow what was done. */
+  S.answer = function (ref, ok, q) {
+    const d = today(), w = ref && ref.word && S.data.words[ref.word], due = !!(w && w.box && w.due <= TY.day()); d.a++; if (ok) d.c++;
+    if (ok && q) TY.game.earn(q, due);
     if (ref && ref.word) S.gradeWord(ref.word, ok);
     if (ref && ref.grammar) S.gradeGrammar(ref.grammar, ok);
     S.save();
@@ -125,6 +136,8 @@
   S.lesson = id => S.data.lessons[id] || {};
   S.touchLesson = id => { const l = S.data.lessons[id] = S.data.lessons[id] || { parts: {} }; l.ts = Date.now(); S.save(); };
   S.part = (id, part) => { S.touchLesson(id); const p = S.data.lessons[id].parts; if (!p[part]) { p[part] = Date.now(); S.save(); } };
+  /* Opened by the learner, or placed behind the starting point that the placement test suggested. */
+  S.opened = id => { if (S.lesson(id).ts) return true; const f = S.data.play.from; if (!f) return false; const all = TY.allLessons().map(l => l.id); return all.indexOf(id) < all.indexOf(f); };
   S.isDone = id => !!S.lesson(id).done;
   S.setDone = (id, on) => {
     S.touchLesson(id); const l = S.data.lessons[id];
@@ -140,9 +153,12 @@
     const steps = [['learn', !!(p.start && p.grammar && p.words)], ['understand', b('guided') >= 70], ['practise', b('practice') >= 70], ['apply', used >= 3], ['test', b('test') >= 75], ['keep', tags.length > 0 && tags.every(t => (S.data.gram[t] || {}).iv >= 3)]];
     return { steps, n: steps.filter(s => s[1]).length, mastered: steps.every(s => s[1]), used };
   };
+  /* Stars: 1 finished, 2 test passed with 75%, 3 every rule still right on a later day. */
+  S.stars = id => { if (!S.isDone(id)) return 0; if ((S.best(id, 'test') || 0) < 75) return 1; const t = TY.lessonGrammar(id); return t.length && t.every(g => (S.data.gram[g.id] || {}).iv >= 3) ? 3 : 2; };
+  S.unitStars = (lv, n) => { const ls = TY.level(lv).lessons.filter(l => TY.unitOf(l.id) === n); if (!ls.every(l => S.isDone(l.id))) return 0; const c = S.data.play.check[lv + '-' + n]; return !c || c.best < 75 ? 1 : ls.every(l => S.stars(l.id) === 3) ? 3 : 2; };
   S.levelDone = lv => lv.lessons.filter(l => S.isDone(l.id)).length;
   /* The level being studied comes first, then later levels, then anything skipped. */
-  S.nextLesson = () => { const all = TY.readyLessons(), open = l => !S.isDone(l.id), i = all.findIndex(l => l.id.startsWith(S.data.set.level + '-')); return all.slice(Math.max(0, i)).find(open) || all.find(open); };
+  S.nextLesson = () => { const all = TY.readyLessons(), open = l => !S.isDone(l.id), fr = S.data.play.from, i = fr && fr.startsWith(S.data.set.level + '-') ? all.findIndex(l => l.id === fr) : all.findIndex(l => l.id.startsWith(S.data.set.level + '-')); return all.slice(Math.max(0, i)).find(open) || all.find(open); };
 
   /* Reading and listening scores, exams, bookmarks */
   S.text = (kind, id) => S.data.texts[kind + ':' + id];
