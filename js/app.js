@@ -30,7 +30,7 @@
 
   /* Routes are plain hashes: #lesson-a1-2b-words, #grammar-a1-loc */
   TY.render = function () {
-    const p = (location.hash.slice(1) || 'home').split('-'); name = Object.hasOwn(TY.views, p[0]) ? p[0] : 'home';
+    const p = (location.hash.slice(1) || 'home').split('-'); name = Object.prototype.hasOwnProperty.call(TY.views, p[0]) ? p[0] : 'home';
     TY.speech.stop(); document.querySelectorAll('dialog').forEach(d => d.close());
     const old = $('#view'), el = document.createElement('div'); el.id = 'view'; el.className = 'in v-' + name; old.replaceWith(el);
     const args = name === p[0] ? p.slice(1).map(x => { try { return decodeURIComponent(x); } catch (e) { return x; } }) : [], files = TY.wants(name, args);
