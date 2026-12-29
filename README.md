@@ -29,6 +29,12 @@ Unzip the folder and double-click `index.html`.
 
 All paths are relative, so any repository name works. If the page stays empty, check that the `data`, `js`, `css` and `assets` folders were uploaded too.
 
+## Before every upload
+
+Run `node tools/version.js`. It puts a new number on every file link, so that nobody sees a new page with old scripts. Without Node, change the number after `?v=` everywhere in `index.html` by hand.
+
+The site loads the words, grammar and lessons first. Long exercise files, exams, conversations and games follow when a page needs them (`TY.wants` in `js/core/registry.js`).
+
 ## Folders
 
 ```
@@ -40,7 +46,7 @@ js/views/             one file per group of pages
 js/app.js             navigation, name, links, start-up
 data/curriculum.js    all 108 lessons, A1 to C1
 data/a1/ … data/c1/   lessons, words and exam material of each level
-assets/               logo and the Rubik font
+assets/               logo, share picture, and the fonts Inter and IBM Plex Sans Arabic
 ```
 
 ## Common changes
@@ -73,4 +79,4 @@ All readings, dialogues, example sentences, explanations, exercises and exams we
 
 The content has not yet been checked by a Turkish teacher. Please report mistakes.
 
-Font: Rubik, SIL Open Font License (`assets/fonts/OFL-LICENSE.txt`).
+Fonts: Inter and IBM Plex Sans Arabic, SIL Open Font License (`assets/fonts/OFL-LICENSE.txt`). Apple devices show their own system font.

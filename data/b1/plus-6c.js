@@ -42,7 +42,7 @@ rules: [
   { h: ['Three ways to say “since / for”', 'ثلاث طرق لـ «منذ»'],
     p: [['iki yıldır (for two years) · 2023’ten beri (since a date) · geldiğimden beri (since an event).', '‏iki yıldır (منذ سنتين، مدة) · ‏2023’ten beri (منذ تاريخ) · ‏geldiğimden beri (منذ حدث).']],
     pair: [['Üç yıldır burada yaşıyorum.', 'I’ve lived here for three years.', 'أعيش هنا منذ ثلاث سنوات.'], ['Evlendiğimden beri burada yaşıyorum.', 'I’ve lived here since I got married.', 'أعيش هنا منذ تزوجت.']],
-    check: [['mc', 'Üç ay___ Türkçe öğreniyorum.', ['dır', 'dan beri', 'dığından beri'], 0, 'A length of time: -dır.', 'مدة زمنية: ‎-dır.', { skill: 'since', no: { 'dan beri': ['beri wants a starting point: marttan beri.', '‏beri تطلب نقطة بداية: ‏marttan beri.'], 'dığından beri': ['ay is not a verb.', '‏ay ليست فعلًا.'] } }]] }
+    check: [['mc', 'Üç ay___ Türkçe öğreniyorum.', ['dır', 'dan', 'dığından beri'], 0, 'A length of time: -dır. Üç aydan beri is right too.', 'مدة زمنية: ‎-dır. و ‏Üç aydan beri‎ صحيحة أيضًا.', { skill: 'since', no: { 'dan': ['-dan needs beri after it: üç aydan beri.', '‎-dan تحتاج beri بعدها: ‏üç aydan beri.'], 'dığından beri': ['ay is not a verb.', '‏ay ليست فعلًا.'] } }]] }
 ],
 graded: [
   { h: ['1. Since', '1. منذ'], ex: [['Geldiğimden beri her gün çay içiyorum.', 'I’ve drunk tea every day since I came.', 'أشرب الشاي كل يوم منذ أتيت.'], ['Seni tanıdığımdan beri daha çok gülüyorum.', 'I’ve laughed more since I met you.', 'أضحك أكثر منذ عرفتك.'], ['Mezun olalı iki yıl oldu.', 'It’s been two years since I graduated.', 'مضت سنتان منذ تخرجت.']] },
@@ -102,7 +102,7 @@ test: [
   ['mc', 'Ben araba ___ beri otobüse binmedim.', ['aldığımdan', 'aldıktan', 'alınca'], 0, 'al-dığ-ım-dan.', 'al-dığ-ım-dan.', { skill: 'since' }],
   ['suf', 'Okula başla___ dört yıl oldu.', 'yalı', ['yalı', 'yeli', 'alı', 'dan'], 'başla ends in a: y + alı.', 'تنتهي başla بـ a: ‏y + alı.', { stem: 'başla', skill: 'long', no: { 'dan': ['That is a case for nouns.', 'هذه حالة للأسماء.'] } }],
   ['mc', 'Çocuklar tatile ___ beri ev çok sessiz.', ['gittiklerinden', 'gittiğimizden', 'gitmeden'], 0, 'onlar: -tikleri-n-den.', 'مع onlar: ‏‎-tikleri-n-den.', { skill: 'since' }],
-  ['mc', 'Beş gün___ yağmur yağıyor.', ['dür', 'den beri', 'lük'], 0, 'A length of time: -dür.', 'مدة زمنية: ‎-dür.', { skill: 'since', no: { 'den beri': ['beri needs a starting point.', '‏beri تحتاج نقطة بداية.'] } }],
+  ['mc', 'Beş gün___ yağmur yağıyor.', ['dür', 'den', 'lük'], 0, 'A length of time: -dür. Beş günden beri is right too.', 'مدة زمنية: ‎-dür. و ‏Beş günden beri‎ صحيحة أيضًا.', { skill: 'since', no: { 'den': ['-den needs beri after it: beş günden beri.', '‎-den تحتاج beri بعدها: ‏beş günden beri.'] } }],
   ['fill', 'Ayşe’yle tanıştığım___ beri hiç sıkılmadım.', 'dan', 'from', 'tanıştığım: ı → a.', 'tanıştığım: حركة ı ← ‏a.', { stem: 'tanıştığım', skill: 'since' }],
   ['do', 'Say it with -(y)AlI … oldu', 'قلها بـ ‎-(y)AlI … oldu', 'Altı ay önce işe başladım.', 'İşe başlayalı altı ay oldu.|Ben işe başlayalı altı ay oldu.', 'başla-yalı.', 'başla-yalı.', { skill: 'long' }],
   ['tr', 'It’s been a week since we talked.', 'مضى أسبوع منذ تحدثنا.', 'Konuşalı bir hafta oldu.|Biz konuşalı bir hafta oldu.|Görüşeli bir hafta oldu.', { skill: 'long' }],

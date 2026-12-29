@@ -1,6 +1,6 @@
 /* Türkçe Yolu · registry: one namespace, and the functions that data files call. */
 window.TY = (function () {
-  const TY = { curriculum: [], words: [], wordByKey: {}, grammar: [], grammarById: {}, lessons: {}, exams: {}, build: [], views: {}, plus: {}, scenes: {}, life: [] };
+  const TY = { curriculum: [], words: [], wordByKey: Object.create(null), grammar: [], grammarById: Object.create(null), lessons: Object.create(null), exams: {}, build: [], views: {}, plus: {}, scenes: {}, life: [] };
 
   TY.add = function (level, pack) {
     pack.grammar.forEach(g => { g.level = level; TY.grammar.push(g); TY.grammarById[g.id] = g; });
@@ -42,22 +42,48 @@ window.TY = (function () {
   TY.lessonWords = id => TY.words.filter(w => w.lesson === id);
   TY.lessonGrammar = id => TY.grammar.filter(g => g.lesson === id);
 
-  /* Loads curriculum.js, then every file of every ready level, in order. Plain script tags, so it also works from file:// */
-  TY.load = function (done, fail) {
-    const one = src => new Promise((ok, no) => {
-      const s = document.createElement('script');
-      s.src = src; s.async = false; s.onload = ok; s.onerror = () => no(new Error(src));
-      document.head.appendChild(s);
-    });
-    one('data/curriculum.js')
-      .then(() => Promise.all(TY.ready().flatMap(l => l.files.map(f => one('data/' + l.id + '/' + f + '.js')))))
-      .then(() => one('data/life/index.js')).then(() => Promise.all(TY.life.filter(s => s.ready).map(s => one('data/life/' + s.id + '.js'))))
-      .then(() => {
-        /* Load order must not matter for display order. */
-        const pos = {}; TY.allLessons().forEach((l, i) => { pos[l.id] = i; });
-        TY.grammar.sort((a, b) => pos[a.lesson] - pos[b.lesson]);
-        done();
-      }).catch(fail);
+  /* ---------- Loading ----------
+     Plain script tags, so the site also works from file://. The base (lessons, grammar, words) comes first; the long exercise
+     files, exams, conversations and games come when a page needs them, or quietly afterwards on a good connection. */
+  TY.v = (typeof document === 'undefined' ? '' : (document.currentScript || {}).src || '').split('?v=')[1] || '';
+  const got = {}, here = new Set();
+  TY.file = src => got[src] || (got[src] = new Promise((ok, no) => {
+    const s = document.createElement('script');
+    s.src = src + (TY.v ? '?v=' + TY.v : ''); s.async = false;
+    s.onload = () => { here.add(src); ok(); };
+    s.onerror = () => { delete got[src]; s.remove(); no(new Error(src)); };
+    document.head.appendChild(s);
+  }));
+  TY.need = files => Promise.all(files.map(TY.file));
+  TY.has = files => files.every(f => here.has(f));
+  const extra = f => /^(plus|exam)/.test(f), base = l => l.files.filter(f => !extra(f)).map(f => `data/${l.id}/${f}.js`);
+  const all = () => TY.ready().flatMap(base), plus = id => { const f = 'plus-' + id.split('-')[1]; return TY.level(id.split('-')[0]).files.includes(f) ? [`data/${id.split('-')[0]}/${f}.js`] : []; };
+  const sort = () => { const pos = {}; TY.allLessons().forEach((l, i) => { pos[l.id] = i; }); TY.grammar.sort((a, b) => pos[a.lesson] - pos[b.lesson]); };
+
+  /* The files one page needs. Someone who has only touched A1 can start as soon as A1 is here. */
+  TY.wants = function (name, args) {
+    const early = !/[":](a2|b1|b2|c1)[-:"]/.test(JSON.stringify(TY.store.data)), out = early && (name === 'home' || (name === 'lesson' && args[0] === 'a1')) ? base(TY.level('a1')) : all();
+    const lv = TY.level(args[0]), les = args[0] + '-' + args[1];
+    if (name === 'lesson' && TY.outline(les)) out.push(...plus(les));
+    if (name === 'check' && lv) lv.lessons.filter(l => TY.unitOf(l.id) === +args[1]).forEach(l => out.push(...plus(l.id)));
+    if (name === 'exams' && args[1]) out.push(`data/${(lv && lv.ready ? lv : TY.level(TY.store.data.set.level) || TY.ready()[0]).id}/exam.js`);
+    if (name === 'life' && TY.life.some(s => s.id === args[0] && s.ready)) out.push(`data/life/${args[0]}.js`);
+    if (name === 'play' && args[0] && args[0] !== 'sehir') TY.allLessons().forEach(l => { /* a friend's round can come from any lesson */ if (args[1] || TY.store.opened(l.id)) out.push(...plus(l.id)); });
+    return out;
+  };
+
+  /* first(): enough for the first page. then(): the whole base is here. */
+  TY.load = function (first, then, fail) {
+    TY.need(['data/curriculum.js', 'data/life/index.js']).then(() => {
+      TY.need(base(TY.level('a1'))).then(sort);
+      return first();
+    }).then(() => TY.need(all())).then(() => { sort(); TY.full = true; if (then) then(); }).catch(fail);
+  };
+  /* Everything else, one file at a time while the page is idle. Skipped on slow connections and with data saver on. */
+  TY.loadRest = function () {
+    const c = navigator.connection || {}; if (c.saveData || /2g|3g/.test(c.effectiveType || '')) return;
+    const list = TY.ready().flatMap(l => l.files.filter(extra).map(f => `data/${l.id}/${f}.js`)).concat(TY.life.filter(s => s.ready).map(s => `data/life/${s.id}.js`)), wait = window.requestIdleCallback || (f => setTimeout(f, 60));
+    const next = () => { const f = list.shift(); if (f) TY.file(f).then(() => wait(next), () => {}); else TY.rest = true; }; wait(next);
   };
   return TY;
 })();

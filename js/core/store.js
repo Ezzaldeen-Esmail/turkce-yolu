@@ -2,21 +2,40 @@
 (function () {
   const TY = window.TY, KEY = 'turkceyolu.v1';
   const fresh = () => ({ v: 1, lessons: {}, words: {}, gram: {}, texts: {}, exams: [], days: {}, log: [], marks: {}, writing: {}, miss: {}, solved: 0, play: { pts: 0, day: '', seen: {}, rounds: {}, daily: '', best: {}, n: {}, badges: {}, check: {}, rate: {}, story: {}, text: 0, onDue: 0, from: '' }, set: { theme: 'auto', meaning: 'both', tr: 'show', goal: 20, rate: 0.85, level: 'a1', game: true, week: 5, sound: false, timer: false } });
-  const S = TY.store = { data: fresh(), saved: true };
+  const S = TY.store = { data: fresh(), saved: true, broken: false, KEY };
+  let last = null;
 
   S.load = function () {
-    try { const raw = localStorage.getItem(KEY); if (raw) S.data = merge(JSON.parse(raw)); } catch (e) { S.saved = false; }
+    let raw; try { raw = last = localStorage.getItem(KEY); } catch (e) { S.saved = false; return; }
+    if (!raw) return;
+    try { S.data = merge(JSON.parse(raw)); }
+    catch (e) { S.broken = true; try { localStorage.setItem(KEY + '.broken', raw); } catch (x) { /* nothing more can be done */ } }
   };
+  /* Another tab saved something newer. */
+  S.sync = function () {
+    try { const raw = localStorage.getItem(KEY); if (!raw || raw === last) return false; const n = merge(JSON.parse(raw)); /* The same objects stay in use: an open game holds on to them. */ Object.keys(n).forEach(k => { if (k === 'play' || k === 'set') { Object.keys(S.data[k]).forEach(x => delete S.data[k][x]); Object.assign(S.data[k], n[k]); } else S.data[k] = n[k]; }); last = raw; return true; } catch (e) { return false; }
+  };
+  S.rescue = () => { try { return localStorage.getItem(KEY + '.broken'); } catch (e) { return null; } };
   function merge(d) {
     const f = fresh();
     if (!d || typeof d !== 'object' || d.v !== 1) throw new Error('format');
+    /* A saved copy can come from anywhere. Damaged entries are left out, and no text in it can turn into page code. */
+    const obj = x => !!x && typeof x === 'object', same = (a, b) => typeof a === typeof b && (!obj(b) || (obj(a) && Array.isArray(a) === Array.isArray(b)));
+    const safe = (x, q) => (typeof x === 'string' ? x.replace(q ? /</g : /[<"]/g, '') : Array.isArray(x) ? x.map(y => safe(y, q)) : obj(x) ? Object.fromEntries(Object.entries(x).filter(e => e[0] !== '__proto__').map(e => [e[0].replace(/[<"]/g, ''), safe(e[1], q)])) : x);
+    const ROW = ['lessons', 'words', 'gram', 'miss', 'days', 'texts'];
     Object.keys(f).forEach(k => {
-      if (d[k] === undefined || typeof d[k] !== typeof f[k] || Array.isArray(d[k]) !== Array.isArray(f[k])) return;
-      f[k] = k === 'set' || k === 'play' ? Object.assign(f[k], d[k]) : d[k];
+      if (!same(d[k], f[k])) return;
+      if (k === 'writing') { Object.keys(d[k]).forEach(x => { const t = d[k][x]; if (obj(t) && typeof t.text === 'string') f[k][x.replace(/[<"]/g, '')] = Object.assign({}, t, { checks: Array.isArray(t.checks) ? t.checks : [] }); }); return; }
+      const v = safe(d[k], k === 'miss');
+      if (k === 'set' || k === 'play') Object.keys(v).forEach(x => { if (!(x in f[k]) || same(v[x], f[k][x])) f[k][x] = v[x]; });
+      else if (ROW.includes(k)) Object.keys(v).forEach(x => { if (obj(v[x])) f[k][x] = v[x]; });
+      else f[k] = Array.isArray(v) ? v.filter(obj) : v;
     });
+    Object.values(f.days).forEach(x => ['a', 'c', 's', 'w', 'l'].forEach(n => { x[n] = +x[n] || 0; }));
+    Object.values(f.gram).forEach(g => { g.last = String(g.last || '').replace(/[^01]/g, ''); g.n = +g.n || 0; });
     /* Progress from before the games: one point for every right answer so far. */
     if (!d.play) f.play.pts = Object.values(f.days).reduce((a, x) => a + (x.c || 0), 0);
-    const s = f.set, one = (v, list, def) => (list.includes(v) ? v : def);
+    const s = f.set, one = (v, list, def) => (list.includes(v) ? v : def); s.level = one(s.level, ['a1', 'a2', 'b1', 'b2', 'c1'], 'a1');
     s.theme = one(s.theme, ['auto', 'light', 'dark'], 'auto');
     s.meaning = one(s.meaning, ['both', 'en', 'ar'], 'both');
     s.tr = one(s.tr, ['show', 'tap', 'hide'], 'show');
@@ -26,7 +45,7 @@
     return f;
   }
   S.save = function () {
-    try { localStorage.setItem(KEY, JSON.stringify(S.data)); S.saved = true; } catch (e) { S.saved = false; }
+    try { last = JSON.stringify(S.data); localStorage.setItem(KEY, last); S.saved = true; } catch (e) { S.saved = false; }
   };
   S.export = () => JSON.stringify(S.data);
   S.import = text => { S.data = merge(JSON.parse(text)); S.save(); };

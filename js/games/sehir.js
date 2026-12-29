@@ -8,7 +8,7 @@
       return;
     }
     const total = Object.values(ch.scenes).filter(s => (s.opts && s.opts.length > 1) || s.write).length; let at = 'a', good = 0, n = 0; const slips = [];
-    el.innerHTML = `<section class="quiz arena city"><header class="qhead"><a href="#play-sehir">${TY.t('Şehir Macerası')}</a><span lang="tr">${ch.tr}</span></header><div class="pbar">${TY.bar(0, u('Progress', 'التقدم'))}</div><div class="tale" aria-live="polite"></div><div class="do"></div></section>`;
+    el.innerHTML = `<section class="quiz arena city"><header class="qhead"><a href="#play-sehir">${TY.t('Şehir Macerası')}</a><h1 class="qt" lang="tr">${ch.tr}</h1></header><div class="pbar">${TY.bar(0, u('Progress', 'التقدم'))}</div><div class="tale" aria-live="polite"></div><div class="do"></div></section>`;
     const tale = el.querySelector('.tale'), act = el.querySelector('.do');
     const add = h => { const d = document.createElement('div'); d.innerHTML = h; const x = d.firstElementChild; tale.appendChild(x); return x; };
     const tr = (en, ar) => `<details class="tl"><summary>${u('Translation', 'الترجمة')}</summary>${TY.p(en, ar)}</details>`;

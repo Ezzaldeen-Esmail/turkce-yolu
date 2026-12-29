@@ -3,7 +3,7 @@ TY.enrich('b1-6b', {
 tag: 'b1-inca', min: 100, sittings: 4,
 can: [['Say “when …, …”', 'أن تقول «عندما …، …»'], ['Say “as soon as”', 'أن تقول «ما إن … حتى»'], ['Choose between when, while and after', 'أن تختار بين عندما وأثناء وبعد'], ['Compare generations of a family', 'أن تقارن أجيال العائلة']],
 warm: [
-  ['b1-ken', ['mc', 'Yemek ___ televizyon izlemeyiz.', ['yerken', 'yiyip', 'yemeden'], 0, 'at the same time.', 'في الوقت نفسه.', { no: { 'yiyip': ['That is “eat and then”.', 'هذه «نأكل ثم».'], 'yemeden': ['That is “before eating”.', 'هذه «قبل الأكل».'] } }]],
+  ['b1-ken', ['mc', 'Yemek ___ televizyon izlemeyiz.', ['yerken', 'yiyip', 'yeyken'], 0, 'at the same time.', 'في الوقت نفسه.', { no: { 'yiyip': ['That is “eat and then”.', 'هذه «نأكل ثم».'], 'yeyken': ['After a verb: -(A/I)r + ken, yer-ken.', 'بعد الفعل: ‎-(A/I)r + ken‎، ‏yer-ken.'] } }]],
   ['b1-sart', ['tr', 'If you come home early … (sen)', 'إن أتيت إلى البيت مبكرًا …', 'Eve erken gelirsen']],
   ['b1-istes', ['suf', 'Dün dedem___ dertleştik.', 'le', ['le', 'la', 'i', 'e'], 'dedem: e.', 'dedem: حركة e.', { stem: 'dedem' }]]
 ],

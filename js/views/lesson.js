@@ -4,7 +4,7 @@
   /* Lessons with the full teaching sequence (TY.enrich) have three more steps. All old step links still work. */
   const FULL = [['start', 'Start', 'البداية'], ['grammar', 'The rule', 'القاعدة'], ['words', 'Words', 'الكلمات'], ['practice', 'Practise', 'التدريب'], ...BASE.slice(2), ['review', 'Review', 'المراجعة']];
 
-  TY.table = t => `<div class="tw"><table class="gt" lang="tr" dir="ltr"><thead><tr>${t.head.map(h => `<th>${TY.esc(h)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r => `<tr>${r.map(c => `<td dir="auto">${TY.esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  TY.table = t => `<div class="tw"><table class="gt" lang="tr" dir="ltr"><thead><tr>${t.head.map(h => (h ? `<th scope="col">${TY.esc(h)}</th>` : '<td></td>')).join('')}</tr></thead><tbody>${t.rows.map(r => `<tr>${r.map(c => `<td dir="auto">${TY.esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   TY.grammarBody = g => `${g.text.map(x => TY.p(x[0], x[1])).join('')}${g.tables.map(TY.table).join('')}
     <h3>${u('Examples', 'أمثلة')}</h3><ul class="exs">${g.ex.map(e => `<li><p class="tr">${TY.t(e[0])} ${TY.say(e[0])}</p>${TY.p(e[1], e[2])}</li>`).join('')}</ul>
     ${g.notes.length ? `<h3>${u('Exceptions and notes', 'استثناءات وملاحظات')}</h3>${g.notes.map(x => TY.p(x[0], x[1])).join('')}` : ''}

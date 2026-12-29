@@ -103,7 +103,10 @@
         const id = args[0] + '-' + args[1], L = TY.lessons[id]; if (!L) { location.hash = '#' + name; return; }
         const list = lessons(), n = list[list.findIndex(x => x.o.id === id) + 1];
         el.innerHTML = `<p class="crumb"><a href="#${name}">${u(title[0], title[1])}</a> <a href="#lesson-${id}">${L.level.toUpperCase()} ${TY.outline(id).code}</a></p><div class="bodyx"></div>${n ? `<p class="nextg"><a href="#${name}-${n.o.id}">${u('Next: ', 'التالي: ')}${n.o.code} ${TY.t(get(n.L)[0])}</a></p>` : ''}`;
-        S.touchLesson(id); return open(el.querySelector('.bodyx'), L, id);
+        S.touchLesson(id); open(el.querySelector('.bodyx'), L, id);
+        /* On its own page the text's title is the page heading. */
+        const h = el.querySelector('.bodyx h2'); if (h) { const t = document.createElement('h1'); t.innerHTML = h.innerHTML; h.replaceWith(t); }
+        el.querySelectorAll('.bodyx > article > h3').forEach(x => { const t = document.createElement('h2'); t.className = 'h3'; t.innerHTML = x.innerHTML; x.replaceWith(t); }); return;
       }
       el.innerHTML = `<header class="ph1"><h1>${u(title[0], title[1])}</h1><p>${u(intro[0], intro[1])}</p></header>${TY.ready().map(lv => `<h2>${lv.name}</h2><ul class="glist">${lessons().filter(x => x.L.level === lv.id).map(x => { const g = get(x.L); return `<li><a href="#${name}-${x.o.id}"><span class="code">${x.o.code}</span><span><b>${TY.t(g[0])}</b><span class="mean">${TY.m(g[1], g[2])}</span></span><span class="mut num">${state(x.o.id)}</span></a></li>`; }).join('')}</ul>`).join('')}<p class="mut">${TY.soon()}</p>`;
     };

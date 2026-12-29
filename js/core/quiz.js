@@ -114,6 +114,8 @@
   /* cfg: { title, items, exam, back, done(result), sections } */
   Q.run = function (host, cfg) {
     const qs = cfg.items.filter(Boolean).slice(), n = qs.length;
+    /* The title is the page heading, unless the page already has one outside this box. */
+    const top = document.querySelector('#view h1'), H = top && !host.contains(top) ? 'span' : 'h1', R = H === 'h1' ? 'h1' : 'h2';
     const res = qs.map(() => null), rate = cfg.dry ? 0 : TY.game.round(cfg.title); let i = 0, tries = 0, locked = false, state = null, hints = 0;
     if (!n) { host.innerHTML = `<p class="empty">${u('There are no questions here yet. Choose a wider selection.', 'لا توجد أسئلة هنا بعد. وسّع الاختيار.')}</p>`; return; }
 
@@ -121,7 +123,7 @@
       const q = qs[i], pos = qs.slice(0, i + 1).filter(y => !y.bonus).length; tries = 0; hints = 0; locked = false; TY.speech.stop(); q.t0 = Date.now(); q.f = rate;
       const task = q.task || (q.type === 'order' ? ['Put the words in order', 'رتّب الكلمات'] : q.type === 'match' ? null : q.kind === 'tf' ? ['True or false?', 'صحيح أم خطأ؟'] : ['Choose the right answer', 'اختر الإجابة الصحيحة']);
       host.innerHTML = `<section class="quiz" aria-live="polite">
-        <header class="qhead"><span>${esc(cfg.title)}</span><span class="num">${q.bonus ? u('Extra question', 'سؤال إضافي') : `${pos + (cfg.from || 0)} / ${cfg.of || n}`}</span></header>${TY.bar(TY.pct((q.bonus ? pos : pos - 1) + (cfg.from || 0), cfg.of || n), u('Progress', 'التقدم'))}
+        <header class="qhead"><${H} class="qt">${esc(cfg.title)}</${H}><span class="num">${q.bonus ? u('Extra question', 'سؤال إضافي') : `${pos + (cfg.from || 0)} / ${cfg.of || n}`}</span></header>${TY.bar(TY.pct((q.bonus ? pos : pos - 1) + (cfg.from || 0), cfg.of || n), u('Progress', 'التقدم'))}
         ${q.context || ''}
         <div class="qbody">${task ? `<div class="task">${TY.m(task[0], task[1])}</div>` : ''}
           ${q.prompt ? `<div class="prompt">${q.prompt}${q.speak && !cfg.exam && q.kind !== 'mc' ? TY.say(q.speak) : ''}</div>` : ''}
@@ -254,7 +256,7 @@
       const weak = Object.keys(tags).sort((a, b) => tags[b] - tags[a]).slice(0, 3);
       let sec = '';
       if (cfg.exam) { const g = {}; res.forEach(r => { const s = r.q.section; if (s) { g[s] = g[s] || [0, 0]; g[s][1]++; if (r.ok) g[s][0]++; } }); if (Object.keys(g).length > 1) sec = `<div class="secs">${Object.keys(g).map(s => `<div><span>${esc(s)}</span>${TY.bar(TY.pct(g[s][0], g[s][1]), s)}<span class="num">${g[s][0]} / ${g[s][1]}</span></div>`).join('')}</div>`; }
-      host.innerHTML = `<section class="quiz result"><h2>${esc(cfg.title)}</h2>
+      host.innerHTML = `<section class="quiz result"><${R}>${esc(cfg.title)}</${R}>
         <p class="score"><b class="num">${pct}%</b> <span>${u(`${ok} of ${n} correct${cfg.exam ? '' : ' on the first try'}`, `${ok} من ${n} صحيحة${cfg.exam ? '' : ' من المحاولة الأولى'}`)}</span></p>
         ${cfg.exam ? `<p class="${pct >= (cfg.pass || 60) ? 'pass' : 'fail'}">${pct >= (cfg.pass || 60) ? u(`Passed. The pass mark is ${cfg.pass || 60}%.`, `ناجح. علامة النجاح ${cfg.pass || 60}%.`) : u(`Not passed yet. The pass mark is ${cfg.pass || 60}%.`, `لم تنجح بعد. علامة النجاح ${cfg.pass || 60}%.`)}</p>` : ''}${sec}
         ${asked ? `<p>${u(`Extra questions after mistakes: ${extra} of ${asked} right.`, `الأسئلة الإضافية بعد الأخطاء: ${extra} من ${asked} صحيحة.`)}</p>` : ''}${cfg.verdict ? cfg.verdict(result) : ''}

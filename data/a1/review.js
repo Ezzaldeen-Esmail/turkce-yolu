@@ -53,7 +53,7 @@ grammar: [
   notes: [['Months take -DA: ocakta, haziranda. Years too: 2024’te.', 'الشهور تأخذ ‎-DA: ‏ocakta, haziranda، وكذلك السنوات: ‏2024’te.']],
   mistakes: [['yazda', 'yazın', 'Yaz and kış take -ın.', '‏yaz و kış تأخذان ‎-ın.'], ['ilkbaharın gidiyoruz', 'ilkbaharda gidiyoruz', 'İlkbahar takes -da.', '‏ilkbahar تأخذ ‎-da.']],
   items: [
-    ['mc', 'Kış___ kayak yapıyoruz.', ['ta', 'ın', 'ları'], 1, 'Kışın: in winter.', '‏kışın: في الشتاء.'],
+    ['mc', 'Kış___ kayak yapıyoruz.', ['ta', 'ın', 'a'], 1, 'Kışın: in winter.', '‏kışın: في الشتاء.'],
     ['mc', 'Sonbahar___ okullar açılıyor.', ['da', 'ın', 'a'], 0, 'Sonbahar takes -da.', '‏sonbahar تأخذ ‎-da.'],
     ['fill', 'Pazar gün___ geç kalkıyorum. (her pazar)', 'leri', 'ending', 'pazar günleri: on Sundays.', '‏pazar günleri: أيام الأحد.'],
     ['order', 'Yazın her gün denize giriyoruz.', 'In summer we swim in the sea every day.', 'في الصيف نسبح في البحر كل يوم.'],

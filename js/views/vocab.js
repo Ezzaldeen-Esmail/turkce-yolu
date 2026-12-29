@@ -17,11 +17,11 @@
         <div class="flip" data-c="flip" role="button" tabindex="0" aria-label="${u('Turn the card', 'اقلب البطاقة')}"><div class="side front"><strong lang="tr">${TY.esc(w.tr)}</strong><span class="syl" lang="tr">${TY.esc(TY.syllables(w.tr))}</span><small class="mut">${u('Say the meaning, then turn the card', 'قل المعنى ثم اقلب البطاقة')}</small></div>
         <div class="side back" aria-hidden="true"><div class="mean">${TY.m(w.en, w.ar)}</div><p class="tr">${TY.t(w.ex[0])}</p>${TY.p(w.ex[1], w.ex[2])}</div></div>
         <div class="row center">${TY.say(w.tr)}${TY.favBtn(w.key)}</div>
-        <div class="rate"><button type="button" class="btn" data-c="flip">${u('Turn the card', 'اقلب البطاقة')}</button></div><div class="row center"><button type="button" class="lnk" data-c="end">${u('Stop here', 'توقف هنا')}</button></div></div>`;
+        <div class="grade"><button type="button" class="btn" data-c="flip">${u('Turn the card', 'اقلب البطاقة')}</button></div><div class="row center"><button type="button" class="lnk" data-c="end">${u('Stop here', 'توقف هنا')}</button></div></div>`;
     }
     const flip = () => {
       const c = host.querySelector('.flip'); open = !open; c.classList.toggle('open', open); c.querySelector('.front').setAttribute('aria-hidden', open); c.querySelector('.back').setAttribute('aria-hidden', !open);
-      if (open) host.querySelector('.rate').innerHTML = `<button type="button" class="btn bad" data-c="no">${u('I did not know it', 'لم أعرفها')}</button><button type="button" class="btn good" data-c="yes">${u('I knew it', 'عرفتها')}</button>`;
+      if (open) host.querySelector('.grade').innerHTML = `<button type="button" class="btn bad" data-c="no">${u('I did not know it', 'لم أعرفها')}</button><button type="button" class="btn good" data-c="yes">${u('I knew it', 'عرفتها')}</button>`;
     };
     host.onclick = e => {
       if (e.target.closest('.say,.fav')) return;
@@ -83,7 +83,7 @@
     if (args.length) {
       const g = TY.grammarById[args.join('-')]; if (!g) { location.hash = '#grammar'; return; }
       const i = TY.grammar.indexOf(g), n = TY.grammar[i + 1], s = S.grammarScore(g.id), o = TY.outline(g.lesson);
-      el.innerHTML = `<article class="gram solo"><header class="ph1"><p class="crumb"><a href="#grammar">${u('Grammar Academy', 'أكاديمية القواعد')}</a></p><h1>${TY.t(g.title)} ${TY.markBtn(g.id)}</h1><div class="mean">${TY.m(g.en, g.ar)}</div><p class="mut"><a href="#lesson-${g.lesson}-grammar">${g.level.toUpperCase()} ${o.code} ${TY.t(o.tr)}</a>${s ? `, ${u(`${s.pct}% correct in your last ${s.n} answers`, `${s.pct}% صحيح في آخر ${s.n} إجابات`)}` : ''}</p></header>${TY.grammarBody(g)}<div class="gq"><button type="button" class="btn">${u('Practise this point', 'تدرّب على هذه القاعدة')}</button></div>${n ? `<p class="nextg"><a href="#grammar-${n.id}">${u('Next point: ', 'القاعدة التالية: ')}${TY.t(n.title)}</a></p>` : ''}</article>`;
+      el.innerHTML = `<article class="gram solo"><header class="ph1"><p class="crumb"><a href="#grammar">${u('Grammar Academy', 'أكاديمية القواعد')}</a></p><h1>${TY.t(g.title)} ${TY.markBtn(g.id)}</h1><div class="mean">${TY.m(g.en, g.ar)}</div><p class="mut"><a href="#lesson-${g.lesson}-grammar">${g.level.toUpperCase()} ${o.code} ${TY.t(o.tr)}</a>${s ? `, ${u(`${s.pct}% correct in your last ${s.n} answers`, `${s.pct}% صحيح في آخر ${s.n} إجابات`)}` : ''}</p></header>${TY.grammarBody(g).replace(/<(\/?)h3>/g, '<$1h2>')}<div class="gq"><button type="button" class="btn">${u('Practise this point', 'تدرّب على هذه القاعدة')}</button></div>${n ? `<p class="nextg"><a href="#grammar-${n.id}">${u('Next point: ', 'القاعدة التالية: ')}${TY.t(n.title)}</a></p>` : ''}</article>`;
       const host = el.querySelector('.gq'); const run = () => TY.quiz.run(host, { title: u(g.en, g.ar), items: TY.sample(TY.quiz.grammarItems(x => x === g), 10).map(x => x.q()), again: run, noLink: true, done: r => S.log('practice', g.title, r.pct + '%') }); host.firstChild.onclick = run; return;
     }
     const weak = S.weak();

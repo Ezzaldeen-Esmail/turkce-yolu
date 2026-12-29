@@ -1,9 +1,10 @@
 (function () {
   const TY = window.TY, u = TY.u, S = TY.store, V = TY.views;
   V.options = function (el) {
-    const s = S.data.set, seg = (name, cur, opts) => `<div class="seg" role="radiogroup">${opts.map(o => `<label><input type="radio" name="${name}" value="${o[0]}" ${String(cur) === String(o[0]) ? 'checked' : ''}><span>${o[1]}</span></label>`).join('')}</div>`;
+    const s = S.data.set, lost = S.rescue(), seg = (name, cur, opts) => `<div class="seg" role="radiogroup">${opts.map(o => `<label><input type="radio" name="${name}" value="${o[0]}" ${String(cur) === String(o[0]) ? 'checked' : ''}><span>${o[1]}</span></label>`).join('')}</div>`;
     el.innerHTML = `<header class="ph1"><h1>${u('Options', 'الخيارات')}</h1></header>
       ${S.saved ? '' : `<p class="note">${u('This browser is blocking storage, so progress will be lost when you close the page. Copy your progress below, or turn off private browsing.', 'هذا المتصفح يمنع التخزين، لذلك سيضيع تقدمك عند إغلاق الصفحة. انسخ تقدمك من الأسفل أو أوقف التصفح الخاص.')}</p>`}
+      ${lost ? `<p class="note">${u('Older progress on this device could not be read. Its text was kept, so nothing is thrown away.', 'تعذّرت قراءة تقدم أقدم على هذا الجهاز. احتفظنا بنصه فلم يضع شيء.')} <button type="button" class="linkish" data-b="old">${u('Show the text', 'اعرض النص')}</button></p>` : ''}
       <section class="set"><div><h2>${u('Explanations and meanings', 'الشرح والمعاني')}</h2></div>${seg('meaning', s.meaning, [['both', 'English + العربية'], ['en', 'English'], ['ar', 'العربية']])}</section>
       <section class="set"><div><h2>${u('Theme', 'المظهر')}</h2></div>${seg('theme', s.theme, [['auto', u('Same as device', 'مثل الجهاز')], ['light', u('Light', 'فاتح')], ['dark', u('Dark', 'داكن')]])}</section>
       <section class="set"><div><h2>${u('Daily goal', 'الهدف اليومي')}</h2><p>${u('Questions per day', 'عدد الأسئلة في اليوم')}</p></div>${seg('goal', s.goal, [[10, 10], [20, 20], [40, 40], [60, 60]])}</section>
@@ -18,12 +19,13 @@
         ${TY.p('Türkçe Yolu follows the lesson order, topics, grammar points and word lists of the Yeni İstanbul A1 and A2 books and the B1, B2 and C1 course books it was planned from. Each lesson names the book pages to open.', 'يتبع «طريق التركية» ترتيب الدروس والموضوعات والقواعد وقوائم الكلمات في كتابي Yeni İstanbul A1 و A2 وكتب B1 و B2 و C1 التي بُني عليها. ويذكر كل درس صفحات الكتاب المقابلة.')}
         ${TY.p('The texts, dialogues, example sentences, explanations, exercises and exams were written for this site with AI help. They are supplementary and are not taken from the books. The site has no connection with the publishers.', 'النصوص والحوارات والأمثلة والشروح والتمارين والامتحانات كُتبت لهذا الموقع بمساعدة الذكاء الاصطناعي، وهي مواد إضافية ليست مأخوذة من الكتب، ولا علاقة للموقع بدور النشر.')}
         ${TY.p('Listening uses computer speech. If you find a mistake, please report it through the links below.', 'الاستماع بصوت آلي. إذا وجدت خطأ فأبلغنا عبر الروابط أدناه.')}
-        <p class="mut">${u('Font: Rubik, SIL Open Font License.', 'الخط: Rubik برخصة SIL Open Font License.')}</p></section>`;
-    el.onchange = e => { const n = e.target.name; if (!n) return; s[n] = ['goal', 'rate', 'week'].includes(n) ? +e.target.value : ['game', 'sound', 'timer'].includes(n) ? e.target.value === 'true' : e.target.value; S.save(); TY.applySettings(); if (n === 'meaning') TY.shell(); };
+        <p class="mut">${u('Fonts: Inter and IBM Plex Sans Arabic, SIL Open Font License.', 'الخطوط: Inter و IBM Plex Sans Arabic برخصة SIL Open Font License.')}</p></section>`;
+    el.onchange = e => { const n = e.target.name; if (!n) return; S.data.set[n] = ['goal', 'rate', 'week'].includes(n) ? +e.target.value : ['game', 'sound', 'timer'].includes(n) ? e.target.value === 'true' : e.target.value; S.save(); TY.applySettings(); if (n === 'meaning') TY.shell(); };
     el.onclick = async e => {
       const b = e.target.closest('[data-b]'); if (!b) return; const k = b.dataset.b;
       if (k === 'file') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([S.export()], { type: 'application/json' })); a.download = 'turkce-yolu-' + TY.day() + '.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); TY.toast(u('If no file appears, use “Copy as text”.', 'إذا لم يظهر ملف فاستخدم «انسخ كنص».')); }
       if (k === 'copy') { let ok = false; try { await navigator.clipboard.writeText(S.export()); ok = true; } catch (x) { /* shown below */ } if (ok) TY.toast(u('Copied.', 'تم النسخ.')); else TY.dialog(`<h2>${u('Copy this text', 'انسخ هذا النص')}</h2><textarea rows="8" readonly onfocus="this.select()">${TY.esc(S.export())}</textarea>`); }
+      if (k === 'old') TY.dialog(`<h2>${u('The older progress', 'التقدم الأقدم')}</h2><textarea rows="8" readonly onfocus="this.select()">${TY.esc(lost)}</textarea>`);
       if (k === 'reset') { const v = await TY.dialog(`<h2>${u('Delete all progress?', 'حذف كل التقدم؟')}</h2><p>${u('Lessons, words, scores and drafts on this device will be deleted. This cannot be undone.', 'ستُحذف الدروس والكلمات والنتائج والمسودات من هذا الجهاز، ولا يمكن التراجع.')}</p>`, [['no', u('Keep my progress', 'احتفظ بتقدمي')], ['yes', u('Delete all progress', 'احذف كل التقدم'), 'bad']]); if (v === 'yes') { S.reset(); TY.toast(u('Progress deleted.', 'حُذف التقدم.')); location.hash = '#home'; } }
       if (k === 'load') {
         const p = TY.dialog(`<h2>${u('Load a saved copy', 'افتح نسخة محفوظة')}</h2><p>${u('This replaces the progress on this device.', 'سيحل هذا محل التقدم على هذا الجهاز.')}</p><p><input type="file" accept=".json,application/json" aria-label="${u('Saved file', 'الملف المحفوظ')}"></p><textarea rows="5" placeholder="${u('or paste the copied text here', 'أو الصق النص المنسوخ هنا')}"></textarea>`, [['no', u('Cancel', 'إلغاء')], ['yes', u('Load', 'افتح'), 'main']]);
@@ -34,7 +36,7 @@
   };
 
   V.search = function (el, args) {
-    const q = TY.query || ''; if (!q) { el.innerHTML = `<p class="empty">${u('Type a word in the search box.', 'اكتب كلمة في مربع البحث.')}</p>`; return; }
+    const q = TY.query || ''; if (!q) { el.innerHTML = `<header class="ph1"><h1>${u('Search', 'البحث')}</h1></header><p class="empty">${u('Type a word in the search box.', 'اكتب كلمة في مربع البحث.')}</p>`; return; }
     const k = TY.fold(q), en = q.toLowerCase(), ar = q.replace(/[ً-ْ]/g, '');
     const rank = w => (TY.fold(w.tr) === k ? 0 : TY.fold(w.tr).startsWith(k) ? 1 : 2);
     const w = TY.words.filter(x => TY.fold(x.tr).includes(k) || x.en.toLowerCase().includes(en) || x.ar.replace(/[ً-ْ]/g, '').includes(ar)).sort((a, b) => rank(a) - rank(b)).slice(0, 20), hit = a => a.some(s => TY.fold(s).includes(k) || s.includes(q));

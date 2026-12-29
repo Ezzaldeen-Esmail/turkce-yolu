@@ -4,7 +4,7 @@ tag: 'b1-mak-icin', min: 100, sittings: 3,
 can: [['Say why: in order to …', 'أن تقول لماذا: كي …'], ['Say so that somebody else …', 'أن تقول كي يفعل غيرك'], ['Say that something is about to happen', 'أن تقول إن شيئًا على وشك الحدوث'], ['Describe how you learn best', 'أن تصف كيف تتعلم بأفضل شكل']],
 warm: [
   ['b1-mak-ma', ['mc', 'Öğretmen bizim ___ istiyor.', ['konuşmamızı', 'konuşmak', 'konuşmanızı'], 0, 'our speaking.', 'أن نتكلم.', { no: { 'konuşmak': ['Then the teacher wants to speak.', 'عندها المعلم يريد أن يتكلم.'], 'konuşmanızı': ['bizim: “we”.', '‏bizim: «نحن».'] } }]],
-  ['a2-cunku', ['mc', 'Koştum ___ geç kaldım.', ['çünkü', 'bu yüzden', 'ama'], 0, 'The reason follows.', 'السبب يأتي بعدها.']],
+  ['a2-cunku', ['mc', 'Koştum ___ geç kaldım.', ['çünkü', 'bu yüzden', 'kadar'], 0, 'The reason follows.', 'السبب يأتي بعدها.']],
   ['b1-gerek', ['tr', 'I need to study.', 'يلزمني أن أدرس.', 'Ders çalışmam lazım.|Ders çalışmam gerekiyor.|Çalışmam lazım.|Çalışmam gerekiyor.']]
 ],
 intro: {
@@ -58,7 +58,7 @@ core: [
 extra: [['ezberlemek', 'to memorise', 'يحفظ'], ['aklında tutmak', 'to keep in mind', 'يحفظ في ذهنه'], ['tekrar etmek', 'to repeat, review', 'يراجع'], ['amaç', 'aim', 'هدف'], ['zayıf nokta', 'weak point', 'نقطة ضعف'], ['deneme sınavı', 'mock exam', 'امتحان تجريبي'], ['günlük tutmak', 'to keep a diary', 'كتابة اليوميات'], ['görüşmek üzere', 'see you', 'إلى اللقاء']],
 guided: [
   ['match', [['almak için', 'in order to buy · كي أشتري'], ['almamak için', 'so as not to buy · كي لا أشتري'], ['alman için', 'so that you buy · كي تشتري'], ['almak üzere', 'about to buy · على وشك الشراء'], ['almadan', 'without buying · دون شراء']], 'Match the form with its meaning.', 'صل الصيغة بمعناها.'],
-  ['mc', 'Uçağı ___ için erken çıktık.', ['kaçırmamak', 'kaçırmamamız', 'kaçırmadan'], 0, 'We leave, we don’t miss it: one group.', 'نخرج ولا يفوتنا: مجموعة واحدة.', { skill: 'same', hint: ['How many persons are there?', 'كم شخصًا هنا؟'], see: ['Unutmamak için yazıyorum.', 'I write so as not to forget.', 'أكتب كي لا أنسى.'], no: { 'kaçırmamamız': ['That form is for a different person from the main verb.', 'هذه الصيغة لشخص غير صاحب الفعل الرئيسي.'], 'kaçırmadan': ['No için after -madan.', 'لا için بعد ‎-madan.'] } }],
+  ['mc', 'Uçağı ___ için erken çıktık.', ['kaçırmamak', 'kaçırmaması', 'kaçırmadan'], 0, 'We leave, we don’t miss it: one group.', 'نخرج ولا يفوتنا: مجموعة واحدة.', { skill: 'same', hint: ['How many persons are there?', 'كم شخصًا هنا؟'], see: ['Unutmamak için yazıyorum.', 'I write so as not to forget.', 'أكتب كي لا أنسى.'], no: { 'kaçırmaması': ['That form is for a different person from the main verb.', 'هذه الصيغة لشخص غير صاحب الفعل الرئيسي.'], 'kaçırmadan': ['No için after -madan.', 'لا için بعد ‎-madan.'] } }],
   ['fill', 'Senin rahat uyu___ için telefonu kapattım.', 'man', 'so that you …', 'uyu-ma-n.', 'uyu-ma-n.', { stem: 'uyu', skill: 'other', hint: ['Two persons: I switch off, you sleep.', 'شخصان: أنا أغلق وأنت تنام.'] }],
   ['order', 'Kelimeleri unutmamak için cümle yazıyorum.', 'I write sentences so as not to forget the words.', 'أكتب جملًا كي لا أنسى الكلمات.', { hint: ['The aim first, the action last.', 'الغاية أولًا والفعل أخيرًا.'] }],
   ['b1-mak-uzere', ['mc', 'Şarjım ___ üzere, seni sonra ararım.', ['bitmek', 'bitmeye', 'bitmesi'], 0, 'bitmek üzere.', '‏bitmek üzere.', { skill: 'about', hint: ['Which form stands before üzere?', 'أي صيغة تقف قبل üzere؟'], no: { 'bitmeye': ['No case ending.', 'بلا لاحقة حالة.'], 'bitmesi': ['No possessive.', 'بلا ملكية.'] } }]],
@@ -97,7 +97,7 @@ slips: [
   { who: 'all', bad: 'başlamaya üzere', good: 'başlamak üzere', why: ['üzere wants the bare -mak.', '‏üzere تطلب ‎-mak مجردة.'] }
 ],
 test: [
-  ['mc', 'Sınavı ___ için çok çalıştı.', ['kazanmak', 'kazanması', 'kazanma'], 0, 'One person.', 'شخص واحد.', { skill: 'same' }],
+  ['mc', 'Sınavı ___ için çok çalıştı.', ['kazanmak', 'kazanmaya', 'kazanma'], 0, 'One person.', 'شخص واحد.', { skill: 'same' }],
   ['mc', 'Babam bizim iyi bir evde ___ için gece de çalışıyor.', ['yaşamamız', 'yaşamak', 'yaşamanız'], 0, 'He works, we live.', 'هو يعمل ونحن نعيش.', { skill: 'other' }],
   ['b1-mak-uzere', ['mc', 'Güneş ___, eve dönelim.', ['batmak üzere', 'batmak için', 'batması üzere'], 0, 'about to set.', 'على وشك الغروب.', { skill: 'about' }]],
   ['fill', 'Kimseyi uyandır___ için ayakkabılarımı çıkardım.', 'mamak', 'so as not to', 'uyandır-mamak.', 'uyandır-mamak.', { stem: 'uyandır', skill: 'same' }],

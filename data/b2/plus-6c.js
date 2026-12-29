@@ -26,7 +26,7 @@ intro: {
 rules: [
   { h: ['üstelik: and on top of that', '‏üstelik: وفوق ذلك'],
     p: [['A second point in the same direction: good + good or bad + bad. Ucuz, üstelik lezzetli. Geç kaldı, üstelik özür dilemedi.', 'نقطة ثانية في الاتجاه نفسه: حسن + حسن أو سيئ + سيئ. ‏Ucuz, üstelik lezzetli.‎ ‏Geç kaldı, üstelik özür dilemedi.']],
-    check: [['mc', 'Otel kirliydi, ___ çok pahalıydı.', ['üstelik', 'bununla birlikte', 'neyse ki'], 0, 'Two bad points together.', 'سيئ + سيئ.', { skill: 'add', no: { 'bununla birlikte': ['Dirty and expensive go the same way.', 'القذارة والغلاء في الاتجاه نفسه.'], 'neyse ki': ['Expensive is no luck.', 'الغلاء ليس حظًا.'] } }]] },
+    check: [['mc', 'Otel kirliydi, ___ çok pahalıydı.', ['üstelik', 'oysaki', 'neyse ki'], 0, 'Two bad points together.', 'سيئ + سيئ.', { skill: 'add', no: { 'oysaki': ['Dirty and expensive go the same way.', 'القذارة والغلاء في الاتجاه نفسه.'], 'neyse ki': ['Expensive is no luck.', 'الغلاء ليس حظًا.'] } }]] },
   { h: ['hatta: one step higher', '‏hatta: درجة أعلى'],
     p: [['After hatta comes something more surprising: Onu tanıyorum, hatta akrabayız. It must climb: Parası var, hatta çok zengin. Often with bile: Hatta babam bile güldü.', 'بعد hatta يأتي ما هو أكثر إدهاشًا: ‏Onu tanıyorum, hatta akrabayız.‎ ويجب أن تصعد: ‏Parası var, hatta çok zengin.‎ وكثيرًا مع bile: ‏Hatta babam bile güldü.']],
     pair: [['Yoruldum, hatta uyuyakaldım.', 'I got tired; I even fell asleep.', 'تعبت بل غلبني النوم.'], ['✗ Uyuyakaldım, hatta yoruldum.', 'It goes down the stairs: wrong.', 'هنا تنزل الدرجات: خطأ.']],
@@ -58,7 +58,7 @@ extra: [['üstelik', 'what is more', 'وفوق ذلك'], ['hatta', 'even', 'بل
 guided: [
   ['match', [['üstelik', 'and on top of that · وفوق ذلك'], ['hatta', 'even · بل حتى'], ['ayrıca', 'one more point · نقطة أخرى'], ['bununla birlikte', 'even so · ومع ذلك'], ['oysaki', 'but in truth · بينما في الحقيقة']], 'Match the word with its job.', 'صل الكلمة بوظيفتها.'],
   ['mc', 'Bana yardım etti, ___ beni eve kadar bıraktı.', ['hatta', 'oysaki', 'bununla birlikte'], 0, 'A step higher.', 'درجة أعلى.', { skill: 'climb', hint: ['Is the second thing more than the first?', 'هل الثاني أكثر من الأول؟'], see: ['Onu tanıyorum, hatta akrabayız.', 'I know him; we are even related.', 'أعرفه، بل نحن أقارب.'], no: { 'oysaki': ['There is no wrong belief.', 'لا ظن خاطئًا هنا.'], 'bununla birlikte': ['The two don’t pull apart.', 'لا تضاد بينهما.'] } }],
-  ['mc', 'Yol uzun, ___ yağmur yağıyor.', ['üstelik', 'bununla birlikte', 'neyse ki'], 0, 'bad + bad.', 'سيئ + سيئ.', { skill: 'add', hint: ['Do both points go the same way?', 'هل النقطتان في الاتجاه نفسه؟'], no: { 'bununla birlikte': ['There is no contrast.', 'لا تضاد.'], 'neyse ki': ['Rain is no luck here.', 'المطر ليس حظًا هنا.'] } }],
+  ['mc', 'Yol uzun, ___ yağmur yağıyor.', ['üstelik', 'oysaki', 'neyse ki'], 0, 'bad + bad.', 'سيئ + سيئ.', { skill: 'add', hint: ['Do both points go the same way?', 'هل النقطتان في الاتجاه نفسه؟'], no: { 'oysaki': ['There is no contrast.', 'لا تضاد.'], 'neyse ki': ['Rain is no luck here.', 'المطر ليس حظًا هنا.'] } }],
   ['order', 'Ev küçük; bununla birlikte bahçesi çok güzel.', 'The house is small; even so, its garden is very beautiful.', 'البيت صغير، ومع ذلك حديقته جميلة جدًا.', { hint: ['The minus first, then the plus.', 'السلبي أولًا ثم الإيجابي.'] }],
   ['fill', 'Sıcak, kalabalık, ___lik gürültülü bir yerdi.', 'üste', 'start of the word', 'üstelik.', '‏üstelik.', { skill: 'add', hint: ['Three bad points in a row.', 'ثلاث نقاط سيئة متتالية.'] }],
   ['mc', 'Çok güldük, ___ dedem bile güldü.', ['hatta', 'ayrıca', 'oysaki'], 0, 'hatta … bile.', '‏hatta … bile.', { skill: 'climb', hint: ['bile is a friend of one of these words.', '‏bile صديقة إحدى هذه الكلمات.'], no: { 'ayrıca': ['The surprise would be lost.', 'عندها تضيع المفاجأة.'], 'oysaki': ['Nothing is contradicted.', 'لا تناقض.'] } }],
@@ -96,7 +96,7 @@ slips: [
   { who: 'all', bad: 'Güzel, üstelik çirkin.', good: 'Güzel; bununla birlikte pahalı.', why: ['Opposite directions need bununla birlikte.', 'الاتجاهان المتعاكسان يحتاجان bununla birlikte.'] }
 ],
 test: [
-  ['mc', 'Yeni komşumuz çok sessiz, ___ çok yardımsever.', ['üstelik', 'oysaki', 'bununla birlikte'], 0, 'good + good.', 'حسن + حسن.', { skill: 'add' }],
+  ['mc', 'Yeni komşumuz çok sessiz, ___ çok yardımsever.', ['üstelik', 'oysaki', 'yoksa'], 0, 'good + good.', 'حسن + حسن.', { skill: 'add' }],
   ['mc', 'Köpeğim beni anlıyor, ___ bazen cevap veriyor!', ['hatta', 'çünkü', 'bu yüzden'], 0, 'A surprise.', 'مفاجأة.', { skill: 'climb' }],
   ['mc', 'Şehir gürültülü; ___ burada yaşamayı seviyorum.', ['bununla birlikte', 'üstelik', 'ayrıca'], 0, 'minus + plus.', 'سلبي + إيجابي.', { skill: 'even' }],
   ['mc', 'Which sentence is built correctly?', ['Koştum, hatta uçtum.', 'Uçtum, hatta yürüdüm.', 'Çok sevdim, hatta biraz sevdim.'], 0, 'From weak to strong.', 'من الأضعف إلى الأقوى.', { pr: 'أي جملة صحيحة البناء؟', skill: 'climb' }],

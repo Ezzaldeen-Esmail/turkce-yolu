@@ -3,8 +3,6 @@
   const TY = window.TY, u = TY.u, S = TY.store, Q = TY.quiz, V = TY.views, G = TY.game;
   const WRITE = ['fill', 'tr', 'fix', 'build', 'order'], written = q => q.type === 'text' || q.type === 'order';
   const any = () => TY.readyLessons().some(l => S.opened(l.id));
-  const loaded = {};
-  TY.need = files => Promise.all(files.map(f => loaded[f] || (loaded[f] = new Promise((ok, no) => { const s = document.createElement('script'); s.src = f; s.onload = ok; s.onerror = () => { delete loaded[f]; no(new Error(f)); }; document.head.appendChild(s); }))));
 
   /* How much a rule or a word needs practice now: due or weak first, then lessons the learner called hard. */
   TY.urgency = (lesson, tag, word) => {

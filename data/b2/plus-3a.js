@@ -99,7 +99,7 @@ slips: [
   { who: 'all', bad: 'Bu haber beni sevindi.', good: 'Bu haber beni sevindirdi.', why: ['The news is the cause: -dir.', 'الخبر هو السبب: ‎-dir.'] }
 ],
 test: [
-  ['mc', 'Dedem bana her akşam gazete ___.', ['okutuyor', 'okuyor', 'okunuyor'], 0, 'I read, he makes me.', 'أنا أقرأ وهو يجعلني أفعل.', { skill: 'who' }],
+  ['mc', 'Dedem iyi görmüyor, bana her akşam gazete ___.', ['okutuyor', 'okuyor', 'okunuyor'], 0, 'I read, he makes me.', 'أنا أقرأ وهو يجعلني أفعل.', { skill: 'who' }],
   ['mc', 'Ali elbisesini ___ diktirdi.', ['terziye', 'terziyi', 'terzide mi'], 0, 'The doer takes -(y)e.', 'المنفذ يأخذ ‎-(y)e.', { skill: 'who' }],
   ['mc', 'Uçak gürültüsü beni ___.', ['uyandırdı', 'uyandı', 'uyudu'], 0, 'The noise woke me.', 'الضجيج أيقظني.', { skill: 'form' }],
   ['fill', 'Bana doğruyu söyle___ti.', 't', 'causative', 'söyle-t-ti.', 'söyle-t-ti.', { skill: 'form' }],

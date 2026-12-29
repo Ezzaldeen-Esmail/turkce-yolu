@@ -38,7 +38,7 @@ grammar: [
   notes: [['“No need to”: -mAyA gerek yok, or with a person -mAnA gerek yok.', '«لا داعي»: ‎-mAyA gerek yok، ومع شخص ‎-mAnA gerek yok.']],
   mistakes: [['Ben gitmek lazım.', 'Gitmem lazım.', 'For a person use -mem.', 'لشخص معيّن استخدم ‎-mem.']],
   items: [
-    ['mc', 'Sınavım var, bu akşam ders ___ lazım.', ['çalışmak', 'çalışmam', 'çalışman'], 1, 'I need to: çalışmam.', 'يلزمني: ‏çalışmam.'],
+    ['mc', 'Sınavım var, bu akşam ders ___ lazım.', ['çalışıyorum', 'çalışmam', 'çalışman'], 1, 'I need to: çalışmam.', 'يلزمني: ‏çalışmam.'],
     ['mc', 'Doktor geldi, artık telaşlanmana ___.', ['gerek yok', 'lazım', 'gerekiyor'], 0, 'No need to worry now.', 'لا داعي للقلق الآن.'],
     ['mc', 'Bu ilacı aç karnına ___ gerekiyor. (almak, −, siz)', ['almamanız', 'almanız', 'almamamız'], 0, 'You must not take it: almamanız.', 'يجب ألا تأخذه: ‏almamanız.'],
     ['fill', 'Senin biraz dinlen___ lazım.', 'men', 'verbal noun, sen', 'dinlenmen.', '‏dinlenmen.'],
